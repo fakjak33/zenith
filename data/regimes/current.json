@@ -1,18 +1,18 @@
 {
-  "as_of": "2026-11-27",
+  "as_of": "2026-11-28",
   "disclaimer": "REGIMES classifies growth/inflation and six secondary macro dimensions from free FRED data (no API key), plus empirical transition probabilities, regime-conditional asset/factor performance, historical analogs and calibration vs NBER's recession dating. This is a NOVEL composite with limited out-of-sample track record — see its evidence-strength badge and the Accuracy tab. A regime call is a probabilistic read of many indicators, never a certainty, and never investment advice.",
   "latest_month": "2026-11-30",
-  "regime": "Goldilocks / Reflation",
-  "raw_regime": "Stagflation",
-  "transitioning": true,
-  "streak_months": 1,
-  "confidence": 21.2,
+  "regime": "Overheating",
+  "raw_regime": "Overheating",
+  "transitioning": false,
+  "streak_months": 2,
+  "confidence": 29.5,
   "growth": {
-    "rising": false,
-    "breadth": 0.45454545454545453,
-    "n_rising": 5,
+    "rising": true,
+    "breadth": 0.5454545454545454,
+    "n_rising": 6,
     "n_total": 11,
-    "z": 0.23,
+    "z": 0.238,
     "indicators": [
       {
         "id": "CFNAI",
@@ -27,8 +27,8 @@
       {
         "id": "INDPRO",
         "label": "Industrial Production",
-        "raw_value": 2.3368,
-        "z": 0.47,
+        "raw_value": 1.7931,
+        "z": 0.33,
         "direction": 1,
         "rising": true,
         "lag_days": 15,
@@ -87,8 +87,8 @@
       {
         "id": "PERMIT",
         "label": "Building Permits",
-        "raw_value": -8.4158,
-        "z": -0.913,
+        "raw_value": -8.2744,
+        "z": -0.901,
         "direction": 1,
         "rising": false,
         "lag_days": 18,
@@ -97,10 +97,10 @@
       {
         "id": "NEWORDER",
         "label": "Core Capital Goods New Orders",
-        "raw_value": 13.1331,
-        "z": 1.354,
+        "raw_value": 14.67,
+        "z": 1.564,
         "direction": 1,
-        "rising": false,
+        "rising": true,
         "lag_days": 35,
         "freq": "M"
       },
@@ -128,10 +128,10 @@
   },
   "inflation": {
     "rising": true,
-    "breadth": 0.6666666666666666,
-    "n_rising": 8,
+    "breadth": 0.75,
+    "n_rising": 9,
     "n_total": 12,
-    "z": 0.098,
+    "z": 0.153,
     "indicators": [
       {
         "id": "CPIAUCSL",
@@ -156,8 +156,8 @@
       {
         "id": "PCEPI",
         "label": "PCE Price Index",
-        "raw_value": 3.4956,
-        "z": 0.352,
+        "raw_value": 3.8446,
+        "z": 0.561,
         "direction": 1,
         "rising": true,
         "lag_days": 30,
@@ -166,10 +166,10 @@
       {
         "id": "PCEPILFE",
         "label": "Core PCE",
-        "raw_value": 2.9387,
-        "z": 0.095,
+        "raw_value": 3.2611,
+        "z": 0.339,
         "direction": 1,
-        "rising": false,
+        "rising": true,
         "lag_days": 30,
         "freq": "M"
       },
@@ -196,8 +196,8 @@
       {
         "id": "T10YIE",
         "label": "10y Breakeven Inflation",
-        "raw_value": 2.12,
-        "z": -0.008,
+        "raw_value": 2.15,
+        "z": 0.078,
         "direction": 1,
         "rising": false,
         "lag_days": 0,
@@ -206,8 +206,8 @@
       {
         "id": "T5YIFR",
         "label": "5y5y Forward Inflation Expectation",
-        "raw_value": 2.11,
-        "z": -0.047,
+        "raw_value": 2.14,
+        "z": 0.081,
         "direction": 1,
         "rising": false,
         "lag_days": 0,
@@ -256,11 +256,11 @@
     ]
   },
   "momentum": {
-    "score": -0.0,
-    "growth_slope": -0.0043,
-    "growth_r2": 0.049,
-    "infl_slope": 0.0021,
-    "infl_r2": 0.002,
-    "narrative": "Growth signals have weakened over the trailing 6 months (trend R²=0.05) while inflation signals have accelerated (trend R²=0.00)."
+    "score": 0.0,
+    "growth_slope": -0.0015,
+    "growth_r2": 0.006,
+    "infl_slope": 0.0134,
+    "infl_r2": 0.065,
+    "narrative": "Growth signals have weakened over the trailing 6 months (trend R²=0.01) while inflation signals have accelerated (trend R²=0.06)."
   }
 }

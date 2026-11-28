@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-11-27",
+  "as_of": "2026-11-28",
   "dimensions": {
     "monetary": {
-      "composite_z": -0.414,
+      "composite_z": -0.332,
       "coverage_n": 3,
       "min_coverage": 3,
       "state": "Neutral",
@@ -20,18 +20,18 @@
         {
           "id": "REAL_FFR",
           "label": "Real Fed Funds Rate (DFF - core PCE YoY)",
-          "raw_value": 0.9413,
-          "z": -0.659,
+          "raw_value": 0.6189,
+          "z": -0.494,
           "direction": -1,
-          "rising": false,
+          "rising": true,
           "lag_days": 30,
           "freq": "M"
         },
         {
           "id": "T10Y3M",
           "label": "10y-3m Curve",
-          "raw_value": 0.51,
-          "z": 0.155,
+          "raw_value": 0.59,
+          "z": 0.237,
           "direction": 1,
           "rising": false,
           "lag_days": 0,
@@ -40,7 +40,7 @@
       ]
     },
     "liquidity": {
-      "composite_z": -0.075,
+      "composite_z": -0.031,
       "coverage_n": 2,
       "min_coverage": 3,
       "state": "Insufficient coverage",
@@ -48,8 +48,8 @@
         {
           "id": "NET_LIQ",
           "label": "Fed Net Liquidity (WALCL - RRP - TGA)",
-          "raw_value": 44.538,
-          "z": -0.007,
+          "raw_value": 49.655,
+          "z": 0.006,
           "direction": 1,
           "rising": true,
           "lag_days": 0,
@@ -58,17 +58,17 @@
         {
           "id": "M2SL",
           "label": "M2 Money Supply",
-          "raw_value": 5.2159,
-          "z": -0.142,
+          "raw_value": 5.7502,
+          "z": -0.067,
           "direction": 1,
-          "rising": false,
+          "rising": true,
           "lag_days": 25,
           "freq": "M"
         }
       ]
     },
     "credit": {
-      "composite_z": 0.661,
+      "composite_z": 0.65,
       "coverage_n": 5,
       "min_coverage": 3,
       "state": "Easy / Expansionary",
@@ -96,8 +96,8 @@
         {
           "id": "TOTCI",
           "label": "Commercial & Industrial Loans",
-          "raw_value": 11.8636,
-          "z": 1.028,
+          "raw_value": 11.4671,
+          "z": 0.978,
           "direction": 1,
           "rising": true,
           "lag_days": 10,
@@ -116,8 +116,8 @@
         {
           "id": "BUSLOANS",
           "label": "Commercial & Industrial Loans (H.8)",
-          "raw_value": 10.9681,
-          "z": 0.912,
+          "raw_value": 10.9198,
+          "z": 0.906,
           "direction": 1,
           "rising": true,
           "lag_days": 20,
@@ -222,7 +222,7 @@
       ]
     },
     "volatility": {
-      "composite_z": 1.065,
+      "composite_z": 1.098,
       "coverage_n": 3,
       "min_coverage": 3,
       "state": "Elevated / Expansion",
@@ -250,8 +250,8 @@
         {
           "id": "TLT_RVOL",
           "label": "TLT Realized Volatility (MOVE proxy)",
-          "raw_value": 11.1919,
-          "z": -0.354,
+          "raw_value": 11.7938,
+          "z": -0.256,
           "direction": 1,
           "rising": true,
           "lag_days": 0,
