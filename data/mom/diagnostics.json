@@ -1,55 +1,55 @@
 {
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-03",
   "disclaimer": "MOMENTUM scores every current Russell 1000 constituent on six documented momentum dimensions (time-series, breakout, cross-sectional, trend speed, momentum strength, multivariate trend) and blends them into a transparent -20..+20 composite. Momentum is well-replicated academically but crashes hard in panic states and is most crowded in large caps (this universe). Decision-support and a research monitor, not investment advice.",
   "correlation": {
     "n": 961,
     "matrix": {
       "ts": {
         "ts": 1.0,
-        "breakout": 0.752,
+        "breakout": 0.751,
         "xsec": 0.999,
-        "speed": 0.792,
-        "strength": 0.722,
-        "mvt": 0.626
+        "speed": 0.79,
+        "strength": 0.721,
+        "mvt": 0.623
       },
       "breakout": {
-        "ts": 0.752,
+        "ts": 0.751,
         "breakout": 1.0,
         "xsec": 0.747,
-        "speed": 0.895,
+        "speed": 0.894,
         "strength": 0.895,
-        "mvt": 0.604
+        "mvt": 0.602
       },
       "xsec": {
         "ts": 0.999,
         "breakout": 0.747,
         "xsec": 1.0,
-        "speed": 0.788,
+        "speed": 0.787,
         "strength": 0.715,
-        "mvt": 0.627
+        "mvt": 0.624
       },
       "speed": {
-        "ts": 0.792,
-        "breakout": 0.895,
-        "xsec": 0.788,
+        "ts": 0.79,
+        "breakout": 0.894,
+        "xsec": 0.787,
         "speed": 1.0,
-        "strength": 0.854,
-        "mvt": 0.579
+        "strength": 0.851,
+        "mvt": 0.576
       },
       "strength": {
-        "ts": 0.722,
+        "ts": 0.721,
         "breakout": 0.895,
         "xsec": 0.715,
-        "speed": 0.854,
+        "speed": 0.851,
         "strength": 1.0,
-        "mvt": 0.528
+        "mvt": 0.525
       },
       "mvt": {
-        "ts": 0.626,
-        "breakout": 0.604,
-        "xsec": 0.627,
-        "speed": 0.579,
-        "strength": 0.528,
+        "ts": 0.623,
+        "breakout": 0.602,
+        "xsec": 0.624,
+        "speed": 0.576,
+        "strength": 0.525,
         "mvt": 1.0
       }
     },
@@ -62,7 +62,7 @@
       {
         "a": "breakout",
         "b": "speed",
-        "corr": 0.895
+        "corr": 0.894
       },
       {
         "a": "breakout",
@@ -72,23 +72,23 @@
       {
         "a": "speed",
         "b": "strength",
-        "corr": 0.854
+        "corr": 0.851
       }
     ]
   },
   "distribution": {
     "n": 961,
-    "mean": 0.613,
-    "median": 0.766,
-    "std": 5.499,
-    "pct_bullish": 0.231,
-    "pct_bearish": 0.155,
+    "mean": 0.589,
+    "median": 0.711,
+    "std": 5.49,
+    "pct_bullish": 0.2289,
+    "pct_bearish": 0.1498,
     "n_extreme_bullish": 1,
     "n_extreme_bearish": 0
   },
   "ic_by_horizon": {
-    "20": -0.1401,
-    "60": 0.1219,
+    "20": -0.1184,
+    "60": 0.1556,
     "126": null
   },
   "factor_ic_by_horizon": {
@@ -120,36 +120,36 @@
   "hit_rate": {
     "20": {
       "long": {
-        "n": 2090,
-        "avg": -0.006112,
-        "win_rate": 0.4067
+        "n": 2275,
+        "avg": -0.00663,
+        "win_rate": 0.4158
       },
       "short": {
-        "n": 2123,
-        "avg": 0.022973,
-        "win_rate": 0.6453
+        "n": 2319,
+        "avg": 0.015822,
+        "win_rate": 0.6162
       },
       "all": {
-        "n": 4213,
-        "avg": 0.008544,
-        "win_rate": 0.5269
+        "n": 4594,
+        "avg": 0.004704,
+        "win_rate": 0.517
       }
     },
     "60": {
       "long": {
-        "n": 498,
-        "avg": -0.001451,
-        "win_rate": 0.5201
+        "n": 779,
+        "avg": 0.007146,
+        "win_rate": 0.5379
       },
       "short": {
-        "n": 478,
-        "avg": -0.033222,
-        "win_rate": 0.3891
+        "n": 767,
+        "avg": -0.042916,
+        "win_rate": 0.3625
       },
       "all": {
-        "n": 976,
-        "avg": -0.017011,
-        "win_rate": 0.4559
+        "n": 1546,
+        "avg": -0.017691,
+        "win_rate": 0.4508
       }
     }
   }
