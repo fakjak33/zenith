@@ -1,56 +1,56 @@
 {
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-03",
   "disclaimer": "ETF MOMENTUM scores Zenith's curated ETF universe on the same six documented momentum dimensions as the Russell 1000 engine (time-series, breakout, cross-sectional, trend speed, momentum strength, multivariate trend), blended with the same weights into the same transparent -20..+20 composite, so the two tabs are directly comparable. Cross-sectional momentum is weaker evidence across mixed asset classes than within one, and overlapping funds make breadth readings softer than they look. Decision-support and a research monitor, not investment advice.",
   "benchmark": "equal-weight ETF universe index (not SPY) -- see compute.universe_benchmark for why",
   "correlation": {
-    "n": 859,
+    "n": 858,
     "matrix": {
       "ts": {
         "ts": 1.0,
-        "breakout": 0.802,
+        "breakout": 0.82,
         "xsec": 0.998,
-        "speed": 0.813,
-        "strength": 0.734,
-        "mvt": 0.321
+        "speed": 0.833,
+        "strength": 0.767,
+        "mvt": 0.301
       },
       "breakout": {
-        "ts": 0.802,
+        "ts": 0.82,
         "breakout": 1.0,
-        "xsec": 0.812,
-        "speed": 0.83,
-        "strength": 0.888,
-        "mvt": 0.23
+        "xsec": 0.826,
+        "speed": 0.834,
+        "strength": 0.899,
+        "mvt": 0.224
       },
       "xsec": {
         "ts": 0.998,
-        "breakout": 0.812,
+        "breakout": 0.826,
         "xsec": 1.0,
-        "speed": 0.814,
-        "strength": 0.739,
-        "mvt": 0.324
+        "speed": 0.832,
+        "strength": 0.768,
+        "mvt": 0.304
       },
       "speed": {
-        "ts": 0.813,
-        "breakout": 0.83,
-        "xsec": 0.814,
+        "ts": 0.833,
+        "breakout": 0.834,
+        "xsec": 0.832,
         "speed": 1.0,
-        "strength": 0.774,
-        "mvt": 0.432
+        "strength": 0.802,
+        "mvt": 0.408
       },
       "strength": {
-        "ts": 0.734,
-        "breakout": 0.888,
-        "xsec": 0.739,
-        "speed": 0.774,
+        "ts": 0.767,
+        "breakout": 0.899,
+        "xsec": 0.768,
+        "speed": 0.802,
         "strength": 1.0,
-        "mvt": 0.125
+        "mvt": 0.131
       },
       "mvt": {
-        "ts": 0.321,
-        "breakout": 0.23,
-        "xsec": 0.324,
-        "speed": 0.432,
-        "strength": 0.125,
+        "ts": 0.301,
+        "breakout": 0.224,
+        "xsec": 0.304,
+        "speed": 0.408,
+        "strength": 0.131,
         "mvt": 1.0
       }
     },
@@ -63,23 +63,23 @@
       {
         "a": "breakout",
         "b": "strength",
-        "corr": 0.888
+        "corr": 0.899
       }
     ]
   },
   "distribution": {
-    "n": 859,
-    "mean": -0.028,
-    "median": 0.238,
-    "std": 4.843,
-    "pct_bullish": 0.156,
-    "pct_bearish": 0.1478,
+    "n": 858,
+    "mean": 0.096,
+    "median": 0.372,
+    "std": 4.938,
+    "pct_bullish": 0.162,
+    "pct_bearish": 0.1422,
     "n_extreme_bullish": 0,
     "n_extreme_bearish": 0
   },
   "ic_by_horizon": {
-    "20": 0.0915,
-    "60": null,
+    "20": 0.083,
+    "60": 0.2027,
     "126": null
   },
   "factor_ic_by_horizon": {
@@ -111,19 +111,36 @@
   "hit_rate": {
     "20": {
       "long": {
-        "n": 1879,
-        "avg": 0.008608,
-        "win_rate": 0.6184
+        "n": 2051,
+        "avg": 0.006672,
+        "win_rate": 0.6173
       },
       "short": {
-        "n": 1879,
-        "avg": 0.010686,
-        "win_rate": 0.5162
+        "n": 2051,
+        "avg": 0.010403,
+        "win_rate": 0.51
       },
       "all": {
-        "n": 3758,
-        "avg": 0.009647,
-        "win_rate": 0.5673
+        "n": 4102,
+        "avg": 0.008538,
+        "win_rate": 0.5636
+      }
+    },
+    "60": {
+      "long": {
+        "n": 261,
+        "avg": 0.022077,
+        "win_rate": 0.636
+      },
+      "short": {
+        "n": 261,
+        "avg": 0.007661,
+        "win_rate": 0.3716
+      },
+      "all": {
+        "n": 522,
+        "avg": 0.014869,
+        "win_rate": 0.5038
       }
     }
   }
