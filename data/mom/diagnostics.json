@@ -1,55 +1,55 @@
 {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "disclaimer": "MOMENTUM scores every current Russell 1000 constituent on six documented momentum dimensions (time-series, breakout, cross-sectional, trend speed, momentum strength, multivariate trend) and blends them into a transparent -20..+20 composite. Momentum is well-replicated academically but crashes hard in panic states and is most crowded in large caps (this universe). Decision-support and a research monitor, not investment advice.",
   "correlation": {
-    "n": 961,
+    "n": 960,
     "matrix": {
       "ts": {
         "ts": 1.0,
-        "breakout": 0.751,
+        "breakout": 0.784,
         "xsec": 0.999,
-        "speed": 0.79,
-        "strength": 0.721,
-        "mvt": 0.623
+        "speed": 0.824,
+        "strength": 0.742,
+        "mvt": 0.646
       },
       "breakout": {
-        "ts": 0.751,
+        "ts": 0.784,
         "breakout": 1.0,
-        "xsec": 0.747,
-        "speed": 0.894,
-        "strength": 0.895,
-        "mvt": 0.602
+        "xsec": 0.773,
+        "speed": 0.892,
+        "strength": 0.883,
+        "mvt": 0.616
       },
       "xsec": {
         "ts": 0.999,
-        "breakout": 0.747,
+        "breakout": 0.773,
         "xsec": 1.0,
-        "speed": 0.787,
-        "strength": 0.715,
-        "mvt": 0.624
+        "speed": 0.816,
+        "strength": 0.729,
+        "mvt": 0.644
       },
       "speed": {
-        "ts": 0.79,
-        "breakout": 0.894,
-        "xsec": 0.787,
+        "ts": 0.824,
+        "breakout": 0.892,
+        "xsec": 0.816,
         "speed": 1.0,
-        "strength": 0.851,
-        "mvt": 0.576
+        "strength": 0.832,
+        "mvt": 0.592
       },
       "strength": {
-        "ts": 0.721,
-        "breakout": 0.895,
-        "xsec": 0.715,
-        "speed": 0.851,
+        "ts": 0.742,
+        "breakout": 0.883,
+        "xsec": 0.729,
+        "speed": 0.832,
         "strength": 1.0,
-        "mvt": 0.525
+        "mvt": 0.545
       },
       "mvt": {
-        "ts": 0.623,
-        "breakout": 0.602,
-        "xsec": 0.624,
-        "speed": 0.576,
-        "strength": 0.525,
+        "ts": 0.646,
+        "breakout": 0.616,
+        "xsec": 0.644,
+        "speed": 0.592,
+        "strength": 0.545,
         "mvt": 1.0
       }
     },
@@ -62,33 +62,28 @@
       {
         "a": "breakout",
         "b": "speed",
-        "corr": 0.894
+        "corr": 0.892
       },
       {
         "a": "breakout",
         "b": "strength",
-        "corr": 0.895
-      },
-      {
-        "a": "speed",
-        "b": "strength",
-        "corr": 0.851
+        "corr": 0.883
       }
     ]
   },
   "distribution": {
-    "n": 961,
-    "mean": 0.589,
-    "median": 0.711,
-    "std": 5.49,
-    "pct_bullish": 0.2289,
-    "pct_bearish": 0.1498,
+    "n": 960,
+    "mean": 0.706,
+    "median": 0.765,
+    "std": 5.718,
+    "pct_bullish": 0.2531,
+    "pct_bearish": 0.1625,
     "n_extreme_bullish": 1,
     "n_extreme_bearish": 0
   },
   "ic_by_horizon": {
     "20": -0.1184,
-    "60": 0.1556,
+    "60": 0.1554,
     "126": null
   },
   "factor_ic_by_horizon": {
@@ -137,9 +132,9 @@
     },
     "60": {
       "long": {
-        "n": 779,
-        "avg": 0.007146,
-        "win_rate": 0.5379
+        "n": 780,
+        "avg": 0.00696,
+        "win_rate": 0.5372
       },
       "short": {
         "n": 767,
@@ -147,9 +142,9 @@
         "win_rate": 0.3625
       },
       "all": {
-        "n": 1546,
-        "avg": -0.017691,
-        "win_rate": 0.4508
+        "n": 1547,
+        "avg": -0.017769,
+        "win_rate": 0.4505
       }
     }
   }
