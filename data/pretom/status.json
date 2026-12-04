@@ -1,23 +1,23 @@
 {
-  "date": "2026-12-03",
-  "state": "POST",
-  "month": "2026-11",
-  "tau_offset": 3,
-  "days_to_open": 0,
-  "days_to_close_classic": 0,
-  "days_to_close_t1": 0,
+  "date": "2026-12-04",
+  "state": "FORMING",
+  "month": "2026-12",
+  "tau_offset": -18,
+  "days_to_open": 9,
+  "days_to_close_classic": 14,
+  "days_to_close_t1": 15,
   "schedule": {
-    "tau": "2026-11-30",
-    "lock_by": "2026-11-13",
-    "win_start": "2026-11-16",
-    "win_end_classic": "2026-11-23",
-    "win_end_t1": "2026-11-24",
-    "post_start": "2026-11-24",
-    "post_end": "2026-12-03",
-    "tom_start": "2026-11-30",
-    "tom_end": "2026-12-03"
+    "tau": "2026-12-31",
+    "lock_by": "2026-12-16",
+    "win_start": "2026-12-17",
+    "win_end_classic": "2026-12-24",
+    "win_end_t1": "2026-12-28",
+    "post_start": "2026-12-28",
+    "post_end": "2027-01-06",
+    "tom_start": "2026-12-31",
+    "tom_end": "2027-01-06"
   },
-  "calendar_check": "ok",
+  "calendar_check": "n/a",
   "n_months": 29,
   "segments": [
     {
@@ -26,18 +26,6 @@
       "source": "stale:vanguard_vone",
       "n": 1007,
       "weights_source": "vone"
-    },
-    {
-      "segment": "prices(2026-11)",
-      "ok": true,
-      "n": 99,
-      "requested": 99,
-      "error": ""
-    },
-    {
-      "segment": "reconcile(2026-11)",
-      "ok": true,
-      "state": "final"
     },
     {
       "segment": "prices(spy-max)",
