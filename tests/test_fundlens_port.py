@@ -32,6 +32,7 @@ def test_demo_export_scores():
 
 def test_page_renders_on_demo_data():
     at = AppTest.from_string("from zenith.fundlens.view import render\nrender()", default_timeout=240)
+    at.session_state["fl_tab"] = "2 · Results"      # scoring runs when a results tab is open
     at.run()
     assert not at.exception, at.exception
     assert any("Funds ranked" in m.label for m in at.metric)
