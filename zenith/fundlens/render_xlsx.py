@@ -42,6 +42,7 @@ BAND_COLORS = {"identity": "1F2A44", "composite": "0F4C5C", "returns": "2E5E8C",
 FORMATS = {"pct": '0.00"%"', "ratio": "0.00", "int": "0", "money_mm": "#,##0", "score": "0.0",
            "cov": "0%", "num": "#,##0.00", "date": "yyyy-mm-dd", "text": "@", "rank": "0"}
 FONT = "Calibri"
+LAYOUTS = ("metrics_down", "funds_down")   # metrics down the side + tickers across (default) | funds down the side
 NAME_MISSING = "(name not captured)"
 DATA_NOTICE = ("Source data: Morningstar, Inc. All rights reserved. Data reformatted and analysed by FundLens for "
                "internal research use only; not for redistribution.")
@@ -153,8 +154,11 @@ def _scope_scores(col: Col, values: list, groups: list | None, min_group: int = 
 
 # --------------------------------------------------------------------------- writer
 class Writer:
-    def __init__(self, c: Comparison, palette: str = "standard"):
+    def __init__(self, c: Comparison, palette: str = "standard", layout: str = "metrics_down"):
+        if layout not in LAYOUTS:
+            raise ValueError(f"layout must be one of {LAYOUTS}")
         self.c = c
+        self.layout = layout
         self.st = Styles(palette)
         self.palette = palette
         self.codes = load_codes()
@@ -204,7 +208,19 @@ class Writer:
     # ---- generic table -------------------------------------------------------------
     def table(self, ws: Worksheet, cols: list[Col], tickers: list[str], top: int = 1,
               groups: list | None = None, band_row: bool = True, freeze_cols: int = 0, bench: bool = False,
-              group_col: int | None = None) -> int:
+              group_col: int | None = None, swappable: bool = False, metrics_down: bool | None = None) -> int:
+        """Write one fund-comparison table.
+
+        Values and colours are computed once, here, for both layouts; the layout only decides where
+        each cell goes. ``swappable`` tables follow the workbook's layout setting; ``metrics_down``
+        forces a layout (shortlist tabs are always metrics-down).
+        """
+        data = [[_clean(col.get(t)) for t in tickers] for col in cols]
+        heat = [_scope_scores(col, vals, groups) for col, vals in zip(cols, data)]
+        if metrics_down is None:
+            metrics_down = swappable and self.layout == "metrics_down"
+        if metrics_down:
+            return self._table_metrics_down(ws, cols, tickers, data, heat, top, groups, bench)
         st = self.st
         hdr_row = top + (1 if band_row else 0)
         # band row
@@ -232,9 +248,6 @@ class Writer:
             c.border = Border(bottom=MED)
             ws.column_dimensions[get_column_letter(k)].width = col.width
         ws.row_dimensions[hdr_row].height = 42
-        # values + colours
-        data = [[_clean(col.get(t)) for t in tickers] for col in cols]
-        heat = [_scope_scores(col, vals, groups) for col, vals in zip(cols, data)]
         r0 = hdr_row + 1
         prev_group = None
         band_toggle = False
@@ -245,30 +258,13 @@ class Writer:
                 band_toggle = not band_toggle
                 prev_group = groups[i]
             for k, col in enumerate(cols):
-                v = data[k][i]
+                v, h = data[k][i], heat[k][i]
                 cell = ws.cell(r, k + 1)
+                self._put(cell, col, v, h)
                 if v is None:
-                    if col.color:
-                        cell.value = "—"
-                        cell.fill = st.fill(MISSING_FILL)
-                        cell.font = st.font(color="A0A6B0")
-                        cell.alignment = CENTER
                     continue
-                if isinstance(v, (dt.date, dt.datetime)):
-                    cell.value = v
-                    cell.number_format = FORMATS["date"]
-                elif isinstance(v, bool):
-                    cell.value = "Yes" if v else ""
-                else:
-                    cell.value = v
-                    if not isinstance(v, str):
-                        cell.number_format = FORMATS.get(col.fmt, "General")
-                cell.font = st.font()
                 cell.alignment = LEFT if isinstance(v, str) and col.width >= 14 else CENTER
-                h = heat[k][i]
-                if h is not None:
-                    cell.fill = st.heat(h, neutral=(col.color == "dir" and col.direction == "none"))
-                elif groups is not None and band_toggle and (group_col is None or k <= group_col):
+                if h is None and groups is not None and band_toggle and (group_col is None or k <= group_col):
                     cell.fill = st.fill("EEF2F8")
             if new_group and i > 0:
                 for k in range(len(cols)):
@@ -281,6 +277,122 @@ class Writer:
             ws.auto_filter.ref = f"A{hdr_row}:{get_column_letter(len(cols))}{last}"
         ws.freeze_panes = ws.cell(hdr_row + 1, freeze_cols + 1)
         ws.print_title_rows = f"{top}:{hdr_row}"
+        self._print_setup(ws)
+        return last
+
+    def _put(self, cell, col: Col, v, h) -> None:
+        """Write one value with its number format and colour (shared by both layouts)."""
+        st = self.st
+        if v is None:
+            if col.color:
+                cell.value = "—"
+                cell.fill = st.fill(MISSING_FILL)
+                cell.font = st.font(color="A0A6B0")
+                cell.alignment = CENTER
+            return
+        if isinstance(v, (dt.date, dt.datetime)):
+            cell.value = v
+            cell.number_format = FORMATS["date"]
+        elif isinstance(v, bool):
+            cell.value = "Yes" if v else ""
+        else:
+            cell.value = v
+            if not isinstance(v, str):
+                cell.number_format = FORMATS.get(col.fmt, "General")
+        cell.font = st.font()
+        if h is not None:
+            cell.fill = st.heat(h, neutral=(col.color == "dir" and col.direction == "none"))
+
+    def _table_metrics_down(self, ws: Worksheet, cols: list[Col], items: list, data: list, heat: list,
+                            top: int, groups: list | None, bench: bool) -> int:
+        """Transposed table: metrics down the left (band | metric), one column per fund (ticker header).
+
+        Same values, formats and colours as the funds-down table - only the cell coordinates differ.
+        """
+        st = self.st
+        tick_i = next((k for k, c in enumerate(cols) if c.header == "Ticker"), None)
+        hdr_vals = data[tick_i] if tick_i is not None else [str(t) for t in items]
+        rows = [k for k in range(len(cols)) if k != tick_i]
+        c0 = 3                                                   # first fund column
+        r = top
+        ws.column_dimensions["A"].width = 16
+        ws.column_dimensions["B"].width = 30
+        for i in range(len(items)):
+            ws.column_dimensions[get_column_letter(c0 + i)].width = 13
+        # group header row (lens tabs): merged over each run of the same group
+        if groups is not None:
+            i, toggle = 0, False
+            while i < len(items):
+                j = i
+                while j + 1 < len(items) and groups[j + 1] == groups[i]:
+                    j += 1
+                toggle = not toggle
+                cell = ws.cell(r, c0 + i, str(groups[i]).split("|")[-1])
+                cell.font, cell.alignment = st.font(bold=True, size=9), HDR_ALIGN
+                for k in range(i, j + 1):
+                    ws.cell(r, c0 + k).fill = st.fill("DCE3EE" if toggle else "EEF2F8")
+                if j > i:
+                    ws.merge_cells(start_row=r, start_column=c0 + i, end_row=r, end_column=c0 + j)
+                i = j + 1
+            ws.cell(r, 2, "Group").font = st.font(bold=True, size=9)
+            ws.row_dimensions[r].height = 30
+            r += 1
+        # ticker header row
+        hdr_row = r
+        for k, txt in ((1, None), (2, "Ticker")):
+            cell = ws.cell(hdr_row, k, txt)
+            cell.font, cell.fill, cell.alignment = st.font(bold=True, color="FFFFFF", size=9), st.fill(NAVY), HDR_ALIGN
+        for i, v in enumerate(hdr_vals):
+            cell = ws.cell(hdr_row, c0 + i, v)
+            cell.font, cell.fill, cell.alignment = st.font(bold=True, color="FFFFFF", size=10), st.fill(NAVY), CENTER
+            cell.border = Border(bottom=MED)
+        b = self.c.dataset.benchmark if bench else None
+        bench_col = c0 + len(items) if b and any(cols[k].key in b for k in rows) else None
+        if bench_col:
+            ws.column_dimensions[get_column_letter(bench_col)].width = 14
+            cell = ws.cell(hdr_row, bench_col, "Benchmark")
+            cell.font, cell.fill, cell.alignment = st.font(bold=True, color="FFFFFF", size=9), st.fill("595959"), HDR_ALIGN
+        # one row per metric
+        r0 = hdr_row + 1
+        for n, k in enumerate(rows):
+            col, rr = cols[k], r0 + n
+            lab = ws.cell(rr, 2, col.header.replace("\n", " "))
+            lab.font, lab.alignment = st.font(bold=True, size=9), Alignment(vertical="center", wrap_text=True)
+            lab.border = Border(right=MED)
+            wide_text = col.fmt == "text" and col.width >= 14
+            for i in range(len(items)):
+                cell = ws.cell(rr, c0 + i)
+                self._put(cell, col, data[k][i], heat[k][i])
+                cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=wide_text)
+                if groups is not None and i > 0 and groups[i] != groups[i - 1]:
+                    cell.border = Border(left=MED)
+            if wide_text:
+                ws.row_dimensions[rr].height = 42 if col.width >= 30 else 30
+            if bench_col and col.key in b:
+                cell = ws.cell(rr, bench_col, b[col.key])
+                cell.number_format = FORMATS.get(col.fmt, "General")
+                cell.font, cell.fill, cell.alignment = st.font(italic=True), st.fill("E7EBF3"), CENTER
+        # band labels down column A (merged over each run of the same band)
+        n = 0
+        while n < len(rows):
+            m = n
+            while m + 1 < len(rows) and cols[rows[m + 1]].band == cols[rows[n]].band:
+                m += 1
+            band = cols[rows[n]]
+            cell = ws.cell(r0 + n, 1, band.band or None)
+            fill = st.fill(BAND_COLORS.get(band.band_key, NAVY)) if band.band else st.fill("FFFFFF")
+            for q in range(n, m + 1):
+                ws.cell(r0 + q, 1).fill = fill
+                ws.cell(r0 + q, 2).border = Border(right=MED, top=MED if q == n and n else None)
+            cell.font = st.font(bold=True, color="FFFFFF", size=9)
+            cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+            if m > n:
+                ws.merge_cells(start_row=r0 + n, start_column=1, end_row=r0 + m, end_column=1)
+            n = m + 1
+        last = r0 + len(rows) - 1
+        ws.freeze_panes = ws.cell(r0, c0)
+        ws.print_title_rows = f"{top}:{hdr_row}"
+        ws.print_title_cols = "A:B"
         self._print_setup(ws)
         return last
 
@@ -505,6 +617,11 @@ class Writer:
             "Breadth counts pillars scoring 60+; Rank Range shows the best/worst rank across alternative pillar weightings.",
             "Lens tabs rank funds within peer groups and colour each group on its own.",
             "Full method, weights and data caveats: Metric Guide, Methodology and Data Quality tabs.",
+            ("Layout: metrics run down the left and fund tickers across the top (scroll down to compare). "
+             "Re-export with 'Funds down the side' for one row per fund with sort/filter buttons."
+             if self.layout == "metrics_down" else
+             "Layout: one row per fund - use the filter buttons in the header row to sort. Shortlist tabs list "
+             "metrics down the left."),
         ]
         for i, ln in enumerate(lines):
             cc = ws.cell(r + 1 + i, 1, f"•  {ln}")
@@ -573,12 +690,12 @@ class Writer:
 
     def master(self):
         ws = self._ws("Master Ranking", "0F4C5C")
-        self.table(ws, self._master_cols(), self.c.ranked, top=1, freeze_cols=4, bench=True)
+        self.table(ws, self._master_cols(), self.c.ranked, top=1, freeze_cols=4, bench=True, swappable=True)
 
     def shortlist(self):
         ws = self._ws("Shortlist", "C9A227")
         tick = [t for t in self.c.ranked if t in set(self.c.shortlist)]
-        self.table(ws, self._master_cols(), tick, top=1, freeze_cols=4)
+        self.table(ws, self._master_cols(), tick, top=1, freeze_cols=4, metrics_down=True)
 
     # 3. Pillar scorecard ---------------------------------------------------------------------------
     def scorecard(self):
@@ -594,7 +711,7 @@ class Writer:
                     m = self.c.d.by_id[stt.metric]
                     cols.append(Col(m.label, lambda t, mid=stt.metric: s.metric_scores.at[t, mid], "score", 9, "score",
                                     band=lab, band_key=p))
-        self.table(ws, cols, self.c.ranked, top=1, freeze_cols=4)
+        self.table(ws, cols, self.c.ranked, top=1, freeze_cols=4, swappable=True)
 
     # 4. Lens tabs --------------------------------------------------------------------------------
     LENS_METRICS = ["nav_ret_3y", "nav_ret_5y", "nav_ret_10y", "nav_ret_15y", "sharpe_3y", "sharpe_5y", "sharpe_10y",
@@ -630,7 +747,7 @@ class Writer:
         self.note(ws, 1, f"{L.label} lens: funds ranked within each group by composite score. Colours are relative "
                          f"WITHIN each group (groups of fewer than 3 funds are coloured against the whole table). "
                          f"A fund can appear in several groups when Morningstar lists several values.")
-        self.table(ws, cols, rows, top=2, groups=groups, freeze_cols=6, group_col=5)
+        self.table(ws, cols, rows, top=2, groups=groups, freeze_cols=6, group_col=5, swappable=True)
 
     def leaders(self):
         s, dg = self.c.scores, self.c.diag
@@ -674,7 +791,7 @@ class Writer:
         for m in ("top_half_pct", "worst_year_5y", "history_years"):
             if m in self.c.df:
                 cols.append(self.metric_col(m, band="Consistency", band_key="consistency", width=10))
-        self.table(ws, cols, self.c.ranked, top=1, freeze_cols=4, bench=True)
+        self.table(ws, cols, self.c.ranked, top=1, freeze_cols=4, bench=True, swappable=True)
 
     # 6. Risk & fit -----------------------------------------------------------------------------
     def risk_fit(self):
@@ -703,7 +820,7 @@ class Writer:
                  else f"{b.get('direction', 'neutral')} beta is green")
         self.note(ws, 1, f"Profile '{c.prof['name']}': {bdesc}; {r2.get('direction', 'neutral')} R-squared is green. "
                          f"Morningstar computes these against the category's standard index; sqrt(R2) estimates correlation.")
-        self.table(ws, cols, self.c.ranked, top=2, freeze_cols=4, bench=True)
+        self.table(ws, cols, self.c.ranked, top=2, freeze_cols=4, bench=True, swappable=True)
 
     def correlation(self):
         """Indicative correlation of calendar-year returns among the top-ranked funds."""
@@ -760,7 +877,7 @@ class Writer:
                  Col("Robust\nLeader", lambda t: bool(dg.robust[t]), "text", 8, band="Stability", band_key="composite")]
         self.note(ws, 1, "How much each fund's rank depends on the pillar weights. 'x2' doubles one pillar's weight. "
                          "Robust Leader = top quintile under every scheme.")
-        self.table(ws, cols, self.c.ranked, top=2, freeze_cols=4)
+        self.table(ws, cols, self.c.ranked, top=2, freeze_cols=4, swappable=True)
 
     # 7b. Recency check ---------------------------------------------------------------------------
     def recency(self):
@@ -800,7 +917,7 @@ class Writer:
         mom = (f" Hot-year themes: {', '.join(hot[:6])} (see Theme Scan)." if hot else " No hot-year themes detected.")
         self.note(ws, 1, f"Recency control: {mode_txt}. Recency Skew = 1Y peer percentile minus ex-latest-year percentile; "
                          f"+{rc.get('surge_flag', 35):.0f} or more = 'Recent surge' (standing leans on one strong year).{mom}")
-        self.table(ws, cols, self.c.ranked, top=2, freeze_cols=4, bench=True)
+        self.table(ws, cols, self.c.ranked, top=2, freeze_cols=4, bench=True, swappable=True)
 
     # 7c. Theme scan ------------------------------------------------------------------------------
     def theme_tab(self):
@@ -894,7 +1011,7 @@ class Writer:
         self.note(ws, 1, "Portfolio characteristics are shaded by level (neutral blue: not good or bad in themselves). "
                          "Active weight = fund sector weight minus the benchmark row in the input. "
                          "Use with the Theme Scan to see which tilts drove the latest year.")
-        self.table(ws, cols, c.ranked, top=2, freeze_cols=4, bench=True)
+        self.table(ws, cols, c.ranked, top=2, freeze_cols=4, bench=True, swappable=True)
 
     # 5c. Medalist inputs ---------------------------------------------------------------------------
     MEDALIST = [("People pillar", ["med_mgr_exp_rk", "med_mgr_ir_rk_12m", "med_mgr_ir_rk_3y", "med_mgr_ir_rk_5y",
@@ -924,7 +1041,7 @@ class Writer:
                 cols.append(cc)
         self.note(ws, 1, "Morningstar Medalist Rating inputs. '(rank)' columns are Morningstar category percentiles where "
                          "0 = best, so lower is green. Index funds have no active-manager data; FundLens does not penalise them for it.")
-        self.table(ws, cols, c.ranked, top=2, freeze_cols=4)
+        self.table(ws, cols, c.ranked, top=2, freeze_cols=4, swappable=True)
 
     # 8b. Data coverage ------------------------------------------------------------------------------
     def coverage(self):
@@ -1162,7 +1279,10 @@ class Writer:
             ("Step 1 - Metric scores", f"Each metric column is converted to a 0-100 percentile among the funds being compared "
                                        f"(100 = best; ties share the average rank). Lower-is-better metrics are inverted; target metrics "
                                        f"are scored by distance from the target. A column is skipped when fewer than "
-                                       f"{sc['min_funds_per_metric']} funds have data."),
+                                       f"{s.min_funds or sc['min_funds_per_metric']} funds have data"
+                                       + (f" (lowered from {sc['min_funds_per_metric']} because only {s.min_funds} "
+                                          "funds are compared)." if s.min_funds and s.min_funds < int(sc['min_funds_per_metric'])
+                                          else ".")),
             ("Step 2 - Horizon blend", f"The 3/5/10/15-year versions of one metric are blended into ONE score ({hw}), with weights "
                                        "renormalised over the horizons a fund has. This avoids counting the same evidence many times."),
             ("Step 3 - Pillars", f"Metric scores are averaged (metric weights in the Metric Guide) into pillar scores. Pillar weights: {pillars}."),
@@ -1263,10 +1383,13 @@ def output_name(c: Comparison) -> str:
     return re.sub(r'[<>:"/\\|?*]', "-", base) + ".xlsx"
 
 
-def write_workbook(c: Comparison, out_dir: str | Path, palette: str = "standard") -> Path:
+def write_workbook(c: Comparison, out_dir: str | Path, palette: str = "standard",
+                   layout: str = "metrics_down") -> Path:
+    """``layout``: 'metrics_down' (metrics down the side, tickers across - default) or 'funds_down'
+    (one row per fund, sortable with Excel filters). Shortlist tabs are always metrics-down."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    w = Writer(c, palette)
+    w = Writer(c, palette, layout)
     wb = w.build()
     stamp = dt.datetime.combine(c.asof or dt.date(2000, 1, 1), dt.time())
     wb.properties.creator = "FundLens"

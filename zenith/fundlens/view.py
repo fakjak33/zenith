@@ -30,7 +30,7 @@ from .engine import run
 from .ingest import load_dataset
 from .profile import PROFILE_DIR, list_profiles, load_profile, to_yaml
 from .quality import QualityLog
-from .render_xlsx import NEUTRAL, PALETTES, _interp, output_name, write_workbook
+from .render_xlsx import LAYOUTS, NEUTRAL, PALETTES, _interp, output_name, write_workbook
 from .results import results_dict  # noqa: F401  (kept for parity with the CLI / skill)
 from .view_priorities import CANDIDATES, render_priorities  # noqa: F401  (CANDIDATES re-exported)
 
@@ -367,11 +367,16 @@ def _export_tab(comps: list, prof_for_run: dict, palette: str) -> None:
     st.caption("One click writes the full-universe workbook and, when an approved list is loaded, the approved-only "
                "workbook. Colours are baked in, so they look the same in Google Sheets (upload to Drive -> Open with "
                "Google Sheets), Excel and LibreOffice.")
+    layout = st.radio("Table layout", list(LAYOUTS), horizontal=True, key="fl_layout",
+                      format_func={"metrics_down": "Metrics down the side, tickers across (scroll down)",
+                                   "funds_down": "Funds down the side (sortable with Excel filters)"}.get,
+                      help="Only where cells go changes - every value and colour is identical in both layouts. "
+                           "Shortlist tabs always list metrics down the side.")
     st.write("**Will create:** " + ", ".join(f"`{output_name(c)}`" for c in comps))
     if st.button("Build workbooks", type="primary"):
         with st.spinner("Writing workbooks..."):
             tmp = Path(tempfile.mkdtemp(prefix="fundlens_out_"))
-            paths = [write_workbook(c, tmp, palette) for c in comps]
+            paths = [write_workbook(c, tmp, palette, layout) for c in comps]
             buf = io.BytesIO()
             with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
                 for p in paths:
