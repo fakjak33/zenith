@@ -344,9 +344,14 @@ def render() -> None:
         st.markdown("##### Visualise")
         v1, v2 = st.columns([1.3, 1])
         with v1:
+            min_pts = max(1, min(5, len(c.df)))          # short lists (e.g. 3 funds) still get a chart
             num_cols = [x for x in c.df.columns if any(x.startswith(p) for p in
                         ("nav_ret_", "sharpe_", "sortino_", "std_dev_", "down_capture_", "up_capture_", "alpha_",
-                         "beta_", "r_squared_", "capture_spread_")) and c.df[x].notna().sum() >= 5]
+                         "beta_", "r_squared_", "capture_spread_")) and c.df[x].notna().sum() >= min_pts]
+        if not num_cols:
+            v1.caption("Not enough return / risk data in this upload to draw the scatter chart.")
+        else:
+          with v1:
             default_x = next((x for x in ("std_dev_5y", "std_dev_3y") if x in num_cols), num_cols[0])
             default_y = next((x for x in ("nav_ret_5y", "nav_ret_3y") if x in num_cols), num_cols[0])
             xa = st.selectbox("X axis", num_cols, num_cols.index(default_x), format_func=d.column_label, key="fl_xa")
