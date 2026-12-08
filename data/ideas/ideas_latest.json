@@ -1,20 +1,20 @@
 {
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-08",
   "disclaimer": "IDEAS fuses MOMENTUM/EDGE/PEAD/FMOM/CAS signals (free/best-effort data) into a daily BUY/SELL idea list with conviction, unusualness and confluence scores. This composite is novel and carries NO out-of-sample track record yet — see its evidence-strength badge and the accumulating diagnostics on the Diagnostics tab. Decision-support and a research prompt, not investment advice, and not a promise of forward returns.",
   "regime": {
     "label": "risk-off",
-    "risk_score": -0.427,
-    "vix_percentile": 0.627,
-    "hy_oas_percentile": 0.964,
+    "risk_score": -0.725,
+    "vix_percentile": 0.865,
+    "hy_oas_percentile": 0.972,
     "curve_10y2y": 0.22,
-    "spy_trend": 0.077
+    "spy_trend": -0.092
   },
   "thin_day": {
-    "long": true,
-    "short": true
+    "long": false,
+    "short": false
   },
-  "n_buy": 2,
-  "n_sell": 4,
+  "n_buy": 7,
+  "n_sell": 10,
   "buy": [
     {
       "ticker": "BOAT",
@@ -26,16 +26,16 @@
         "weight_pct": null
       },
       "side": "long",
-      "net_score": 0.6794,
-      "conviction": 83.97,
-      "unusual": 70.23,
+      "net_score": 0.631,
+      "conviction": 81.55,
+      "unusual": 79.37,
       "coverage_n": 3,
       "group_scores": {
         "technicals": {
-          "score": 0.71,
+          "score": 0.69,
           "coverage": true,
           "explain": {
-            "composite": 14.2,
+            "composite": 13.8,
             "state": "buy",
             "pctile": null,
             "source": "cas.factor_rotation"
@@ -52,11 +52,11 @@
           "explain": {}
         },
         "valuation": {
-          "score": 0.97,
+          "score": 0.966,
           "coverage": true,
           "explain": {
             "cross_sectional": {
-              "universe_pctile": 98.5,
+              "universe_pctile": 98.3,
               "n_universe": 1604,
               "sector_pctile": null,
               "n_sector": null,
@@ -75,7 +75,7 @@
             "blend": {
               "coverage": true,
               "parts": {
-                "cross_sectional": 0.97
+                "cross_sectional": 0.966
               },
               "weights": {
                 "cross_sectional": 0.65
@@ -99,40 +99,40 @@
           "explain": {}
         },
         "macro": {
-          "score": -0.427,
+          "score": -0.725,
           "coverage": true,
           "explain": {
             "regime_label": "risk-off",
-            "risk_score": -0.427,
+            "risk_score": -0.725,
             "beta_used": null,
             "beta_multiplier": 1.0
           }
         }
       },
       "conviction_detail": {
-        "net_score": 0.6794,
+        "net_score": 0.631,
         "coverage_n": 3,
         "components": {
           "technicals": {
-            "score": 0.71,
+            "score": 0.69,
             "weight": 0.17,
-            "contribution": 0.1207
+            "contribution": 0.1173
           },
           "valuation": {
-            "score": 0.97,
+            "score": 0.966,
             "weight": 0.1725,
-            "contribution": 0.1673
+            "contribution": 0.1666
           },
           "macro": {
-            "score": -0.427,
+            "score": -0.725,
             "weight": 0.05,
-            "contribution": -0.0214
+            "contribution": -0.0362
           }
         }
       },
       "unusual_detail": {
-        "unusual": 70.23,
-        "extremity": 0.7023,
+        "unusual": 79.37,
+        "extremity": 0.7937,
         "n_groups": 3,
         "obvious_discount": false
       },
@@ -164,18 +164,18 @@
       "riskreward": {
         "available": true,
         "side": "long",
-        "last_close": 48.78,
-        "atr14": 1.05,
+        "last_close": 50.0,
+        "atr14": 1.04,
         "entry_zone": [
-          48.05,
-          49.27
+          49.25,
+          50.5
         ],
         "stop": 45.3,
         "target": 55.2,
-        "risk_per_share": 3.48,
-        "reward_per_share": 6.42,
-        "rr_ratio": 1.85,
-        "max_drawdown_pct": 0.0713,
+        "risk_per_share": 4.7,
+        "reward_per_share": 5.2,
+        "rr_ratio": 1.11,
+        "max_drawdown_pct": 0.094,
         "scale_in": {
           "style": "scaled",
           "note": "Standard scale-in given moderate signal strength.",
@@ -196,7 +196,7 @@
       "horizon": "6_18m",
       "security_type": "etf",
       "narrative": {
-        "thesis": "BOAT is a Value BUY idea: a buy technical read (composite 14.2); valuation in the 98th percentile of the scan universe.",
+        "thesis": "BOAT is a Value BUY idea: a buy technical read (composite 13.8); valuation in the 98th percentile of the scan universe.",
         "why_now": "No scheduled near-term catalyst identified -- this is a signal-confluence setup, not an event-driven one.",
         "idiosyncratic_risk": "no specific disagreement between price, fundamentals and sentiment was detected -- the main risk is that the composite signal itself proves wrong, not a known structural conflict.",
         "market_view": "Consensus pricing appears broadly aligned with the bullish read across this idea's covered signal groups (2/8 signals bullish).",
@@ -219,16 +219,16 @@
         "weight_pct": null
       },
       "side": "long",
-      "net_score": 0.5265,
-      "conviction": 76.33,
-      "unusual": 58.63,
+      "net_score": 0.4646,
+      "conviction": 73.23,
+      "unusual": 66.72,
       "coverage_n": 3,
       "group_scores": {
         "technicals": {
-          "score": 0.698,
+          "score": 0.644,
           "coverage": true,
           "explain": {
-            "composite": 13.96,
+            "composite": 12.88,
             "state": "buy",
             "pctile": null,
             "source": "cas.factor_rotation"
@@ -245,11 +245,11 @@
           "explain": {}
         },
         "valuation": {
-          "score": 0.6339,
+          "score": 0.6326,
           "coverage": true,
           "explain": {
             "cross_sectional": {
-              "universe_pctile": 85.3,
+              "universe_pctile": 85.2,
               "n_universe": 1604,
               "sector_pctile": 75.0,
               "n_sector": 13,
@@ -268,7 +268,7 @@
             "blend": {
               "coverage": true,
               "parts": {
-                "cross_sectional": 0.706,
+                "cross_sectional": 0.7040000000000001,
                 "sector": 0.5
               },
               "weights": {
@@ -294,40 +294,40 @@
           "explain": {}
         },
         "macro": {
-          "score": -0.427,
+          "score": -0.725,
           "coverage": true,
           "explain": {
             "regime_label": "risk-off",
-            "risk_score": -0.427,
+            "risk_score": -0.725,
             "beta_used": null,
             "beta_multiplier": 1.0
           }
         }
       },
       "conviction_detail": {
-        "net_score": 0.5265,
+        "net_score": 0.4646,
         "coverage_n": 3,
         "components": {
           "technicals": {
-            "score": 0.698,
+            "score": 0.644,
             "weight": 0.17,
-            "contribution": 0.1187
+            "contribution": 0.1095
           },
           "valuation": {
-            "score": 0.6339,
+            "score": 0.6326,
             "weight": 0.1725,
-            "contribution": 0.1093
+            "contribution": 0.1091
           },
           "macro": {
-            "score": -0.427,
+            "score": -0.725,
             "weight": 0.05,
-            "contribution": -0.0214
+            "contribution": -0.0362
           }
         }
       },
       "unusual_detail": {
-        "unusual": 58.63,
-        "extremity": 0.5863,
+        "unusual": 66.72,
+        "extremity": 0.6672,
         "n_groups": 3,
         "obvious_discount": false
       },
@@ -359,18 +359,18 @@
       "riskreward": {
         "available": true,
         "side": "long",
-        "last_close": 22.72,
-        "atr14": 0.69,
+        "last_close": 22.15,
+        "atr14": 0.66,
         "entry_zone": [
-          22.38,
-          22.95
+          21.82,
+          22.37
         ],
-        "stop": 21.01,
+        "stop": 20.49,
         "target": 27.08,
-        "risk_per_share": 1.71,
-        "reward_per_share": 4.36,
-        "rr_ratio": 2.54,
-        "max_drawdown_pct": 0.0755,
+        "risk_per_share": 1.66,
+        "reward_per_share": 4.93,
+        "rr_ratio": 2.97,
+        "max_drawdown_pct": 0.0748,
         "scale_in": {
           "style": "scaled",
           "note": "Standard scale-in given moderate signal strength.",
@@ -385,13 +385,13 @@
             }
           ]
         },
-        "invalidation": "Thesis invalidated if price closes below 21.01 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+        "invalidation": "Thesis invalidated if price closes below 20.49 on a daily-close basis, or if the technical state reverses to the opposite extreme."
       },
       "opportunity_type": "Value",
       "horizon": "6_18m",
       "security_type": "etf",
       "narrative": {
-        "thesis": "DBO is a Value BUY idea: a buy technical read (composite 14.0); valuation in the 85th percentile of the scan universe.",
+        "thesis": "DBO is a Value BUY idea: a buy technical read (composite 12.9); valuation in the 85th percentile of the scan universe.",
         "why_now": "No scheduled near-term catalyst identified -- this is a signal-confluence setup, not an event-driven one.",
         "idiosyncratic_risk": "no specific disagreement between price, fundamentals and sentiment was detected -- the main risk is that the composite signal itself proves wrong, not a known structural conflict.",
         "market_view": "Consensus pricing appears broadly aligned with the bullish read across this idea's covered signal groups (2/8 signals bullish).",
@@ -399,73 +399,294 @@
         "bull_case": "Supportive signal groups: technicals, valuation.",
         "bear_case": "Opposing signal groups: macro.",
         "change_my_mind": [
-          "A daily close through 21.01 (below the current level) invalidates the setup.",
+          "A daily close through 20.49 (below the current level) invalidates the setup.",
           "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
         ]
       }
-    }
-  ],
-  "sell": [
+    },
     {
-      "ticker": "TEM",
+      "ticker": "KEY",
       "meta": {
-        "ticker": "TEM",
-        "name": "Tempus AI Inc. Class A",
+        "ticker": "KEY",
+        "name": "KeyCorp",
         "sector": "",
         "security_type": "stock",
-        "weight_pct": 0.01,
-        "mktcap": 12819501056
+        "weight_pct": 0.03,
+        "mktcap": 21087916032
       },
-      "side": "short",
-      "net_score": -0.5483,
-      "conviction": 77.41,
-      "unusual": 55.96,
-      "coverage_n": 7,
+      "side": "long",
+      "net_score": 0.3844,
+      "conviction": 69.22,
+      "unusual": 61.41,
+      "coverage_n": 6,
       "group_scores": {
         "technicals": {
-          "score": 0.0021,
+          "score": -0.2099,
           "coverage": true,
           "explain": {
-            "composite": 0.0421,
+            "composite": -4.1988,
             "state": "NEUTRAL",
-            "pctile": 45.9,
+            "pctile": 21.2,
             "source": "mom"
           }
         },
         "sentiment": {
-          "score": -0.8,
-          "coverage": true,
-          "explain": {
-            "revisions_pctile": 10.0,
-            "est_rev_pct": -0.73491,
-            "up_frac": 0.4286
-          }
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
         },
         "positioning": {
-          "score": -0.966,
+          "score": 0.978,
           "coverage": true,
           "explain": {
-            "si_float": 23.46,
-            "dtc": 3.79,
-            "si_pctile": 98.3,
+            "si_float": 0.0,
+            "dtc": 0.0,
+            "si_pctile": 1.1,
             "squeeze_risk": false,
-            "held_pct_institutions": 0.58924997
+            "held_pct_institutions": 0.89575
           }
         },
         "valuation": {
-          "score": -0.7566,
+          "score": 0.5521,
           "coverage": true,
           "explain": {
             "cross_sectional": {
-              "universe_pctile": 12.1,
+              "universe_pctile": 77.5,
               "n_universe": 1604,
-              "sector_pctile": 12.3,
+              "sector_pctile": 77.8,
               "n_sector": 1007,
               "multiples": {
-                "ep": null,
-                "book_yield": 0.03903166193772061,
-                "sales_yield": 0.11749071324029871,
-                "fcf_yield": 0.003214132185091558
+                "ep": 0.09142270365824291,
+                "book_yield": 0.7685156949349282,
+                "sales_yield": 0.36843521217852276,
+                "fcf_yield": null
+              }
+            },
+            "own_history": {
+              "pctile": null,
+              "n": 5,
+              "state": "building"
+            },
+            "blend": {
+              "coverage": true,
+              "parts": {
+                "cross_sectional": 0.55,
+                "sector": 0.5559999999999999
+              },
+              "weights": {
+                "cross_sectional": 0.65,
+                "sector": 0.35
+              }
+            }
+          }
+        },
+        "fundamentals": {
+          "score": 0.4662,
+          "coverage": true,
+          "explain": {
+            "returnOnEquity": 0.11174,
+            "profitMargins": 0.27987,
+            "revenueGrowth": 0.115,
+            "earningsGrowth": 0.244
+          }
+        },
+        "catalyst": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "risk_reward": {
+          "score": 0.7041,
+          "coverage": true,
+          "explain": {
+            "coverage": true,
+            "parts": {
+              "structural_rr": 0.9522220618678022,
+              "lottery_penalty": 0.456
+            }
+          }
+        },
+        "macro": {
+          "score": -0.7743,
+          "coverage": true,
+          "explain": {
+            "regime_label": "risk-off",
+            "risk_score": -0.725,
+            "beta_used": 1.068,
+            "beta_multiplier": 1.07
+          }
+        }
+      },
+      "conviction_detail": {
+        "net_score": 0.3844,
+        "coverage_n": 6,
+        "components": {
+          "technicals": {
+            "score": -0.2099,
+            "weight": 0.17,
+            "contribution": -0.0357
+          },
+          "positioning": {
+            "score": 0.978,
+            "weight": 0.15,
+            "contribution": 0.1467
+          },
+          "valuation": {
+            "score": 0.5521,
+            "weight": 0.1725,
+            "contribution": 0.0952
+          },
+          "fundamentals": {
+            "score": 0.4662,
+            "weight": 0.11,
+            "contribution": 0.0513
+          },
+          "risk_reward": {
+            "score": 0.7041,
+            "weight": 0.1,
+            "contribution": 0.0704
+          },
+          "macro": {
+            "score": -0.7743,
+            "weight": 0.05,
+            "contribution": -0.0387
+          }
+        }
+      },
+      "unusual_detail": {
+        "unusual": 61.41,
+        "extremity": 0.6141,
+        "n_groups": 6,
+        "obvious_discount": false
+      },
+      "divergence": {
+        "flags": [
+          {
+            "type": "price_below_fundamentals",
+            "detail": "Price momentum is negative while fundamentals are improving -- the market may be pricing a decline the data does not support."
+          },
+          {
+            "type": "cheap_and_falling",
+            "detail": "Valuation screens cheap while price momentum is still negative -- classic value-trap risk unless a catalyst is present."
+          }
+        ],
+        "has_divergence": true,
+        "n_flags": 2
+      },
+      "confluence": {
+        "direction": "bullish",
+        "agree": 4,
+        "disagree": 2,
+        "neutral": 0,
+        "no_data": 2,
+        "n_covered": 6,
+        "n_total": 8,
+        "per_group": {
+          "technicals": "bearish",
+          "sentiment": "no_data",
+          "positioning": "bullish",
+          "valuation": "bullish",
+          "fundamentals": "bullish",
+          "catalyst": "no_data",
+          "risk_reward": "bullish",
+          "macro": "bearish"
+        },
+        "label": "4/8 signals bullish"
+      },
+      "riskreward": {
+        "available": true,
+        "side": "long",
+        "last_close": 19.14,
+        "atr14": 0.5,
+        "entry_zone": [
+          18.85,
+          19.33
+        ],
+        "stop": 17.89,
+        "target": 23.52,
+        "risk_per_share": 1.25,
+        "reward_per_share": 4.38,
+        "rr_ratio": 3.51,
+        "max_drawdown_pct": 0.0653,
+        "scale_in": {
+          "style": "immediate",
+          "note": "Breakout already confirmed on the daily close -- full position size is reasonable at the current entry zone."
+        },
+        "invalidation": "Thesis invalidated if price closes below 17.89 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+      },
+      "opportunity_type": "Mispricing",
+      "horizon": "6_18m",
+      "security_type": "stock",
+      "narrative": {
+        "thesis": "KEY is a Mispricing BUY idea: a neutral technical read (composite -4.2); valuation in the 78th percentile of the scan universe.",
+        "why_now": "No scheduled near-term catalyst identified -- this is a signal-confluence setup, not an event-driven one.",
+        "idiosyncratic_risk": "Price momentum is negative while fundamentals are improving -- the market may be pricing a decline the data does not support.",
+        "market_view": "The market's current pricing is consistent with the negative/positive signal that created this divergence in the first place.",
+        "zenith_view": "Price momentum is negative while fundamentals are improving -- the market may be pricing a decline the data does not support.",
+        "bull_case": "Supportive signal groups: positioning, valuation, fundamentals, risk_reward.",
+        "bear_case": "Opposing signal groups: technicals, macro.",
+        "change_my_mind": [
+          "A daily close through 17.89 (below the current level) invalidates the setup.",
+          "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
+        ]
+      }
+    },
+    {
+      "ticker": "ALB",
+      "meta": {
+        "ticker": "ALB",
+        "name": "Albemarle Corp.",
+        "sector": "",
+        "security_type": "stock",
+        "weight_pct": 0.02,
+        "mktcap": 9755284480
+      },
+      "side": "long",
+      "net_score": 0.2715,
+      "conviction": 63.58,
+      "unusual": 66.92,
+      "coverage_n": 6,
+      "group_scores": {
+        "technicals": {
+          "score": -0.5129,
+          "coverage": true,
+          "explain": {
+            "composite": -10.2589,
+            "state": "STRONG BEARISH",
+            "pctile": 3.3,
+            "source": "mom"
+          }
+        },
+        "sentiment": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "positioning": {
+          "score": 0.922,
+          "coverage": true,
+          "explain": {
+            "si_float": 0.19,
+            "dtc": 0.08,
+            "si_pctile": 3.9,
+            "squeeze_risk": false,
+            "held_pct_institutions": 1.0218
+          }
+        },
+        "valuation": {
+          "score": 0.5592,
+          "coverage": true,
+          "explain": {
+            "cross_sectional": {
+              "universe_pctile": 77.4,
+              "n_universe": 1604,
+              "sector_pctile": 79.0,
+              "n_sector": 1007,
+              "multiples": {
+                "ep": 0.050048241499981834,
+                "book_yield": 0.8488663856296428,
+                "sales_yield": 0.6288130041547562,
+                "fcf_yield": 0.12775553702624687
               }
             },
             "own_history": {
@@ -476,8 +697,8 @@
             "blend": {
               "coverage": true,
               "parts": {
-                "cross_sectional": -0.758,
-                "sector": -0.754
+                "cross_sectional": 0.5480000000000002,
+                "sector": 0.58
               },
               "weights": {
                 "cross_sectional": 0.65,
@@ -487,15 +708,15 @@
           }
         },
         "fundamentals": {
-          "score": -0.3252,
+          "score": 0.3484,
           "coverage": true,
           "explain": {
-            "returnOnEquity": -0.3755,
-            "profitMargins": -0.12541,
-            "revenueGrowth": 0.231,
-            "debtToEquity": 286.152,
-            "currentRatio": 2.605,
-            "fcf_yield": 0.0032
+            "returnOnEquity": 0.07047,
+            "profitMargins": 0.11078,
+            "revenueGrowth": 0.188,
+            "debtToEquity": 18.467,
+            "currentRatio": 2.344,
+            "fcf_yield": 0.1278
           }
         },
         "catalyst": {
@@ -504,114 +725,370 @@
           "explain": {}
         },
         "risk_reward": {
-          "score": -0.213,
+          "score": 0.6802,
           "coverage": true,
           "explain": {
             "coverage": true,
             "parts": {
-              "structural_rr": -0.07295573286341467,
-              "lottery_penalty": -0.353
+              "structural_rr": 0.9973640917923955,
+              "lottery_penalty": 0.363
             }
           }
         },
         "macro": {
-          "score": -0.854,
+          "score": -0.9925,
           "coverage": true,
           "explain": {
             "regime_label": "risk-off",
-            "risk_score": -0.427,
-            "beta_used": 3.613,
-            "beta_multiplier": 2.0
+            "risk_score": -0.725,
+            "beta_used": 1.369,
+            "beta_multiplier": 1.37
           }
         }
       },
       "conviction_detail": {
-        "net_score": -0.5483,
-        "coverage_n": 7,
+        "net_score": 0.2715,
+        "coverage_n": 6,
         "components": {
           "technicals": {
-            "score": 0.0021,
+            "score": -0.5129,
             "weight": 0.17,
-            "contribution": 0.0004
-          },
-          "sentiment": {
-            "score": -0.8,
-            "weight": 0.15,
-            "contribution": -0.12
+            "contribution": -0.0872
           },
           "positioning": {
-            "score": -0.966,
+            "score": 0.922,
             "weight": 0.15,
-            "contribution": -0.1449
+            "contribution": 0.1383
           },
           "valuation": {
-            "score": -0.7566,
+            "score": 0.5592,
             "weight": 0.1725,
-            "contribution": -0.1305
+            "contribution": 0.0965
           },
           "fundamentals": {
-            "score": -0.3252,
+            "score": 0.3484,
             "weight": 0.11,
-            "contribution": -0.0358
+            "contribution": 0.0383
           },
           "risk_reward": {
-            "score": -0.213,
+            "score": 0.6802,
             "weight": 0.1,
-            "contribution": -0.0213
+            "contribution": 0.068
           },
           "macro": {
-            "score": -0.854,
+            "score": -0.9925,
             "weight": 0.05,
-            "contribution": -0.0427
+            "contribution": -0.0496
           }
         }
       },
       "unusual_detail": {
-        "unusual": 55.96,
-        "extremity": 0.5596,
+        "unusual": 66.92,
+        "extremity": 0.6692,
+        "n_groups": 6,
+        "obvious_discount": false
+      },
+      "divergence": {
+        "flags": [
+          {
+            "type": "price_below_fundamentals",
+            "detail": "Price momentum is negative while fundamentals are improving -- the market may be pricing a decline the data does not support."
+          },
+          {
+            "type": "cheap_and_falling",
+            "detail": "Valuation screens cheap while price momentum is still negative -- classic value-trap risk unless a catalyst is present."
+          }
+        ],
+        "has_divergence": true,
+        "n_flags": 2
+      },
+      "confluence": {
+        "direction": "bullish",
+        "agree": 4,
+        "disagree": 2,
+        "neutral": 0,
+        "no_data": 2,
+        "n_covered": 6,
+        "n_total": 8,
+        "per_group": {
+          "technicals": "bearish",
+          "sentiment": "no_data",
+          "positioning": "bullish",
+          "valuation": "bullish",
+          "fundamentals": "bullish",
+          "catalyst": "no_data",
+          "risk_reward": "bullish",
+          "macro": "bearish"
+        },
+        "label": "4/8 signals bullish"
+      },
+      "riskreward": {
+        "available": true,
+        "side": "long",
+        "last_close": 82.75,
+        "atr14": 3.19,
+        "entry_zone": [
+          81.5,
+          83.57
+        ],
+        "stop": 74.78,
+        "target": 214.35,
+        "risk_per_share": 7.96,
+        "reward_per_share": 131.6,
+        "rr_ratio": 16.52,
+        "max_drawdown_pct": 0.0963,
+        "scale_in": {
+          "style": "scaled",
+          "note": "Standard scale-in given moderate signal strength.",
+          "tranches": [
+            {
+              "pct": 50,
+              "when": "initial"
+            },
+            {
+              "pct": 50,
+              "when": "on confirmation or a pullback"
+            }
+          ]
+        },
+        "invalidation": "Thesis invalidated if price closes below 74.78 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+      },
+      "opportunity_type": "Mispricing",
+      "horizon": "6_18m",
+      "security_type": "stock",
+      "narrative": {
+        "thesis": "ALB is a Mispricing BUY idea: a strong bearish technical read (composite -10.3); valuation in the 77th percentile of the scan universe.",
+        "why_now": "No scheduled near-term catalyst identified -- this is a signal-confluence setup, not an event-driven one.",
+        "idiosyncratic_risk": "Price momentum is negative while fundamentals are improving -- the market may be pricing a decline the data does not support.",
+        "market_view": "The market's current pricing is consistent with the negative/positive signal that created this divergence in the first place.",
+        "zenith_view": "Price momentum is negative while fundamentals are improving -- the market may be pricing a decline the data does not support.",
+        "bull_case": "Supportive signal groups: positioning, valuation, fundamentals, risk_reward.",
+        "bear_case": "Opposing signal groups: technicals, macro.",
+        "change_my_mind": [
+          "A daily close through 74.78 (below the current level) invalidates the setup.",
+          "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
+        ]
+      }
+    },
+    {
+      "ticker": "C",
+      "meta": {
+        "ticker": "C",
+        "name": "Citigroup Inc.",
+        "sector": "",
+        "security_type": "stock",
+        "weight_pct": 0.32,
+        "mktcap": 187584331776
+      },
+      "side": "long",
+      "net_score": 0.4065,
+      "conviction": 70.33,
+      "unusual": 58.93,
+      "coverage_n": 7,
+      "group_scores": {
+        "technicals": {
+          "score": -0.1634,
+          "coverage": true,
+          "explain": {
+            "composite": -3.2675,
+            "state": "NEUTRAL",
+            "pctile": 26.1,
+            "source": "mom"
+          }
+        },
+        "sentiment": {
+          "score": 0.5397,
+          "coverage": true,
+          "explain": {
+            "revisions_pctile": 73.1,
+            "est_rev_pct": 0.02112,
+            "up_frac": 1.0,
+            "iv_spread_bp": 48.8,
+            "borrow_flag": false
+          }
+        },
+        "positioning": {
+          "score": 0.926,
+          "coverage": true,
+          "explain": {
+            "si_float": 0.04,
+            "dtc": 0.06,
+            "si_pctile": 3.7,
+            "squeeze_risk": false,
+            "held_pct_institutions": 0.81424004
+          }
+        },
+        "valuation": {
+          "score": 0.6426,
+          "coverage": true,
+          "explain": {
+            "cross_sectional": {
+              "universe_pctile": 82.2,
+              "n_universe": 1604,
+              "sector_pctile": 82.0,
+              "n_sector": 1007,
+              "multiples": {
+                "ep": 0.0905320742011744,
+                "book_yield": 1.0201182102780888,
+                "sales_yield": 0.44406160413346746,
+                "fcf_yield": null
+              }
+            },
+            "own_history": {
+              "pctile": null,
+              "n": 5,
+              "state": "building"
+            },
+            "blend": {
+              "coverage": true,
+              "parts": {
+                "cross_sectional": 0.644,
+                "sector": 0.64
+              },
+              "weights": {
+                "cross_sectional": 0.65,
+                "sector": 0.35
+              }
+            }
+          }
+        },
+        "fundamentals": {
+          "score": 0.4065,
+          "coverage": true,
+          "explain": {
+            "returnOnEquity": 0.09353,
+            "profitMargins": 0.23208,
+            "revenueGrowth": 0.08,
+            "earningsGrowth": 0.534
+          }
+        },
+        "catalyst": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "risk_reward": {
+          "score": 0.6106,
+          "coverage": true,
+          "explain": {
+            "coverage": true,
+            "parts": {
+              "structural_rr": 0.7332280675500714,
+              "lottery_penalty": 0.488
+            }
+          }
+        },
+        "macro": {
+          "score": -0.8366,
+          "coverage": true,
+          "explain": {
+            "regime_label": "risk-off",
+            "risk_score": -0.725,
+            "beta_used": 1.154,
+            "beta_multiplier": 1.15
+          }
+        }
+      },
+      "conviction_detail": {
+        "net_score": 0.4065,
+        "coverage_n": 7,
+        "components": {
+          "technicals": {
+            "score": -0.1634,
+            "weight": 0.17,
+            "contribution": -0.0278
+          },
+          "sentiment": {
+            "score": 0.5397,
+            "weight": 0.15,
+            "contribution": 0.081
+          },
+          "positioning": {
+            "score": 0.926,
+            "weight": 0.15,
+            "contribution": 0.1389
+          },
+          "valuation": {
+            "score": 0.6426,
+            "weight": 0.1725,
+            "contribution": 0.1108
+          },
+          "fundamentals": {
+            "score": 0.4065,
+            "weight": 0.11,
+            "contribution": 0.0447
+          },
+          "risk_reward": {
+            "score": 0.6106,
+            "weight": 0.1,
+            "contribution": 0.0611
+          },
+          "macro": {
+            "score": -0.8366,
+            "weight": 0.05,
+            "contribution": -0.0418
+          }
+        }
+      },
+      "unusual_detail": {
+        "unusual": 58.93,
+        "extremity": 0.5893,
         "n_groups": 7,
         "obvious_discount": false
       },
       "divergence": {
-        "flags": [],
-        "has_divergence": false,
-        "n_flags": 0
+        "flags": [
+          {
+            "type": "price_below_fundamentals",
+            "detail": "Price momentum is negative while fundamentals are improving -- the market may be pricing a decline the data does not support."
+          },
+          {
+            "type": "price_vs_sentiment",
+            "detail": "Price momentum and analyst/options sentiment point in opposite directions."
+          },
+          {
+            "type": "cheap_and_falling",
+            "detail": "Valuation screens cheap while price momentum is still negative -- classic value-trap risk unless a catalyst is present."
+          }
+        ],
+        "has_divergence": true,
+        "n_flags": 3
       },
       "confluence": {
-        "direction": "bearish",
-        "agree": 6,
-        "disagree": 0,
-        "neutral": 1,
+        "direction": "bullish",
+        "agree": 5,
+        "disagree": 2,
+        "neutral": 0,
         "no_data": 1,
         "n_covered": 7,
         "n_total": 8,
         "per_group": {
-          "technicals": "neutral",
-          "sentiment": "bearish",
-          "positioning": "bearish",
-          "valuation": "bearish",
-          "fundamentals": "bearish",
+          "technicals": "bearish",
+          "sentiment": "bullish",
+          "positioning": "bullish",
+          "valuation": "bullish",
+          "fundamentals": "bullish",
           "catalyst": "no_data",
-          "risk_reward": "bearish",
+          "risk_reward": "bullish",
           "macro": "bearish"
         },
-        "label": "6/8 signals bearish"
+        "label": "5/8 signals bullish"
       },
       "riskreward": {
         "available": true,
-        "side": "short",
-        "last_close": 64.11,
-        "atr14": 5.5,
+        "side": "long",
+        "last_close": 114.99,
+        "atr14": 3.11,
         "entry_zone": [
-          63.47,
-          65.07
+          113.26,
+          116.13
         ],
-        "stop": 85.93,
-        "target": 41.55,
-        "risk_per_share": 21.82,
-        "reward_per_share": 22.56,
-        "rr_ratio": 1.03,
-        "max_drawdown_pct": 0.3404,
+        "stop": 107.21,
+        "target": 144.14,
+        "risk_per_share": 7.78,
+        "reward_per_share": 29.16,
+        "rr_ratio": 3.75,
+        "max_drawdown_pct": 0.0676,
         "scale_in": {
           "style": "scaled",
           "note": "Signal is not yet decisive -- scale in.",
@@ -634,48 +1111,48 @@
             }
           ]
         },
-        "invalidation": "Thesis invalidated if price closes above 85.93 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+        "invalidation": "Thesis invalidated if price closes below 107.21 on a daily-close basis, or if the technical state reverses to the opposite extreme."
       },
-      "opportunity_type": "Risk-Off Hedge",
-      "horizon": "months",
+      "opportunity_type": "Mispricing",
+      "horizon": "6_18m",
       "security_type": "stock",
       "narrative": {
-        "thesis": "TEM is a Risk-Off Hedge SELL/SHORT idea: a neutral technical read (composite 0.0); valuation in the 12th percentile of the scan universe; analyst EPS estimates moving -73.5% over the trailing quarter.",
+        "thesis": "C is a Mispricing BUY idea: a neutral technical read (composite -3.3); valuation in the 82th percentile of the scan universe; analyst EPS estimates moving +2.1% over the trailing quarter.",
         "why_now": "No scheduled near-term catalyst identified -- this is a signal-confluence setup, not an event-driven one.",
-        "idiosyncratic_risk": "this name also carries an elevated idiosyncratic-volatility (lottery/MAXbeta) profile, which historically predicts underperformance independent of direction.",
-        "market_view": "Consensus pricing appears broadly aligned with the bearish read across this idea's covered signal groups (6/8 signals bearish).",
-        "zenith_view": "Zenith's fused read agrees with the bearish direction and ranks it by how unusual/extreme the configuration is, not just how positive it looks.",
-        "bull_case": "No individual group scores strongly positive; this idea rests on the overall blend.",
-        "bear_case": "Opposing signal groups: sentiment, positioning, valuation, fundamentals, risk_reward, macro.",
+        "idiosyncratic_risk": "Price momentum is negative while fundamentals are improving -- the market may be pricing a decline the data does not support.",
+        "market_view": "The market's current pricing is consistent with the negative/positive signal that created this divergence in the first place.",
+        "zenith_view": "Price momentum is negative while fundamentals are improving -- the market may be pricing a decline the data does not support.",
+        "bull_case": "Supportive signal groups: sentiment, positioning, valuation, fundamentals, risk_reward.",
+        "bear_case": "Opposing signal groups: technicals, macro.",
         "change_my_mind": [
-          "A daily close through 85.93 (above the current level) invalidates the setup.",
+          "A daily close through 107.21 (below the current level) invalidates the setup.",
           "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
         ]
       }
     },
     {
-      "ticker": "ROIV",
+      "ticker": "CFG",
       "meta": {
-        "ticker": "ROIV",
-        "name": "Roivant Sciences Ltd.",
+        "ticker": "CFG",
+        "name": "Citizens Financial Group Inc.",
         "sector": "",
         "security_type": "stock",
-        "weight_pct": 0.02,
-        "mktcap": 32916828160
+        "weight_pct": 0.04,
+        "mktcap": 25642160128
       },
-      "side": "short",
-      "net_score": -0.3466,
-      "conviction": 67.33,
-      "unusual": 61.5,
+      "side": "long",
+      "net_score": 0.367,
+      "conviction": 68.35,
+      "unusual": 60.35,
       "coverage_n": 6,
       "group_scores": {
         "technicals": {
-          "score": 0.6446,
+          "score": -0.2147,
           "coverage": true,
           "explain": {
-            "composite": 12.8912,
-            "state": "STRONG BULLISH",
-            "pctile": 99.4,
+            "composite": -4.2943,
+            "state": "NEUTRAL",
+            "pctile": 21.0,
             "source": "mom"
           }
         },
@@ -685,30 +1162,507 @@
           "explain": {}
         },
         "positioning": {
-          "score": -0.672,
+          "score": 0.978,
           "coverage": true,
           "explain": {
-            "si_float": 9.85,
-            "dtc": 6.57,
-            "si_pctile": 83.6,
-            "squeeze_risk": true,
-            "held_pct_institutions": 0.78803
+            "si_float": 0.0,
+            "dtc": 0.0,
+            "si_pctile": 1.1,
+            "squeeze_risk": false,
+            "held_pct_institutions": 1.01729
           }
         },
         "valuation": {
-          "score": -0.7404,
+          "score": 0.5206,
           "coverage": true,
           "explain": {
             "cross_sectional": {
-              "universe_pctile": 12.7,
+              "universe_pctile": 76.1,
               "n_universe": 1604,
-              "sector_pctile": 13.5,
+              "sector_pctile": 75.9,
               "n_sector": 1007,
               "multiples": {
-                "ep": null,
-                "book_yield": 0.16245837999070317,
-                "sales_yield": 0.00028933041996889123,
-                "fcf_yield": -0.0428902979752017
+                "ep": 0.08068010748849361,
+                "book_yield": 0.9083013475013811,
+                "sales_yield": 0.3337904816506527,
+                "fcf_yield": null
+              }
+            },
+            "own_history": {
+              "pctile": null,
+              "n": 5,
+              "state": "building"
+            },
+            "blend": {
+              "coverage": true,
+              "parts": {
+                "cross_sectional": 0.5219999999999999,
+                "sector": 0.5180000000000001
+              },
+              "weights": {
+                "cross_sectional": 0.65,
+                "sector": 0.35
+              }
+            }
+          }
+        },
+        "fundamentals": {
+          "score": 0.4514,
+          "coverage": true,
+          "explain": {
+            "returnOnEquity": 0.08896,
+            "profitMargins": 0.27019,
+            "revenueGrowth": 0.119,
+            "earningsGrowth": 0.343
+          }
+        },
+        "catalyst": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "risk_reward": {
+          "score": 0.6623,
+          "coverage": true,
+          "explain": {
+            "coverage": true,
+            "parts": {
+              "structural_rr": 0.8526749041058493,
+              "lottery_penalty": 0.47200000000000003
+            }
+          }
+        },
+        "macro": {
+          "score": -0.7939,
+          "coverage": true,
+          "explain": {
+            "regime_label": "risk-off",
+            "risk_score": -0.725,
+            "beta_used": 1.095,
+            "beta_multiplier": 1.09
+          }
+        }
+      },
+      "conviction_detail": {
+        "net_score": 0.367,
+        "coverage_n": 6,
+        "components": {
+          "technicals": {
+            "score": -0.2147,
+            "weight": 0.17,
+            "contribution": -0.0365
+          },
+          "positioning": {
+            "score": 0.978,
+            "weight": 0.15,
+            "contribution": 0.1467
+          },
+          "valuation": {
+            "score": 0.5206,
+            "weight": 0.1725,
+            "contribution": 0.0898
+          },
+          "fundamentals": {
+            "score": 0.4514,
+            "weight": 0.11,
+            "contribution": 0.0497
+          },
+          "risk_reward": {
+            "score": 0.6623,
+            "weight": 0.1,
+            "contribution": 0.0662
+          },
+          "macro": {
+            "score": -0.7939,
+            "weight": 0.05,
+            "contribution": -0.0397
+          }
+        }
+      },
+      "unusual_detail": {
+        "unusual": 60.35,
+        "extremity": 0.6035,
+        "n_groups": 6,
+        "obvious_discount": false
+      },
+      "divergence": {
+        "flags": [
+          {
+            "type": "price_below_fundamentals",
+            "detail": "Price momentum is negative while fundamentals are improving -- the market may be pricing a decline the data does not support."
+          },
+          {
+            "type": "cheap_and_falling",
+            "detail": "Valuation screens cheap while price momentum is still negative -- classic value-trap risk unless a catalyst is present."
+          }
+        ],
+        "has_divergence": true,
+        "n_flags": 2
+      },
+      "confluence": {
+        "direction": "bullish",
+        "agree": 4,
+        "disagree": 2,
+        "neutral": 0,
+        "no_data": 2,
+        "n_covered": 6,
+        "n_total": 8,
+        "per_group": {
+          "technicals": "bearish",
+          "sentiment": "no_data",
+          "positioning": "bullish",
+          "valuation": "bullish",
+          "fundamentals": "bullish",
+          "catalyst": "no_data",
+          "risk_reward": "bullish",
+          "macro": "bearish"
+        },
+        "label": "4/8 signals bullish"
+      },
+      "riskreward": {
+        "available": true,
+        "side": "long",
+        "last_close": 57.78,
+        "atr14": 1.71,
+        "entry_zone": [
+          56.92,
+          58.36
+        ],
+        "stop": 53.52,
+        "target": 74.14,
+        "risk_per_share": 4.27,
+        "reward_per_share": 16.35,
+        "rr_ratio": 3.83,
+        "max_drawdown_pct": 0.0738,
+        "scale_in": {
+          "style": "scaled",
+          "note": "Signal is not yet decisive -- scale in.",
+          "tranches": [
+            {
+              "pct": 25,
+              "when": "initial"
+            },
+            {
+              "pct": 25,
+              "when": "on confirmation"
+            },
+            {
+              "pct": 25,
+              "when": "on a favorable pullback"
+            },
+            {
+              "pct": 25,
+              "when": "after the catalyst/technical confirms"
+            }
+          ]
+        },
+        "invalidation": "Thesis invalidated if price closes below 53.52 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+      },
+      "opportunity_type": "Mispricing",
+      "horizon": "6_18m",
+      "security_type": "stock",
+      "narrative": {
+        "thesis": "CFG is a Mispricing BUY idea: a neutral technical read (composite -4.3); valuation in the 76th percentile of the scan universe.",
+        "why_now": "No scheduled near-term catalyst identified -- this is a signal-confluence setup, not an event-driven one.",
+        "idiosyncratic_risk": "Price momentum is negative while fundamentals are improving -- the market may be pricing a decline the data does not support.",
+        "market_view": "The market's current pricing is consistent with the negative/positive signal that created this divergence in the first place.",
+        "zenith_view": "Price momentum is negative while fundamentals are improving -- the market may be pricing a decline the data does not support.",
+        "bull_case": "Supportive signal groups: positioning, valuation, fundamentals, risk_reward.",
+        "bear_case": "Opposing signal groups: technicals, macro.",
+        "change_my_mind": [
+          "A daily close through 53.52 (below the current level) invalidates the setup.",
+          "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
+        ]
+      }
+    },
+    {
+      "ticker": "SNDK",
+      "meta": {
+        "ticker": "SNDK",
+        "name": "Sandisk Corp.",
+        "sector": "",
+        "security_type": "stock",
+        "weight_pct": 0.26
+      },
+      "side": "long",
+      "net_score": 0.2491,
+      "conviction": 62.45,
+      "unusual": 59.17,
+      "coverage_n": 6,
+      "group_scores": {
+        "technicals": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "sentiment": {
+          "score": 0.5479,
+          "coverage": true,
+          "explain": {
+            "revisions_pctile": 71.9,
+            "est_rev_pct": 0.07221,
+            "up_frac": 0.7778,
+            "iv_spread_bp": 78.1,
+            "borrow_flag": false
+          }
+        },
+        "positioning": {
+          "score": 0.12,
+          "coverage": true,
+          "explain": {
+            "si_float": 3.75,
+            "dtc": 0.46,
+            "si_pctile": 44.0,
+            "squeeze_risk": false,
+            "held_pct_institutions": 0.76872003
+          }
+        },
+        "valuation": {
+          "score": 0.4196,
+          "coverage": true,
+          "explain": {
+            "cross_sectional": {
+              "universe_pctile": 70.7,
+              "n_universe": 1604,
+              "sector_pctile": 71.5,
+              "n_sector": 1007,
+              "multiples": {
+                "ep": 0.2124711424350234,
+                "book_yield": 0.21384322682586296,
+                "sales_yield": 0.3457516611724999,
+                "fcf_yield": 0.13415613988725747
+              }
+            },
+            "own_history": {
+              "pctile": null,
+              "n": 5,
+              "state": "building"
+            },
+            "blend": {
+              "coverage": true,
+              "parts": {
+                "cross_sectional": 0.41400000000000003,
+                "sector": 0.43
+              },
+              "weights": {
+                "cross_sectional": 0.65,
+                "sector": 0.35
+              }
+            }
+          }
+        },
+        "fundamentals": {
+          "score": 0.9817,
+          "coverage": true,
+          "explain": {
+            "returnOnEquity": 1.41174,
+            "profitMargins": 0.67039,
+            "revenueGrowth": 3.779,
+            "earningsGrowth": 69.096,
+            "debtToEquity": 1.108,
+            "currentRatio": 2.58,
+            "fcf_yield": 0.1342
+          }
+        },
+        "catalyst": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "risk_reward": {
+          "score": -0.481,
+          "coverage": true,
+          "explain": {
+            "coverage": true,
+            "parts": {
+              "lottery_penalty": -0.4809999999999999
+            }
+          }
+        },
+        "macro": {
+          "score": -1.0,
+          "coverage": true,
+          "explain": {
+            "regime_label": "risk-off",
+            "risk_score": -0.725,
+            "beta_used": 3.547,
+            "beta_multiplier": 2.0
+          }
+        }
+      },
+      "conviction_detail": {
+        "net_score": 0.2491,
+        "coverage_n": 6,
+        "components": {
+          "sentiment": {
+            "score": 0.5479,
+            "weight": 0.15,
+            "contribution": 0.0822
+          },
+          "positioning": {
+            "score": 0.12,
+            "weight": 0.15,
+            "contribution": 0.018
+          },
+          "valuation": {
+            "score": 0.4196,
+            "weight": 0.1725,
+            "contribution": 0.0724
+          },
+          "fundamentals": {
+            "score": 0.9817,
+            "weight": 0.11,
+            "contribution": 0.108
+          },
+          "risk_reward": {
+            "score": -0.481,
+            "weight": 0.1,
+            "contribution": -0.0481
+          },
+          "macro": {
+            "score": -1.0,
+            "weight": 0.05,
+            "contribution": -0.05
+          }
+        }
+      },
+      "unusual_detail": {
+        "unusual": 59.17,
+        "extremity": 0.5917,
+        "n_groups": 6,
+        "obvious_discount": false
+      },
+      "divergence": {
+        "flags": [],
+        "has_divergence": false,
+        "n_flags": 0
+      },
+      "confluence": {
+        "direction": "bullish",
+        "agree": 4,
+        "disagree": 2,
+        "neutral": 0,
+        "no_data": 2,
+        "n_covered": 6,
+        "n_total": 8,
+        "per_group": {
+          "technicals": "no_data",
+          "sentiment": "bullish",
+          "positioning": "bullish",
+          "valuation": "bullish",
+          "fundamentals": "bullish",
+          "catalyst": "no_data",
+          "risk_reward": "bearish",
+          "macro": "bearish"
+        },
+        "label": "4/8 signals bullish"
+      },
+      "riskreward": {
+        "available": true,
+        "side": "long",
+        "last_close": 89.96,
+        "atr14": 11.19,
+        "entry_zone": [
+          88.61,
+          90.86
+        ],
+        "stop": 61.98,
+        "target": 291.88,
+        "risk_per_share": 27.98,
+        "reward_per_share": 201.92,
+        "rr_ratio": 7.22,
+        "max_drawdown_pct": 0.3111,
+        "scale_in": {
+          "style": "scaled",
+          "note": "Standard scale-in given moderate signal strength.",
+          "tranches": [
+            {
+              "pct": 50,
+              "when": "initial"
+            },
+            {
+              "pct": 50,
+              "when": "on confirmation or a pullback"
+            }
+          ]
+        },
+        "invalidation": "Thesis invalidated if price closes below 61.98 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+      },
+      "opportunity_type": "Quality",
+      "horizon": "6_18m",
+      "security_type": "stock",
+      "narrative": {
+        "thesis": "SNDK is a Quality BUY idea: valuation in the 71th percentile of the scan universe; analyst EPS estimates moving +7.2% over the trailing quarter.",
+        "why_now": "No scheduled near-term catalyst identified -- this is a signal-confluence setup, not an event-driven one.",
+        "idiosyncratic_risk": "this name also carries an elevated idiosyncratic-volatility (lottery/MAXbeta) profile, which historically predicts underperformance independent of direction.",
+        "market_view": "Consensus pricing appears broadly aligned with the bullish read across this idea's covered signal groups (4/8 signals bullish).",
+        "zenith_view": "Zenith's fused read agrees with the bullish direction and ranks it by how unusual/extreme the configuration is, not just how positive it looks.",
+        "bull_case": "Supportive signal groups: sentiment, positioning, valuation, fundamentals.",
+        "bear_case": "Opposing signal groups: risk_reward, macro.",
+        "change_my_mind": [
+          "A daily close through 61.98 (below the current level) invalidates the setup.",
+          "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
+        ]
+      }
+    }
+  ],
+  "sell": [
+    {
+      "ticker": "H",
+      "meta": {
+        "ticker": "H",
+        "name": "Hyatt Hotels Corp. Class A",
+        "sector": "",
+        "security_type": "stock",
+        "weight_pct": 0.01,
+        "mktcap": 17910351872
+      },
+      "side": "short",
+      "net_score": -0.4734,
+      "conviction": 73.67,
+      "unusual": 63.23,
+      "coverage_n": 6,
+      "group_scores": {
+        "technicals": {
+          "score": 0.2595,
+          "coverage": true,
+          "explain": {
+            "composite": 5.1895,
+            "state": "BULLISH",
+            "pctile": 75.6,
+            "source": "mom"
+          }
+        },
+        "sentiment": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "positioning": {
+          "score": -0.992,
+          "coverage": true,
+          "explain": {
+            "si_float": 32.93,
+            "dtc": 6.12,
+            "si_pctile": 99.6,
+            "squeeze_risk": true,
+            "held_pct_institutions": 1.2734101
+          }
+        },
+        "valuation": {
+          "score": -0.5703,
+          "coverage": true,
+          "explain": {
+            "cross_sectional": {
+              "universe_pctile": 21.1,
+              "n_universe": 1604,
+              "sector_pctile": 22.2,
+              "n_sector": 1007,
+              "multiples": {
+                "ep": 0.010447273914462945,
+                "book_yield": 0.1857057459029134,
+                "sales_yield": 0.18941656175830393,
+                "fcf_yield": 0.011259535510391494
               }
             },
             "own_history": {
@@ -719,8 +1673,8 @@
             "blend": {
               "coverage": true,
               "parts": {
-                "cross_sectional": -0.746,
-                "sector": -0.73
+                "cross_sectional": -0.578,
+                "sector": -0.556
               },
               "weights": {
                 "cross_sectional": 0.65,
@@ -730,15 +1684,15 @@
           }
         },
         "fundamentals": {
-          "score": -0.4305,
+          "score": -0.5233,
           "coverage": true,
           "explain": {
-            "returnOnEquity": -0.08515,
-            "profitMargins": 0.0,
-            "revenueGrowth": -0.335,
-            "debtToEquity": 2.177,
-            "currentRatio": 16.721,
-            "fcf_yield": -0.0429
+            "returnOnEquity": 0.05252,
+            "profitMargins": 0.057210002,
+            "revenueGrowth": -0.153,
+            "debtToEquity": 132.686,
+            "currentRatio": 0.627,
+            "fcf_yield": 0.0113
           }
         },
         "catalyst": {
@@ -747,66 +1701,66 @@
           "explain": {}
         },
         "risk_reward": {
-          "score": -0.6885,
+          "score": -0.4628,
           "coverage": true,
           "explain": {
             "coverage": true,
             "parts": {
-              "structural_rr": -0.9999939310906102,
-              "lottery_penalty": -0.377
+              "structural_rr": -0.9026788289000431,
+              "lottery_penalty": -0.022999999999999972
             }
           }
         },
         "macro": {
-          "score": -0.5141,
+          "score": -0.986,
           "coverage": true,
           "explain": {
             "regime_label": "risk-off",
-            "risk_score": -0.427,
-            "beta_used": 1.204,
-            "beta_multiplier": 1.2
+            "risk_score": -0.725,
+            "beta_used": 1.36,
+            "beta_multiplier": 1.36
           }
         }
       },
       "conviction_detail": {
-        "net_score": -0.3466,
+        "net_score": -0.4734,
         "coverage_n": 6,
         "components": {
           "technicals": {
-            "score": 0.6446,
+            "score": 0.2595,
             "weight": 0.17,
-            "contribution": 0.1096
+            "contribution": 0.0441
           },
           "positioning": {
-            "score": -0.672,
+            "score": -0.992,
             "weight": 0.15,
-            "contribution": -0.1008
+            "contribution": -0.1488
           },
           "valuation": {
-            "score": -0.7404,
+            "score": -0.5703,
             "weight": 0.1725,
-            "contribution": -0.1277
+            "contribution": -0.0984
           },
           "fundamentals": {
-            "score": -0.4305,
+            "score": -0.5233,
             "weight": 0.11,
-            "contribution": -0.0474
+            "contribution": -0.0576
           },
           "risk_reward": {
-            "score": -0.6885,
+            "score": -0.4628,
             "weight": 0.1,
-            "contribution": -0.0689
+            "contribution": -0.0463
           },
           "macro": {
-            "score": -0.5141,
+            "score": -0.986,
             "weight": 0.05,
-            "contribution": -0.0257
+            "contribution": -0.0493
           }
         }
       },
       "unusual_detail": {
-        "unusual": 61.5,
-        "extremity": 0.615,
+        "unusual": 63.23,
+        "extremity": 0.6323,
         "n_groups": 6,
         "obvious_discount": false
       },
@@ -847,37 +1801,437 @@
       "riskreward": {
         "available": true,
         "side": "short",
-        "last_close": 47.19,
-        "atr14": 1.51,
+        "last_close": 191.64,
+        "atr14": 4.87,
         "entry_zone": [
-          46.72,
-          47.9
+          189.72,
+          194.51
         ],
-        "stop": 50.96,
-        "target": 20.1,
-        "risk_per_share": 3.77,
-        "reward_per_share": 27.09,
-        "rr_ratio": 7.19,
-        "max_drawdown_pct": 0.0798,
+        "stop": 203.8,
+        "target": 138.96,
+        "risk_per_share": 12.16,
+        "reward_per_share": 52.68,
+        "rr_ratio": 4.33,
+        "max_drawdown_pct": 0.0635,
         "scale_in": {
-          "style": "immediate",
-          "note": "Breakout already confirmed on the daily close -- full position size is reasonable at the current entry zone."
+          "style": "scaled",
+          "note": "Standard scale-in given moderate signal strength.",
+          "tranches": [
+            {
+              "pct": 50,
+              "when": "initial"
+            },
+            {
+              "pct": 50,
+              "when": "on confirmation or a pullback"
+            }
+          ]
         },
-        "invalidation": "Thesis invalidated if price closes above 50.96 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+        "invalidation": "Thesis invalidated if price closes above 203.80 on a daily-close basis, or if the technical state reverses to the opposite extreme."
       },
       "opportunity_type": "Fundamental/Technical Divergence",
       "horizon": "months",
       "security_type": "stock",
       "narrative": {
-        "thesis": "ROIV is a Fundamental/Technical Divergence SELL/SHORT idea: a strong bullish technical read (composite 12.9); valuation in the 13th percentile of the scan universe.",
+        "thesis": "H is a Fundamental/Technical Divergence SELL/SHORT idea: a bullish technical read (composite 5.2); valuation in the 21th percentile of the scan universe.",
         "why_now": "Catalyst: a heavily-shorted position now showing rising price momentum (squeeze risk).",
-        "idiosyncratic_risk": "Price momentum is positive while fundamentals are deteriorating -- possible momentum without underlying support. this name also carries an elevated idiosyncratic-volatility (lottery/MAXbeta) profile, which historically predicts underperformance independent of direction.",
+        "idiosyncratic_risk": "Price momentum is positive while fundamentals are deteriorating -- possible momentum without underlying support.",
         "market_view": "The market's current pricing is consistent with the negative/positive signal that created this divergence in the first place.",
         "zenith_view": "Price momentum is positive while fundamentals are deteriorating -- possible momentum without underlying support.",
         "bull_case": "Supportive signal groups: technicals.",
         "bear_case": "Opposing signal groups: positioning, valuation, fundamentals, risk_reward, macro.",
         "change_my_mind": [
-          "A daily close through 50.96 (above the current level) invalidates the setup.",
+          "A daily close through 203.80 (above the current level) invalidates the setup.",
+          "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
+        ]
+      }
+    },
+    {
+      "ticker": "VOT",
+      "meta": {
+        "ticker": "VOT",
+        "name": "Vanguard Mid-Cap Growth ETF",
+        "sector": "Growth",
+        "security_type": "etf",
+        "weight_pct": null
+      },
+      "side": "short",
+      "net_score": -0.5522,
+      "conviction": 77.61,
+      "unusual": 59.18,
+      "coverage_n": 3,
+      "group_scores": {
+        "technicals": {
+          "score": -0.287,
+          "coverage": true,
+          "explain": {
+            "composite": -5.74,
+            "state": "sell",
+            "pctile": null,
+            "source": "cas.factor_rotation"
+          }
+        },
+        "sentiment": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "positioning": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "valuation": {
+          "score": -0.7634,
+          "coverage": true,
+          "explain": {
+            "cross_sectional": {
+              "universe_pctile": 18.2,
+              "n_universe": 1604,
+              "sector_pctile": 0.0,
+              "n_sector": 20,
+              "multiples": {
+                "ep": 0.02942927166025295,
+                "book_yield": null,
+                "sales_yield": null,
+                "fcf_yield": null
+              }
+            },
+            "own_history": {
+              "pctile": null,
+              "n": 4,
+              "state": "building"
+            },
+            "blend": {
+              "coverage": true,
+              "parts": {
+                "cross_sectional": -0.636,
+                "sector": -1.0
+              },
+              "weights": {
+                "cross_sectional": 0.65,
+                "sector": 0.35
+              }
+            }
+          }
+        },
+        "fundamentals": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "catalyst": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "risk_reward": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "macro": {
+          "score": -0.725,
+          "coverage": true,
+          "explain": {
+            "regime_label": "risk-off",
+            "risk_score": -0.725,
+            "beta_used": null,
+            "beta_multiplier": 1.0
+          }
+        }
+      },
+      "conviction_detail": {
+        "net_score": -0.5522,
+        "coverage_n": 3,
+        "components": {
+          "technicals": {
+            "score": -0.287,
+            "weight": 0.17,
+            "contribution": -0.0488
+          },
+          "valuation": {
+            "score": -0.7634,
+            "weight": 0.1725,
+            "contribution": -0.1317
+          },
+          "macro": {
+            "score": -0.725,
+            "weight": 0.05,
+            "contribution": -0.0362
+          }
+        }
+      },
+      "unusual_detail": {
+        "unusual": 59.18,
+        "extremity": 0.5918,
+        "n_groups": 3,
+        "obvious_discount": false
+      },
+      "divergence": {
+        "flags": [],
+        "has_divergence": false,
+        "n_flags": 0
+      },
+      "confluence": {
+        "direction": "bearish",
+        "agree": 3,
+        "disagree": 0,
+        "neutral": 0,
+        "no_data": 5,
+        "n_covered": 3,
+        "n_total": 8,
+        "per_group": {
+          "technicals": "bearish",
+          "sentiment": "no_data",
+          "positioning": "no_data",
+          "valuation": "bearish",
+          "fundamentals": "no_data",
+          "catalyst": "no_data",
+          "risk_reward": "no_data",
+          "macro": "bearish"
+        },
+        "label": "3/8 signals bearish"
+      },
+      "riskreward": {
+        "available": true,
+        "side": "short",
+        "last_close": 286.89,
+        "atr14": 6.56,
+        "entry_zone": [
+          284.03,
+          291.2
+        ],
+        "stop": 307.07,
+        "target": 248.97,
+        "risk_per_share": 20.18,
+        "reward_per_share": 37.92,
+        "rr_ratio": 1.88,
+        "max_drawdown_pct": 0.0703,
+        "scale_in": {
+          "style": "scaled",
+          "note": "Standard scale-in given moderate signal strength.",
+          "tranches": [
+            {
+              "pct": 50,
+              "when": "initial"
+            },
+            {
+              "pct": 50,
+              "when": "on confirmation or a pullback"
+            }
+          ]
+        },
+        "invalidation": "Thesis invalidated if price closes above 307.07 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+      },
+      "opportunity_type": "Short Thesis",
+      "horizon": "months",
+      "security_type": "etf",
+      "narrative": {
+        "thesis": "VOT is a Short Thesis SELL/SHORT idea: a sell technical read (composite -5.7); valuation in the 18th percentile of the scan universe.",
+        "why_now": "No scheduled near-term catalyst identified -- this is a signal-confluence setup, not an event-driven one.",
+        "idiosyncratic_risk": "no specific disagreement between price, fundamentals and sentiment was detected -- the main risk is that the composite signal itself proves wrong, not a known structural conflict.",
+        "market_view": "Consensus pricing appears broadly aligned with the bearish read across this idea's covered signal groups (3/8 signals bearish).",
+        "zenith_view": "Zenith's fused read agrees with the bearish direction and ranks it by how unusual/extreme the configuration is, not just how positive it looks.",
+        "bull_case": "No individual group scores strongly positive; this idea rests on the overall blend.",
+        "bear_case": "Opposing signal groups: technicals, valuation, macro.",
+        "change_my_mind": [
+          "A daily close through 307.07 (above the current level) invalidates the setup.",
+          "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
+        ]
+      }
+    },
+    {
+      "ticker": "COMT",
+      "meta": {
+        "ticker": "COMT",
+        "name": "COMT",
+        "sector": "equity",
+        "security_type": "etf",
+        "weight_pct": null
+      },
+      "side": "short",
+      "net_score": -0.3796,
+      "conviction": 68.98,
+      "unusual": 65.64,
+      "coverage_n": 3,
+      "group_scores": {
+        "technicals": {
+          "score": 0.2975,
+          "coverage": true,
+          "explain": {
+            "composite": 5.95,
+            "state": null,
+            "pctile": null,
+            "source": "ideas.panel(price_only_fallback)"
+          }
+        },
+        "sentiment": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "positioning": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "valuation": {
+          "score": -0.9467,
+          "coverage": true,
+          "explain": {
+            "cross_sectional": {
+              "universe_pctile": 4.1,
+              "n_universe": 1604,
+              "sector_pctile": 0.0,
+              "n_sector": 231,
+              "multiples": {
+                "ep": 0.011874971277413222,
+                "book_yield": null,
+                "sales_yield": null,
+                "fcf_yield": null
+              }
+            },
+            "own_history": {
+              "pctile": null,
+              "n": 4,
+              "state": "building"
+            },
+            "blend": {
+              "coverage": true,
+              "parts": {
+                "cross_sectional": -0.9179999999999999,
+                "sector": -1.0
+              },
+              "weights": {
+                "cross_sectional": 0.65,
+                "sector": 0.35
+              }
+            }
+          }
+        },
+        "fundamentals": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "catalyst": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "risk_reward": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "macro": {
+          "score": -0.725,
+          "coverage": true,
+          "explain": {
+            "regime_label": "risk-off",
+            "risk_score": -0.725,
+            "beta_used": null,
+            "beta_multiplier": 1.0
+          }
+        }
+      },
+      "conviction_detail": {
+        "net_score": -0.3796,
+        "coverage_n": 3,
+        "components": {
+          "technicals": {
+            "score": 0.2975,
+            "weight": 0.17,
+            "contribution": 0.0506
+          },
+          "valuation": {
+            "score": -0.9467,
+            "weight": 0.1725,
+            "contribution": -0.1633
+          },
+          "macro": {
+            "score": -0.725,
+            "weight": 0.05,
+            "contribution": -0.0362
+          }
+        }
+      },
+      "unusual_detail": {
+        "unusual": 65.64,
+        "extremity": 0.6564,
+        "n_groups": 3,
+        "obvious_discount": false
+      },
+      "divergence": {
+        "flags": [],
+        "has_divergence": false,
+        "n_flags": 0
+      },
+      "confluence": {
+        "direction": "bearish",
+        "agree": 2,
+        "disagree": 1,
+        "neutral": 0,
+        "no_data": 5,
+        "n_covered": 3,
+        "n_total": 8,
+        "per_group": {
+          "technicals": "bullish",
+          "sentiment": "no_data",
+          "positioning": "no_data",
+          "valuation": "bearish",
+          "fundamentals": "no_data",
+          "catalyst": "no_data",
+          "risk_reward": "no_data",
+          "macro": "bearish"
+        },
+        "label": "2/8 signals bearish"
+      },
+      "riskreward": {
+        "available": true,
+        "side": "short",
+        "last_close": 33.53,
+        "atr14": 0.58,
+        "entry_zone": [
+          33.19,
+          34.03
+        ],
+        "stop": 39.69,
+        "target": 24.24,
+        "risk_per_share": 6.16,
+        "reward_per_share": 9.29,
+        "rr_ratio": 1.51,
+        "max_drawdown_pct": 0.1838,
+        "scale_in": {
+          "style": "scaled",
+          "note": "Standard scale-in given moderate signal strength.",
+          "tranches": [
+            {
+              "pct": 50,
+              "when": "initial"
+            },
+            {
+              "pct": 50,
+              "when": "on confirmation or a pullback"
+            }
+          ]
+        },
+        "invalidation": "Thesis invalidated if price closes above 39.69 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+      },
+      "opportunity_type": "Short Thesis",
+      "horizon": "months",
+      "security_type": "etf",
+      "narrative": {
+        "thesis": "COMT is a Short Thesis SELL/SHORT idea: a mixed technical read (composite 6.0); valuation in the 4th percentile of the scan universe.",
+        "why_now": "No scheduled near-term catalyst identified -- this is a signal-confluence setup, not an event-driven one.",
+        "idiosyncratic_risk": "no specific disagreement between price, fundamentals and sentiment was detected -- the main risk is that the composite signal itself proves wrong, not a known structural conflict.",
+        "market_view": "Consensus pricing appears broadly aligned with the bearish read across this idea's covered signal groups (2/8 signals bearish).",
+        "zenith_view": "Zenith's fused read agrees with the bearish direction and ranks it by how unusual/extreme the configuration is, not just how positive it looks.",
+        "bull_case": "Supportive signal groups: technicals.",
+        "bear_case": "Opposing signal groups: valuation, macro.",
+        "change_my_mind": [
+          "A daily close through 39.69 (above the current level) invalidates the setup.",
           "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
         ]
       }
@@ -893,18 +2247,18 @@
         "mktcap": 17223532544
       },
       "side": "short",
-      "net_score": -0.3629,
-      "conviction": 68.14,
-      "unusual": 60.59,
+      "net_score": -0.3856,
+      "conviction": 69.28,
+      "unusual": 63.69,
       "coverage_n": 6,
       "group_scores": {
         "technicals": {
-          "score": 0.2956,
+          "score": 0.2775,
           "coverage": true,
           "explain": {
-            "composite": 5.9113,
+            "composite": 5.5498,
             "state": "BULLISH",
-            "pctile": 79.0,
+            "pctile": 76.7,
             "source": "mom"
           }
         },
@@ -914,30 +2268,30 @@
           "explain": {}
         },
         "positioning": {
-          "score": -0.724,
+          "score": -0.72,
           "coverage": true,
           "explain": {
             "si_float": 10.82,
             "dtc": 2.87,
-            "si_pctile": 86.2,
+            "si_pctile": 86.0,
             "squeeze_risk": true,
-            "held_pct_institutions": 1.0332199
+            "held_pct_institutions": 1.08716
           }
         },
         "valuation": {
-          "score": -0.7892,
+          "score": -0.8299,
           "coverage": true,
           "explain": {
             "cross_sectional": {
-              "universe_pctile": 10.4,
+              "universe_pctile": 8.4,
               "n_universe": 1604,
-              "sector_pctile": 10.8,
+              "sector_pctile": 8.7,
               "n_sector": 1007,
               "multiples": {
-                "ep": 0.0029267373259103473,
-                "book_yield": 0.0949867783153924,
-                "sales_yield": 0.053869645155260396,
-                "fcf_yield": 0.014881525963321698
+                "ep": 0.002215155776842726,
+                "book_yield": 0.07125656317482193,
+                "sales_yield": 0.04063565543077249,
+                "fcf_yield": 0.010441334949763037
               }
             },
             "own_history": {
@@ -948,8 +2302,8 @@
             "blend": {
               "coverage": true,
               "parts": {
-                "cross_sectional": -0.792,
-                "sector": -0.784
+                "cross_sectional": -0.8320000000000001,
+                "sector": -0.826
               },
               "weights": {
                 "cross_sectional": 0.65,
@@ -959,16 +2313,16 @@
           }
         },
         "fundamentals": {
-          "score": 0.3015,
+          "score": 0.301,
           "coverage": true,
           "explain": {
             "returnOnEquity": 0.042129997,
             "profitMargins": 0.05531,
             "revenueGrowth": 1.183,
             "earningsGrowth": 2.978,
-            "debtToEquity": 64.77,
+            "debtToEquity": 65.29,
             "currentRatio": 1.924,
-            "fcf_yield": 0.0149
+            "fcf_yield": 0.0104
           }
         },
         "catalyst": {
@@ -977,66 +2331,66 @@
           "explain": {}
         },
         "risk_reward": {
-          "score": -0.7098,
+          "score": -0.6932,
           "coverage": true,
           "explain": {
             "coverage": true,
             "parts": {
-              "structural_rr": -0.9526428649110527,
-              "lottery_penalty": -0.467
+              "structural_rr": -0.9033379751098797,
+              "lottery_penalty": -0.483
             }
           }
         },
         "macro": {
-          "score": -0.8156,
+          "score": -1.0,
           "coverage": true,
           "explain": {
             "regime_label": "risk-off",
-            "risk_score": -0.427,
-            "beta_used": 1.91,
-            "beta_multiplier": 1.91
+            "risk_score": -0.725,
+            "beta_used": 1.813,
+            "beta_multiplier": 1.81
           }
         }
       },
       "conviction_detail": {
-        "net_score": -0.3629,
+        "net_score": -0.3856,
         "coverage_n": 6,
         "components": {
           "technicals": {
-            "score": 0.2956,
+            "score": 0.2775,
             "weight": 0.17,
-            "contribution": 0.0503
+            "contribution": 0.0472
           },
           "positioning": {
-            "score": -0.724,
+            "score": -0.72,
             "weight": 0.15,
-            "contribution": -0.1086
+            "contribution": -0.108
           },
           "valuation": {
-            "score": -0.7892,
+            "score": -0.8299,
             "weight": 0.1725,
-            "contribution": -0.1361
+            "contribution": -0.1432
           },
           "fundamentals": {
-            "score": 0.3015,
+            "score": 0.301,
             "weight": 0.11,
-            "contribution": 0.0332
+            "contribution": 0.0331
           },
           "risk_reward": {
-            "score": -0.7098,
+            "score": -0.6932,
             "weight": 0.1,
-            "contribution": -0.071
+            "contribution": -0.0693
           },
           "macro": {
-            "score": -0.8156,
+            "score": -1.0,
             "weight": 0.05,
-            "contribution": -0.0408
+            "contribution": -0.05
           }
         }
       },
       "unusual_detail": {
-        "unusual": 60.59,
-        "extremity": 0.6059,
+        "unusual": 63.69,
+        "extremity": 0.6369,
         "n_groups": 6,
         "obvious_discount": false
       },
@@ -1073,18 +2427,18 @@
       "riskreward": {
         "available": true,
         "side": "short",
-        "last_close": 143.97,
-        "atr14": 11.37,
+        "last_close": 140.39,
+        "atr14": 11.78,
         "entry_zone": [
-          142.53,
-          146.13
+          138.99,
+          142.5
         ],
-        "stop": 172.4,
-        "target": 71.41,
-        "risk_per_share": 28.43,
-        "reward_per_share": 72.56,
-        "rr_ratio": 2.55,
-        "max_drawdown_pct": 0.1975,
+        "stop": 169.85,
+        "target": 71.86,
+        "risk_per_share": 29.45,
+        "reward_per_share": 68.53,
+        "rr_ratio": 2.33,
+        "max_drawdown_pct": 0.2098,
         "scale_in": {
           "style": "scaled",
           "note": "Standard scale-in given moderate signal strength.",
@@ -1099,13 +2453,13 @@
             }
           ]
         },
-        "invalidation": "Thesis invalidated if price closes above 172.40 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+        "invalidation": "Thesis invalidated if price closes above 169.85 on a daily-close basis, or if the technical state reverses to the opposite extreme."
       },
       "opportunity_type": "Short Thesis",
       "horizon": "months",
       "security_type": "stock",
       "narrative": {
-        "thesis": "LSCC is a Short Thesis SELL/SHORT idea: a bullish technical read (composite 5.9); valuation in the 10th percentile of the scan universe.",
+        "thesis": "LSCC is a Short Thesis SELL/SHORT idea: a bullish technical read (composite 5.5); valuation in the 8th percentile of the scan universe.",
         "why_now": "Catalyst: a heavily-shorted position now showing rising price momentum (squeeze risk).",
         "idiosyncratic_risk": "Heavily shorted while price momentum turns positive -- a short-squeeze setup, not necessarily a fundamentals-driven move. this name also carries an elevated idiosyncratic-volatility (lottery/MAXbeta) profile, which historically predicts underperformance independent of direction.",
         "market_view": "The market's current pricing is consistent with the negative/positive signal that created this divergence in the first place.",
@@ -1113,34 +2467,35 @@
         "bull_case": "Supportive signal groups: technicals, fundamentals.",
         "bear_case": "Opposing signal groups: positioning, valuation, risk_reward, macro.",
         "change_my_mind": [
-          "A daily close through 172.40 (above the current level) invalidates the setup.",
+          "A daily close through 169.85 (above the current level) invalidates the setup.",
           "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
         ]
       }
     },
     {
-      "ticker": "COMT",
+      "ticker": "GSAT",
       "meta": {
-        "ticker": "COMT",
-        "name": "COMT",
-        "sector": "equity",
-        "security_type": "etf",
-        "weight_pct": null
+        "ticker": "GSAT",
+        "name": "Globalstar Inc.",
+        "sector": "",
+        "security_type": "stock",
+        "weight_pct": 0.01,
+        "mktcap": 11190039552
       },
       "side": "short",
-      "net_score": -0.3164,
-      "conviction": 65.82,
-      "unusual": 57.73,
-      "coverage_n": 3,
+      "net_score": -0.4412,
+      "conviction": 72.06,
+      "unusual": 60.74,
+      "coverage_n": 5,
       "group_scores": {
         "technicals": {
-          "score": 0.357,
+          "score": 0.2192,
           "coverage": true,
           "explain": {
-            "composite": 7.14,
-            "state": null,
-            "pctile": null,
-            "source": "ideas.panel(price_only_fallback)"
+            "composite": 4.384,
+            "state": "NEUTRAL",
+            "pctile": 70.9,
+            "source": "mom"
           }
         },
         "sentiment": {
@@ -1154,19 +2509,19 @@
           "explain": {}
         },
         "valuation": {
-          "score": -0.948,
+          "score": -0.8926,
           "coverage": true,
           "explain": {
             "cross_sectional": {
-              "universe_pctile": 4.0,
+              "universe_pctile": 5.3,
               "n_universe": 1604,
-              "sector_pctile": 0.0,
-              "n_sector": 231,
+              "sector_pctile": 5.5,
+              "n_sector": 1007,
               "multiples": {
-                "ep": 0.011874971277413222,
-                "book_yield": null,
-                "sales_yield": null,
-                "fcf_yield": null
+                "ep": null,
+                "book_yield": 0.02493588360926967,
+                "sales_yield": 0.02497583088844925,
+                "fcf_yield": -0.03407451640255944
               }
             },
             "own_history": {
@@ -1177,8 +2532,8 @@
             "blend": {
               "coverage": true,
               "parts": {
-                "cross_sectional": -0.92,
-                "sector": -1.0
+                "cross_sectional": -0.894,
+                "sector": -0.89
               },
               "weights": {
                 "cross_sectional": 0.65,
@@ -1188,9 +2543,16 @@
           }
         },
         "fundamentals": {
-          "score": 0.0,
-          "coverage": false,
-          "explain": {}
+          "score": -0.6585,
+          "coverage": true,
+          "explain": {
+            "returnOnEquity": -0.21388,
+            "profitMargins": -0.24723,
+            "revenueGrowth": -0.04,
+            "debtToEquity": 147.679,
+            "currentRatio": 1.589,
+            "fcf_yield": -0.0341
+          }
         },
         "catalyst": {
           "score": 0.0,
@@ -1198,88 +2560,1094 @@
           "explain": {}
         },
         "risk_reward": {
-          "score": 0.0,
-          "coverage": false,
-          "explain": {}
+          "score": -0.2665,
+          "coverage": true,
+          "explain": {
+            "coverage": true,
+            "parts": {
+              "structural_rr": -0.9989726090970951,
+              "lottery_penalty": 0.466
+            }
+          }
         },
         "macro": {
-          "score": -0.427,
+          "score": -1.0,
           "coverage": true,
           "explain": {
             "regime_label": "risk-off",
-            "risk_score": -0.427,
-            "beta_used": null,
-            "beta_multiplier": 1.0
+            "risk_score": -0.725,
+            "beta_used": 1.494,
+            "beta_multiplier": 1.49
           }
         }
       },
       "conviction_detail": {
-        "net_score": -0.3164,
-        "coverage_n": 3,
+        "net_score": -0.4412,
+        "coverage_n": 5,
         "components": {
           "technicals": {
-            "score": 0.357,
+            "score": 0.2192,
             "weight": 0.17,
-            "contribution": 0.0607
+            "contribution": 0.0373
           },
           "valuation": {
-            "score": -0.948,
+            "score": -0.8926,
             "weight": 0.1725,
-            "contribution": -0.1635
+            "contribution": -0.154
+          },
+          "fundamentals": {
+            "score": -0.6585,
+            "weight": 0.11,
+            "contribution": -0.0724
+          },
+          "risk_reward": {
+            "score": -0.2665,
+            "weight": 0.1,
+            "contribution": -0.0267
           },
           "macro": {
-            "score": -0.427,
+            "score": -1.0,
             "weight": 0.05,
-            "contribution": -0.0214
+            "contribution": -0.05
           }
         }
       },
       "unusual_detail": {
-        "unusual": 57.73,
-        "extremity": 0.5773,
-        "n_groups": 3,
+        "unusual": 60.74,
+        "extremity": 0.6074,
+        "n_groups": 5,
         "obvious_discount": false
       },
       "divergence": {
-        "flags": [],
-        "has_divergence": false,
-        "n_flags": 0
+        "flags": [
+          {
+            "type": "price_above_fundamentals",
+            "detail": "Price momentum is positive while fundamentals are deteriorating -- possible momentum without underlying support."
+          }
+        ],
+        "has_divergence": true,
+        "n_flags": 1
       },
       "confluence": {
         "direction": "bearish",
-        "agree": 2,
+        "agree": 4,
         "disagree": 1,
         "neutral": 0,
-        "no_data": 5,
-        "n_covered": 3,
+        "no_data": 3,
+        "n_covered": 5,
         "n_total": 8,
         "per_group": {
           "technicals": "bullish",
           "sentiment": "no_data",
           "positioning": "no_data",
           "valuation": "bearish",
-          "fundamentals": "no_data",
+          "fundamentals": "bearish",
           "catalyst": "no_data",
-          "risk_reward": "no_data",
+          "risk_reward": "bearish",
           "macro": "bearish"
         },
-        "label": "2/8 signals bearish"
+        "label": "4/8 signals bearish"
       },
       "riskreward": {
         "available": true,
         "side": "short",
-        "last_close": 34.26,
-        "atr14": 0.61,
+        "last_close": 86.74,
+        "atr14": 0.86,
         "entry_zone": [
-          33.92,
-          34.77
+          85.87,
+          88.04
         ],
-        "stop": 39.69,
-        "target": 24.24,
-        "risk_per_share": 5.43,
-        "reward_per_share": 10.02,
-        "rr_ratio": 1.84,
-        "max_drawdown_pct": 0.1586,
+        "stop": 88.88,
+        "target": 54.13,
+        "risk_per_share": 2.14,
+        "reward_per_share": 32.61,
+        "rr_ratio": 15.23,
+        "max_drawdown_pct": 0.0247,
+        "scale_in": {
+          "style": "scaled",
+          "note": "Signal is not yet decisive -- scale in.",
+          "tranches": [
+            {
+              "pct": 25,
+              "when": "initial"
+            },
+            {
+              "pct": 25,
+              "when": "on confirmation"
+            },
+            {
+              "pct": 25,
+              "when": "on a favorable pullback"
+            },
+            {
+              "pct": 25,
+              "when": "after the catalyst/technical confirms"
+            }
+          ]
+        },
+        "invalidation": "Thesis invalidated if price closes above 88.88 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+      },
+      "opportunity_type": "Fundamental/Technical Divergence",
+      "horizon": "months",
+      "security_type": "stock",
+      "narrative": {
+        "thesis": "GSAT is a Fundamental/Technical Divergence SELL/SHORT idea: a neutral technical read (composite 4.4); valuation in the 5th percentile of the scan universe.",
+        "why_now": "No scheduled near-term catalyst identified -- this is a signal-confluence setup, not an event-driven one.",
+        "idiosyncratic_risk": "Price momentum is positive while fundamentals are deteriorating -- possible momentum without underlying support.",
+        "market_view": "The market's current pricing is consistent with the negative/positive signal that created this divergence in the first place.",
+        "zenith_view": "Price momentum is positive while fundamentals are deteriorating -- possible momentum without underlying support.",
+        "bull_case": "Supportive signal groups: technicals.",
+        "bear_case": "Opposing signal groups: valuation, fundamentals, risk_reward, macro.",
+        "change_my_mind": [
+          "A daily close through 88.88 (above the current level) invalidates the setup.",
+          "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
+        ]
+      }
+    },
+    {
+      "ticker": "SMMT",
+      "meta": {
+        "ticker": "SMMT",
+        "name": "Summit Therapeutics Inc.",
+        "sector": "",
+        "security_type": "stock",
+        "weight_pct": 0.0,
+        "mktcap": 22785273856
+      },
+      "side": "short",
+      "net_score": -0.5091,
+      "conviction": 75.45,
+      "unusual": 56.46,
+      "coverage_n": 6,
+      "group_scores": {
+        "technicals": {
+          "score": 0.1794,
+          "coverage": true,
+          "explain": {
+            "composite": 3.5886,
+            "state": "NEUTRAL",
+            "pctile": 66.0,
+            "source": "mom"
+          }
+        },
+        "sentiment": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "positioning": {
+          "score": -0.974,
+          "coverage": true,
+          "explain": {
+            "si_float": 25.52,
+            "dtc": 8.24,
+            "si_pctile": 98.7,
+            "squeeze_risk": true,
+            "held_pct_institutions": 0.17497998
+          }
+        },
+        "valuation": {
+          "score": -0.8159,
+          "coverage": true,
+          "explain": {
+            "cross_sectional": {
+              "universe_pctile": 9.1,
+              "n_universe": 1604,
+              "sector_pctile": 9.4,
+              "n_sector": 1007,
+              "multiples": {
+                "ep": null,
+                "book_yield": 0.03957398917247741,
+                "sales_yield": null,
+                "fcf_yield": -0.014993388721636742
+              }
+            },
+            "own_history": {
+              "pctile": null,
+              "n": 4,
+              "state": "building"
+            },
+            "blend": {
+              "coverage": true,
+              "parts": {
+                "cross_sectional": -0.818,
+                "sector": -0.812
+              },
+              "weights": {
+                "cross_sectional": 0.65,
+                "sector": 0.35
+              }
+            }
+          }
+        },
+        "fundamentals": {
+          "score": -0.3066,
+          "coverage": true,
+          "explain": {
+            "returnOnEquity": -2.20011,
+            "profitMargins": 0.0,
+            "debtToEquity": 3.539,
+            "currentRatio": 5.994,
+            "fcf_yield": -0.015
+          }
+        },
+        "catalyst": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "risk_reward": {
+          "score": -0.7491,
+          "coverage": true,
+          "explain": {
+            "coverage": true,
+            "parts": {
+              "structural_rr": -0.9981769871883678,
+              "lottery_penalty": -0.5
+            }
+          }
+        },
+        "macro": {
+          "score": -0.3625,
+          "coverage": true,
+          "explain": {
+            "regime_label": "risk-off",
+            "risk_score": -0.725,
+            "beta_used": -1.519,
+            "beta_multiplier": 0.5
+          }
+        }
+      },
+      "conviction_detail": {
+        "net_score": -0.5091,
+        "coverage_n": 6,
+        "components": {
+          "technicals": {
+            "score": 0.1794,
+            "weight": 0.17,
+            "contribution": 0.0305
+          },
+          "positioning": {
+            "score": -0.974,
+            "weight": 0.15,
+            "contribution": -0.1461
+          },
+          "valuation": {
+            "score": -0.8159,
+            "weight": 0.1725,
+            "contribution": -0.1407
+          },
+          "fundamentals": {
+            "score": -0.3066,
+            "weight": 0.11,
+            "contribution": -0.0337
+          },
+          "risk_reward": {
+            "score": -0.7491,
+            "weight": 0.1,
+            "contribution": -0.0749
+          },
+          "macro": {
+            "score": -0.3625,
+            "weight": 0.05,
+            "contribution": -0.0181
+          }
+        }
+      },
+      "unusual_detail": {
+        "unusual": 56.46,
+        "extremity": 0.5646,
+        "n_groups": 6,
+        "obvious_discount": false
+      },
+      "divergence": {
+        "flags": [
+          {
+            "type": "price_above_fundamentals",
+            "detail": "Price momentum is positive while fundamentals are deteriorating -- possible momentum without underlying support."
+          },
+          {
+            "type": "crowded_short_vs_rising_price",
+            "detail": "Heavily shorted while price momentum turns positive -- a short-squeeze setup, not necessarily a fundamentals-driven move."
+          }
+        ],
+        "has_divergence": true,
+        "n_flags": 2
+      },
+      "confluence": {
+        "direction": "bearish",
+        "agree": 5,
+        "disagree": 1,
+        "neutral": 0,
+        "no_data": 2,
+        "n_covered": 6,
+        "n_total": 8,
+        "per_group": {
+          "technicals": "bullish",
+          "sentiment": "no_data",
+          "positioning": "bearish",
+          "valuation": "bearish",
+          "fundamentals": "bearish",
+          "catalyst": "no_data",
+          "risk_reward": "bearish",
+          "macro": "bearish"
+        },
+        "label": "5/8 signals bearish"
+      },
+      "riskreward": {
+        "available": true,
+        "side": "short",
+        "last_close": 27.29,
+        "atr14": 2.33,
+        "entry_zone": [
+          27.02,
+          27.7
+        ],
+        "stop": 33.11,
+        "target": 9.95,
+        "risk_per_share": 5.82,
+        "reward_per_share": 17.34,
+        "rr_ratio": 2.98,
+        "max_drawdown_pct": 0.2133,
+        "scale_in": {
+          "style": "scaled",
+          "note": "Signal is not yet decisive -- scale in.",
+          "tranches": [
+            {
+              "pct": 25,
+              "when": "initial"
+            },
+            {
+              "pct": 25,
+              "when": "on confirmation"
+            },
+            {
+              "pct": 25,
+              "when": "on a favorable pullback"
+            },
+            {
+              "pct": 25,
+              "when": "after the catalyst/technical confirms"
+            }
+          ]
+        },
+        "invalidation": "Thesis invalidated if price closes above 33.11 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+      },
+      "opportunity_type": "Fundamental/Technical Divergence",
+      "horizon": "months",
+      "security_type": "stock",
+      "narrative": {
+        "thesis": "SMMT is a Fundamental/Technical Divergence SELL/SHORT idea: a neutral technical read (composite 3.6); valuation in the 9th percentile of the scan universe.",
+        "why_now": "Catalyst: a heavily-shorted position now showing rising price momentum (squeeze risk).",
+        "idiosyncratic_risk": "Price momentum is positive while fundamentals are deteriorating -- possible momentum without underlying support. this name also carries an elevated idiosyncratic-volatility (lottery/MAXbeta) profile, which historically predicts underperformance independent of direction.",
+        "market_view": "The market's current pricing is consistent with the negative/positive signal that created this divergence in the first place.",
+        "zenith_view": "Price momentum is positive while fundamentals are deteriorating -- possible momentum without underlying support.",
+        "bull_case": "Supportive signal groups: technicals.",
+        "bear_case": "Opposing signal groups: positioning, valuation, fundamentals, risk_reward, macro.",
+        "change_my_mind": [
+          "A daily close through 33.11 (above the current level) invalidates the setup.",
+          "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
+        ]
+      }
+    },
+    {
+      "ticker": "RVMD",
+      "meta": {
+        "ticker": "RVMD",
+        "name": "Revolution Medicines Inc.",
+        "sector": "",
+        "security_type": "stock",
+        "weight_pct": 0.05,
+        "mktcap": 36378206208
+      },
+      "side": "short",
+      "net_score": -0.4306,
+      "conviction": 71.53,
+      "unusual": 57.49,
+      "coverage_n": 6,
+      "group_scores": {
+        "technicals": {
+          "score": 0.2119,
+          "coverage": true,
+          "explain": {
+            "composite": 4.2373,
+            "state": "NEUTRAL",
+            "pctile": 70.1,
+            "source": "mom"
+          }
+        },
+        "sentiment": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "positioning": {
+          "score": -0.408,
+          "coverage": true,
+          "explain": {
+            "si_float": 6.7,
+            "dtc": 5.75,
+            "si_pctile": 70.4,
+            "squeeze_risk": false,
+            "held_pct_institutions": 1.00263
+          }
+        },
+        "valuation": {
+          "score": -0.8599,
+          "coverage": true,
+          "explain": {
+            "cross_sectional": {
+              "universe_pctile": 6.9,
+              "n_universe": 1604,
+              "sector_pctile": 7.2,
+              "n_sector": 1007,
+              "multiples": {
+                "ep": null,
+                "book_yield": 0.062282664641732675,
+                "sales_yield": 0.00512276448961129,
+                "fcf_yield": -0.02298182703639537
+              }
+            },
+            "own_history": {
+              "pctile": null,
+              "n": 5,
+              "state": "building"
+            },
+            "blend": {
+              "coverage": true,
+              "parts": {
+                "cross_sectional": -0.862,
+                "sector": -0.856
+              },
+              "weights": {
+                "cross_sectional": 0.65,
+                "sector": 0.35
+              }
+            }
+          }
+        },
+        "fundamentals": {
+          "score": -0.3504,
+          "coverage": true,
+          "explain": {
+            "returnOnEquity": -0.93564004,
+            "profitMargins": 0.0,
+            "debtToEquity": 50.444,
+            "currentRatio": 8.36,
+            "fcf_yield": -0.023
+          }
+        },
+        "catalyst": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "risk_reward": {
+          "score": -0.6194,
+          "coverage": true,
+          "explain": {
+            "coverage": true,
+            "parts": {
+              "structural_rr": -0.7977108627646768,
+              "lottery_penalty": -0.44099999999999995
+            }
+          }
+        },
+        "macro": {
+          "score": -1.0,
+          "coverage": true,
+          "explain": {
+            "regime_label": "risk-off",
+            "risk_score": -0.725,
+            "beta_used": 1.431,
+            "beta_multiplier": 1.43
+          }
+        }
+      },
+      "conviction_detail": {
+        "net_score": -0.4306,
+        "coverage_n": 6,
+        "components": {
+          "technicals": {
+            "score": 0.2119,
+            "weight": 0.17,
+            "contribution": 0.036
+          },
+          "positioning": {
+            "score": -0.408,
+            "weight": 0.15,
+            "contribution": -0.0612
+          },
+          "valuation": {
+            "score": -0.8599,
+            "weight": 0.1725,
+            "contribution": -0.1483
+          },
+          "fundamentals": {
+            "score": -0.3504,
+            "weight": 0.11,
+            "contribution": -0.0385
+          },
+          "risk_reward": {
+            "score": -0.6194,
+            "weight": 0.1,
+            "contribution": -0.0619
+          },
+          "macro": {
+            "score": -1.0,
+            "weight": 0.05,
+            "contribution": -0.05
+          }
+        }
+      },
+      "unusual_detail": {
+        "unusual": 57.49,
+        "extremity": 0.5749,
+        "n_groups": 6,
+        "obvious_discount": false
+      },
+      "divergence": {
+        "flags": [
+          {
+            "type": "price_above_fundamentals",
+            "detail": "Price momentum is positive while fundamentals are deteriorating -- possible momentum without underlying support."
+          },
+          {
+            "type": "crowded_short_vs_rising_price",
+            "detail": "Heavily shorted while price momentum turns positive -- a short-squeeze setup, not necessarily a fundamentals-driven move."
+          }
+        ],
+        "has_divergence": true,
+        "n_flags": 2
+      },
+      "confluence": {
+        "direction": "bearish",
+        "agree": 5,
+        "disagree": 1,
+        "neutral": 0,
+        "no_data": 2,
+        "n_covered": 6,
+        "n_total": 8,
+        "per_group": {
+          "technicals": "bullish",
+          "sentiment": "no_data",
+          "positioning": "bearish",
+          "valuation": "bearish",
+          "fundamentals": "bearish",
+          "catalyst": "no_data",
+          "risk_reward": "bearish",
+          "macro": "bearish"
+        },
+        "label": "5/8 signals bearish"
+      },
+      "riskreward": {
+        "available": true,
+        "side": "short",
+        "last_close": 177.63,
+        "atr14": 7.32,
+        "entry_zone": [
+          175.86,
+          180.3
+        ],
+        "stop": 209.76,
+        "target": 75.96,
+        "risk_per_share": 32.12,
+        "reward_per_share": 101.67,
+        "rr_ratio": 3.17,
+        "max_drawdown_pct": 0.1808,
+        "scale_in": {
+          "style": "scaled",
+          "note": "Signal is not yet decisive -- scale in.",
+          "tranches": [
+            {
+              "pct": 25,
+              "when": "initial"
+            },
+            {
+              "pct": 25,
+              "when": "on confirmation"
+            },
+            {
+              "pct": 25,
+              "when": "on a favorable pullback"
+            },
+            {
+              "pct": 25,
+              "when": "after the catalyst/technical confirms"
+            }
+          ]
+        },
+        "invalidation": "Thesis invalidated if price closes above 209.76 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+      },
+      "opportunity_type": "Fundamental/Technical Divergence",
+      "horizon": "months",
+      "security_type": "stock",
+      "narrative": {
+        "thesis": "RVMD is a Fundamental/Technical Divergence SELL/SHORT idea: a neutral technical read (composite 4.2); valuation in the 7th percentile of the scan universe.",
+        "why_now": "No scheduled near-term catalyst identified -- this is a signal-confluence setup, not an event-driven one.",
+        "idiosyncratic_risk": "Price momentum is positive while fundamentals are deteriorating -- possible momentum without underlying support. this name also carries an elevated idiosyncratic-volatility (lottery/MAXbeta) profile, which historically predicts underperformance independent of direction.",
+        "market_view": "The market's current pricing is consistent with the negative/positive signal that created this divergence in the first place.",
+        "zenith_view": "Price momentum is positive while fundamentals are deteriorating -- possible momentum without underlying support.",
+        "bull_case": "Supportive signal groups: technicals.",
+        "bear_case": "Opposing signal groups: positioning, valuation, fundamentals, risk_reward, macro.",
+        "change_my_mind": [
+          "A daily close through 209.76 (above the current level) invalidates the setup.",
+          "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
+        ]
+      }
+    },
+    {
+      "ticker": "BBIO",
+      "meta": {
+        "ticker": "BBIO",
+        "name": "Bridgebio Pharma Inc.",
+        "sector": "",
+        "security_type": "stock",
+        "weight_pct": 0.02,
+        "mktcap": 16791827456
+      },
+      "side": "short",
+      "net_score": -0.4089,
+      "conviction": 70.44,
+      "unusual": 56.51,
+      "coverage_n": 6,
+      "group_scores": {
+        "technicals": {
+          "score": 0.2472,
+          "coverage": true,
+          "explain": {
+            "composite": 4.9442,
+            "state": "NEUTRAL",
+            "pctile": 73.2,
+            "source": "mom"
+          }
+        },
+        "sentiment": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "positioning": {
+          "score": -0.75,
+          "coverage": true,
+          "explain": {
+            "si_float": 11.74,
+            "dtc": 6.98,
+            "si_pctile": 87.5,
+            "squeeze_risk": true,
+            "held_pct_institutions": 1.02751
+          }
+        },
+        "valuation": {
+          "score": -0.91,
+          "coverage": true,
+          "explain": {
+            "cross_sectional": {
+              "universe_pctile": 4.5,
+              "n_universe": 1604,
+              "sector_pctile": 4.5,
+              "n_sector": 1007,
+              "multiples": {
+                "ep": null,
+                "book_yield": -0.15023740514761424,
+                "sales_yield": 0.0548709249284538,
+                "fcf_yield": -0.01666260354642802
+              }
+            },
+            "own_history": {
+              "pctile": null,
+              "n": 4,
+              "state": "building"
+            },
+            "blend": {
+              "coverage": true,
+              "parts": {
+                "cross_sectional": -0.91,
+                "sector": -0.91
+              },
+              "weights": {
+                "cross_sectional": 0.65,
+                "sector": 0.35
+              }
+            }
+          }
+        },
+        "fundamentals": {
+          "score": 0.1734,
+          "coverage": true,
+          "explain": {
+            "profitMargins": -0.59841996,
+            "revenueGrowth": 1.926,
+            "currentRatio": 2.092,
+            "fcf_yield": -0.0167
+          }
+        },
+        "catalyst": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "risk_reward": {
+          "score": -0.677,
+          "coverage": true,
+          "explain": {
+            "coverage": true,
+            "parts": {
+              "structural_rr": -0.9950499502667015,
+              "lottery_penalty": -0.35900000000000004
+            }
+          }
+        },
+        "macro": {
+          "score": -0.6329,
+          "coverage": true,
+          "explain": {
+            "regime_label": "risk-off",
+            "risk_score": -0.725,
+            "beta_used": 0.873,
+            "beta_multiplier": 0.87
+          }
+        }
+      },
+      "conviction_detail": {
+        "net_score": -0.4089,
+        "coverage_n": 6,
+        "components": {
+          "technicals": {
+            "score": 0.2472,
+            "weight": 0.17,
+            "contribution": 0.042
+          },
+          "positioning": {
+            "score": -0.75,
+            "weight": 0.15,
+            "contribution": -0.1125
+          },
+          "valuation": {
+            "score": -0.91,
+            "weight": 0.1725,
+            "contribution": -0.157
+          },
+          "fundamentals": {
+            "score": 0.1734,
+            "weight": 0.11,
+            "contribution": 0.0191
+          },
+          "risk_reward": {
+            "score": -0.677,
+            "weight": 0.1,
+            "contribution": -0.0677
+          },
+          "macro": {
+            "score": -0.6329,
+            "weight": 0.05,
+            "contribution": -0.0316
+          }
+        }
+      },
+      "unusual_detail": {
+        "unusual": 56.51,
+        "extremity": 0.5651,
+        "n_groups": 6,
+        "obvious_discount": false
+      },
+      "divergence": {
+        "flags": [
+          {
+            "type": "crowded_short_vs_rising_price",
+            "detail": "Heavily shorted while price momentum turns positive -- a short-squeeze setup, not necessarily a fundamentals-driven move."
+          }
+        ],
+        "has_divergence": true,
+        "n_flags": 1
+      },
+      "confluence": {
+        "direction": "bearish",
+        "agree": 4,
+        "disagree": 2,
+        "neutral": 0,
+        "no_data": 2,
+        "n_covered": 6,
+        "n_total": 8,
+        "per_group": {
+          "technicals": "bullish",
+          "sentiment": "no_data",
+          "positioning": "bearish",
+          "valuation": "bearish",
+          "fundamentals": "bullish",
+          "catalyst": "no_data",
+          "risk_reward": "bearish",
+          "macro": "bearish"
+        },
+        "label": "4/8 signals bearish"
+      },
+      "riskreward": {
+        "available": true,
+        "side": "short",
+        "last_close": 88.4,
+        "atr14": 3.38,
+        "entry_zone": [
+          87.52,
+          89.73
+        ],
+        "stop": 96.85,
+        "target": 63.3,
+        "risk_per_share": 8.45,
+        "reward_per_share": 25.1,
+        "rr_ratio": 2.97,
+        "max_drawdown_pct": 0.0956,
+        "scale_in": {
+          "style": "scaled",
+          "note": "Signal is not yet decisive -- scale in.",
+          "tranches": [
+            {
+              "pct": 25,
+              "when": "initial"
+            },
+            {
+              "pct": 25,
+              "when": "on confirmation"
+            },
+            {
+              "pct": 25,
+              "when": "on a favorable pullback"
+            },
+            {
+              "pct": 25,
+              "when": "after the catalyst/technical confirms"
+            }
+          ]
+        },
+        "invalidation": "Thesis invalidated if price closes above 96.85 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+      },
+      "opportunity_type": "Short Thesis",
+      "horizon": "months",
+      "security_type": "stock",
+      "narrative": {
+        "thesis": "BBIO is a Short Thesis SELL/SHORT idea: a neutral technical read (composite 4.9); valuation in the 4th percentile of the scan universe.",
+        "why_now": "Catalyst: a heavily-shorted position now showing rising price momentum (squeeze risk).",
+        "idiosyncratic_risk": "Heavily shorted while price momentum turns positive -- a short-squeeze setup, not necessarily a fundamentals-driven move. this name also carries an elevated idiosyncratic-volatility (lottery/MAXbeta) profile, which historically predicts underperformance independent of direction.",
+        "market_view": "The market's current pricing is consistent with the negative/positive signal that created this divergence in the first place.",
+        "zenith_view": "Heavily shorted while price momentum turns positive -- a short-squeeze setup, not necessarily a fundamentals-driven move.",
+        "bull_case": "Supportive signal groups: technicals, fundamentals.",
+        "bear_case": "Opposing signal groups: positioning, valuation, risk_reward, macro.",
+        "change_my_mind": [
+          "A daily close through 96.85 (above the current level) invalidates the setup.",
+          "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
+        ]
+      }
+    },
+    {
+      "ticker": "AXON",
+      "meta": {
+        "ticker": "AXON",
+        "name": "Axon Enterprise Inc.",
+        "sector": "",
+        "security_type": "stock",
+        "weight_pct": 0.06,
+        "mktcap": 25048702976
+      },
+      "side": "short",
+      "net_score": -0.4262,
+      "conviction": 71.31,
+      "unusual": 55.08,
+      "coverage_n": 7,
+      "group_scores": {
+        "technicals": {
+          "score": -0.2572,
+          "coverage": true,
+          "explain": {
+            "composite": -5.1445,
+            "state": "BEARISH",
+            "pctile": 16.7,
+            "source": "mom"
+          }
+        },
+        "sentiment": {
+          "score": -0.952,
+          "coverage": true,
+          "explain": {
+            "revisions_pctile": 2.4,
+            "est_rev_pct": -0.11168,
+            "up_frac": 0.0
+          }
+        },
+        "positioning": {
+          "score": -0.47,
+          "coverage": true,
+          "explain": {
+            "si_float": 7.45,
+            "dtc": 3.45,
+            "si_pctile": 73.5,
+            "squeeze_risk": true,
+            "held_pct_institutions": 0.88536
+          }
+        },
+        "valuation": {
+          "score": -0.7264,
+          "coverage": true,
+          "explain": {
+            "cross_sectional": {
+              "universe_pctile": 13.4,
+              "n_universe": 1604,
+              "sector_pctile": 14.2,
+              "n_sector": 1007,
+              "multiples": {
+                "ep": 0.008849305356077464,
+                "book_yield": 0.1315188934189695,
+                "sales_yield": 0.11939782423732848,
+                "fcf_yield": 0.0023093980430487202
+              }
+            },
+            "own_history": {
+              "pctile": null,
+              "n": 5,
+              "state": "building"
+            },
+            "blend": {
+              "coverage": true,
+              "parts": {
+                "cross_sectional": -0.732,
+                "sector": -0.716
+              },
+              "weights": {
+                "cross_sectional": 0.65,
+                "sector": 0.35
+              }
+            }
+          }
+        },
+        "fundamentals": {
+          "score": 0.2667,
+          "coverage": true,
+          "explain": {
+            "returnOnEquity": 0.07613,
+            "profitMargins": 0.07565,
+            "revenueGrowth": 0.279,
+            "debtToEquity": 79.409,
+            "currentRatio": 3.001,
+            "fcf_yield": 0.0023
+          }
+        },
+        "catalyst": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "risk_reward": {
+          "score": 0.1831,
+          "coverage": true,
+          "explain": {
+            "coverage": true,
+            "parts": {
+              "structural_rr": 0.7962697962080465,
+              "lottery_penalty": -0.43
+            }
+          }
+        },
+        "macro": {
+          "score": -1.0,
+          "coverage": true,
+          "explain": {
+            "regime_label": "risk-off",
+            "risk_score": -0.725,
+            "beta_used": 1.468,
+            "beta_multiplier": 1.47
+          }
+        }
+      },
+      "conviction_detail": {
+        "net_score": -0.4262,
+        "coverage_n": 7,
+        "components": {
+          "technicals": {
+            "score": -0.2572,
+            "weight": 0.17,
+            "contribution": -0.0437
+          },
+          "sentiment": {
+            "score": -0.952,
+            "weight": 0.15,
+            "contribution": -0.1428
+          },
+          "positioning": {
+            "score": -0.47,
+            "weight": 0.15,
+            "contribution": -0.0705
+          },
+          "valuation": {
+            "score": -0.7264,
+            "weight": 0.1725,
+            "contribution": -0.1253
+          },
+          "fundamentals": {
+            "score": 0.2667,
+            "weight": 0.11,
+            "contribution": 0.0293
+          },
+          "risk_reward": {
+            "score": 0.1831,
+            "weight": 0.1,
+            "contribution": 0.0183
+          },
+          "macro": {
+            "score": -1.0,
+            "weight": 0.05,
+            "contribution": -0.05
+          }
+        }
+      },
+      "unusual_detail": {
+        "unusual": 55.08,
+        "extremity": 0.5508,
+        "n_groups": 7,
+        "obvious_discount": false
+      },
+      "divergence": {
+        "flags": [
+          {
+            "type": "price_below_fundamentals",
+            "detail": "Price momentum is negative while fundamentals are improving -- the market may be pricing a decline the data does not support."
+          }
+        ],
+        "has_divergence": true,
+        "n_flags": 1
+      },
+      "confluence": {
+        "direction": "bearish",
+        "agree": 5,
+        "disagree": 2,
+        "neutral": 0,
+        "no_data": 1,
+        "n_covered": 7,
+        "n_total": 8,
+        "per_group": {
+          "technicals": "bearish",
+          "sentiment": "bearish",
+          "positioning": "bearish",
+          "valuation": "bearish",
+          "fundamentals": "bullish",
+          "catalyst": "no_data",
+          "risk_reward": "bullish",
+          "macro": "bearish"
+        },
+        "label": "5/8 signals bearish"
+      },
+      "riskreward": {
+        "available": true,
+        "side": "short",
+        "last_close": 394.5,
+        "atr14": 21.69,
+        "entry_zone": [
+          390.56,
+          400.42
+        ],
+        "stop": 495.08,
+        "target": 291.14,
+        "risk_per_share": 100.58,
+        "reward_per_share": 103.36,
+        "rr_ratio": 1.03,
+        "max_drawdown_pct": 0.255,
         "scale_in": {
           "style": "scaled",
           "note": "Standard scale-in given moderate signal strength.",
@@ -1294,21 +3662,256 @@
             }
           ]
         },
-        "invalidation": "Thesis invalidated if price closes above 39.69 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+        "invalidation": "Thesis invalidated if price closes above 495.08 on a daily-close basis, or if the technical state reverses to the opposite extreme."
       },
       "opportunity_type": "Short Thesis",
       "horizon": "months",
-      "security_type": "etf",
+      "security_type": "stock",
       "narrative": {
-        "thesis": "COMT is a Short Thesis SELL/SHORT idea: a mixed technical read (composite 7.1); valuation in the 4th percentile of the scan universe.",
-        "why_now": "No scheduled near-term catalyst identified -- this is a signal-confluence setup, not an event-driven one.",
-        "idiosyncratic_risk": "no specific disagreement between price, fundamentals and sentiment was detected -- the main risk is that the composite signal itself proves wrong, not a known structural conflict.",
-        "market_view": "Consensus pricing appears broadly aligned with the bearish read across this idea's covered signal groups (2/8 signals bearish).",
-        "zenith_view": "Zenith's fused read agrees with the bearish direction and ranks it by how unusual/extreme the configuration is, not just how positive it looks.",
-        "bull_case": "Supportive signal groups: technicals.",
-        "bear_case": "Opposing signal groups: valuation, macro.",
+        "thesis": "AXON is a Short Thesis SELL/SHORT idea: a bearish technical read (composite -5.1); valuation in the 13th percentile of the scan universe; analyst EPS estimates moving -11.2% over the trailing quarter.",
+        "why_now": "Catalyst: a heavily-shorted position now showing rising price momentum (squeeze risk).",
+        "idiosyncratic_risk": "Price momentum is negative while fundamentals are improving -- the market may be pricing a decline the data does not support. this name also carries an elevated idiosyncratic-volatility (lottery/MAXbeta) profile, which historically predicts underperformance independent of direction.",
+        "market_view": "The market's current pricing is consistent with the negative/positive signal that created this divergence in the first place.",
+        "zenith_view": "Price momentum is negative while fundamentals are improving -- the market may be pricing a decline the data does not support.",
+        "bull_case": "Supportive signal groups: fundamentals, risk_reward.",
+        "bear_case": "Opposing signal groups: technicals, sentiment, positioning, valuation, macro.",
         "change_my_mind": [
-          "A daily close through 39.69 (above the current level) invalidates the setup.",
+          "A daily close through 495.08 (above the current level) invalidates the setup.",
+          "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
+        ]
+      }
+    },
+    {
+      "ticker": "ROIV",
+      "meta": {
+        "ticker": "ROIV",
+        "name": "Roivant Sciences Ltd.",
+        "sector": "",
+        "security_type": "stock",
+        "weight_pct": 0.02,
+        "mktcap": 32916828160
+      },
+      "side": "short",
+      "net_score": -0.3281,
+      "conviction": 66.41,
+      "unusual": 58.87,
+      "coverage_n": 6,
+      "group_scores": {
+        "technicals": {
+          "score": 0.5475,
+          "coverage": true,
+          "explain": {
+            "composite": 10.9501,
+            "state": "STRONG BULLISH",
+            "pctile": 97.3,
+            "source": "mom"
+          }
+        },
+        "sentiment": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "positioning": {
+          "score": -0.672,
+          "coverage": true,
+          "explain": {
+            "si_float": 9.85,
+            "dtc": 6.57,
+            "si_pctile": 83.6,
+            "squeeze_risk": true,
+            "held_pct_institutions": 0.8192
+          }
+        },
+        "valuation": {
+          "score": -0.7825,
+          "coverage": true,
+          "explain": {
+            "cross_sectional": {
+              "universe_pctile": 10.7,
+              "n_universe": 1604,
+              "sector_pctile": 11.2,
+              "n_sector": 1007,
+              "multiples": {
+                "ep": null,
+                "book_yield": 0.12246472005728411,
+                "sales_yield": 0.001249980625300308,
+                "fcf_yield": -0.01091899437185103
+              }
+            },
+            "own_history": {
+              "pctile": null,
+              "n": 4,
+              "state": "building"
+            },
+            "blend": {
+              "coverage": true,
+              "parts": {
+                "cross_sectional": -0.7859999999999999,
+                "sector": -0.7759999999999999
+              },
+              "weights": {
+                "cross_sectional": 0.65,
+                "sector": 0.35
+              }
+            }
+          }
+        },
+        "fundamentals": {
+          "score": 0.0371,
+          "coverage": true,
+          "explain": {
+            "returnOnEquity": -0.08542,
+            "profitMargins": 0.0,
+            "revenueGrowth": 21.356,
+            "debtToEquity": 2.319,
+            "currentRatio": 15.56,
+            "fcf_yield": -0.0109
+          }
+        },
+        "catalyst": {
+          "score": 0.0,
+          "coverage": false,
+          "explain": {}
+        },
+        "risk_reward": {
+          "score": -0.6721,
+          "coverage": true,
+          "explain": {
+            "coverage": true,
+            "parts": {
+              "structural_rr": -0.9952004751331802,
+              "lottery_penalty": -0.34900000000000003
+            }
+          }
+        },
+        "macro": {
+          "score": -0.8207,
+          "coverage": true,
+          "explain": {
+            "regime_label": "risk-off",
+            "risk_score": -0.725,
+            "beta_used": 1.132,
+            "beta_multiplier": 1.13
+          }
+        }
+      },
+      "conviction_detail": {
+        "net_score": -0.3281,
+        "coverage_n": 6,
+        "components": {
+          "technicals": {
+            "score": 0.5475,
+            "weight": 0.17,
+            "contribution": 0.0931
+          },
+          "positioning": {
+            "score": -0.672,
+            "weight": 0.15,
+            "contribution": -0.1008
+          },
+          "valuation": {
+            "score": -0.7825,
+            "weight": 0.1725,
+            "contribution": -0.135
+          },
+          "fundamentals": {
+            "score": 0.0371,
+            "weight": 0.11,
+            "contribution": 0.0041
+          },
+          "risk_reward": {
+            "score": -0.6721,
+            "weight": 0.1,
+            "contribution": -0.0672
+          },
+          "macro": {
+            "score": -0.8207,
+            "weight": 0.05,
+            "contribution": -0.041
+          }
+        }
+      },
+      "unusual_detail": {
+        "unusual": 58.87,
+        "extremity": 0.5887,
+        "n_groups": 6,
+        "obvious_discount": false
+      },
+      "divergence": {
+        "flags": [
+          {
+            "type": "crowded_short_vs_rising_price",
+            "detail": "Heavily shorted while price momentum turns positive -- a short-squeeze setup, not necessarily a fundamentals-driven move."
+          }
+        ],
+        "has_divergence": true,
+        "n_flags": 1
+      },
+      "confluence": {
+        "direction": "bearish",
+        "agree": 4,
+        "disagree": 1,
+        "neutral": 1,
+        "no_data": 2,
+        "n_covered": 6,
+        "n_total": 8,
+        "per_group": {
+          "technicals": "bullish",
+          "sentiment": "no_data",
+          "positioning": "bearish",
+          "valuation": "bearish",
+          "fundamentals": "neutral",
+          "catalyst": "no_data",
+          "risk_reward": "bearish",
+          "macro": "bearish"
+        },
+        "label": "4/8 signals bearish"
+      },
+      "riskreward": {
+        "available": true,
+        "side": "short",
+        "last_close": 45.5,
+        "atr14": 1.51,
+        "entry_zone": [
+          45.05,
+          46.18
+        ],
+        "stop": 49.27,
+        "target": 20.24,
+        "risk_per_share": 3.77,
+        "reward_per_share": 25.26,
+        "rr_ratio": 6.69,
+        "max_drawdown_pct": 0.0829,
+        "scale_in": {
+          "style": "scaled",
+          "note": "Standard scale-in given moderate signal strength.",
+          "tranches": [
+            {
+              "pct": 50,
+              "when": "initial"
+            },
+            {
+              "pct": 50,
+              "when": "on confirmation or a pullback"
+            }
+          ]
+        },
+        "invalidation": "Thesis invalidated if price closes above 49.27 on a daily-close basis, or if the technical state reverses to the opposite extreme."
+      },
+      "opportunity_type": "Short Thesis",
+      "horizon": "months",
+      "security_type": "stock",
+      "narrative": {
+        "thesis": "ROIV is a Short Thesis SELL/SHORT idea: a strong bullish technical read (composite 11.0); valuation in the 11th percentile of the scan universe.",
+        "why_now": "Catalyst: a heavily-shorted position now showing rising price momentum (squeeze risk).",
+        "idiosyncratic_risk": "Heavily shorted while price momentum turns positive -- a short-squeeze setup, not necessarily a fundamentals-driven move. this name also carries an elevated idiosyncratic-volatility (lottery/MAXbeta) profile, which historically predicts underperformance independent of direction.",
+        "market_view": "The market's current pricing is consistent with the negative/positive signal that created this divergence in the first place.",
+        "zenith_view": "Heavily shorted while price momentum turns positive -- a short-squeeze setup, not necessarily a fundamentals-driven move.",
+        "bull_case": "Supportive signal groups: technicals.",
+        "bear_case": "Opposing signal groups: positioning, valuation, risk_reward, macro.",
+        "change_my_mind": [
+          "A daily close through 49.27 (above the current level) invalidates the setup.",
           "A material re-rating in valuation percentile (up or down) would change the valuation group's contribution meaningfully."
         ]
       }
@@ -1317,6 +3920,6 @@
   "coverage": {
     "n_universe": 1604,
     "n_panel": 1604,
-    "n_candidates": 27
+    "n_candidates": 83
   }
 }
