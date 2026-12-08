@@ -1,51 +1,51 @@
 {
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "trends": {
     "SPY": {
-      "trend_3m": -0.052,
+      "trend_3m": -0.0473,
       "direction": "down"
     },
     "TLT": {
-      "trend_3m": -0.0062,
-      "direction": "down"
+      "trend_3m": 0.0099,
+      "direction": "up"
     },
     "GLD": {
-      "trend_3m": -0.1463,
+      "trend_3m": -0.1269,
       "direction": "down"
     },
     "DBC": {
-      "trend_3m": -0.1017,
+      "trend_3m": -0.1246,
       "direction": "down"
     },
     "UUP": {
-      "trend_3m": 0.0697,
+      "trend_3m": 0.068,
       "direction": "up"
     },
     "IWM": {
-      "trend_3m": -0.0603,
+      "trend_3m": -0.061,
       "direction": "down"
     }
   },
   "breadth": {
     "available": true,
-    "cyclicals_avg": 0.32,
-    "defensives_avg": 1.738,
+    "cyclicals_avg": 0.166,
+    "defensives_avg": 1.988,
     "cyclicals_leading": false,
-    "as_of": "2026-12-04"
+    "as_of": "2026-12-08"
   },
   "confirmation": {
     "checks": [
       {
         "check": "Cyclicals vs Defensives (MOMENTUM sector breadth)",
-        "expects": "defensives leading",
+        "expects": "cyclicals leading",
         "observed": "defensives leading",
-        "confirms": true
+        "confirms": false
       },
       {
         "check": "Small-cap vs Large-cap (risk appetite proxy)",
-        "expects": "large-caps outperforming",
+        "expects": "small-caps outperforming",
         "observed": "large-caps outperforming",
-        "confirms": true
+        "confirms": false
       },
       {
         "check": "Gold trend (inflation-hedge proxy)",
@@ -56,19 +56,25 @@
       {
         "check": "Long Treasuries (rate-expectation proxy)",
         "expects": "rising (yields down)",
-        "observed": "falling",
-        "confirms": false
+        "observed": "rising",
+        "confirms": true
       }
     ],
-    "n_confirming": 3,
+    "n_confirming": 2,
     "n_total": 4,
-    "confirmation_ratio": 0.75
+    "confirmation_ratio": 0.5
   },
   "divergences": [
     {
-      "flag": "Long Treasuries (rate-expectation proxy)",
-      "classifier_expects": "rising (yields down)",
-      "market_shows": "falling",
+      "flag": "Cyclicals vs Defensives (MOMENTUM sector breadth)",
+      "classifier_expects": "cyclicals leading",
+      "market_shows": "defensives leading",
+      "note": "Independent evidence disagrees with the classifier's read here — worth investigating why (market anticipation, a false signal, or a genuine transition the slower-moving macro data hasn't caught up to yet)."
+    },
+    {
+      "flag": "Small-cap vs Large-cap (risk appetite proxy)",
+      "classifier_expects": "small-caps outperforming",
+      "market_shows": "large-caps outperforming",
       "note": "Independent evidence disagrees with the classifier's read here — worth investigating why (market anticipation, a false signal, or a genuine transition the slower-moving macro data hasn't caught up to yet)."
     }
   ]
