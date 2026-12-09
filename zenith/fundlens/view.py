@@ -30,9 +30,11 @@ from .engine import run
 from .ingest import load_dataset
 from .profile import PROFILE_DIR, list_profiles, load_profile, to_yaml
 from .quality import QualityLog
-from .render_xlsx import LAYOUTS, NEUTRAL, PALETTES, _interp, output_name, write_workbook
+from .render_xlsx import (LAYOUTS, NEUTRAL, PALETTES, _interp, output_name, shortlist_output_name,
+                          write_shortlist_workbook, write_workbook)
 from .results import results_dict  # noqa: F401  (kept for parity with the CLI / skill)
 from .view_priorities import CANDIDATES, render_priorities  # noqa: F401  (CANDIDATES re-exported)
+from .view_shortlists import for_export, lists, set_lists, shortlist_manager
 
 TABS = ["1 · Priorities", "2 · Results", "3 · Data check", "4 · Export"]
 
@@ -48,11 +50,11 @@ def _save_uploads(files: list[tuple[str, bytes]], folder: str) -> list[Path]:
 
 
 @st.cache_resource(max_entries=12, show_spinner="scoring funds…")
-def compute(data: tuple, approved: tuple | None, prof_json: str, shortlist: tuple, require_sol: bool):
+def compute(data: tuple, approved: tuple | None, prof_json: str, require_sol: bool):
     with tempfile.TemporaryDirectory(prefix="fundlens_") as tmp:      # uploads deleted as soon as they are parsed
         paths = _save_uploads(list(data), tmp)
         ap = _save_uploads([approved], tmp)[0] if approved else None
-        return run(paths, profile=json.loads(prof_json), approved_path=ap, shortlist=list(shortlist),
+        return run(paths, profile=json.loads(prof_json), approved_path=ap,
                    approved_require_solicitation=require_sol)
 
 
@@ -135,12 +137,15 @@ def render() -> None:
         st.caption(":orange[DEMO DATA — synthetic funds, for exploring the tool only.]")
 
     # --------------------------------------------------------------------------- profile state
-    base = load_profile(yaml.safe_load(up_prof.getvalue()) if up_prof else pid)
+    raw_prof = yaml.safe_load(up_prof.getvalue()) if up_prof else None
+    saved_lists = raw_prof.pop("shortlists", None) if isinstance(raw_prof, dict) else None
+    base = load_profile(raw_prof if up_prof else pid)
     base_key = f"{base['id']}:{hashlib.sha1(json.dumps(base, sort_keys=True).encode()).hexdigest()[:8]}"
     if st.session_state.get("fl_base_key") != base_key:
         st.session_state["fl_base_key"] = base_key
         st.session_state["fl_prof"] = copy.deepcopy(base)
-        st.session_state["fl_shortlist"] = []
+        if saved_lists:                       # shortlists saved in an uploaded profile .yaml
+            set_lists(saved_lists)
     prof = st.session_state["fl_prof"]
     d = load_dictionary()
     ds, ds_log = inspect(data_files)
@@ -169,8 +174,7 @@ def render() -> None:
 
     # =========================================================================== compute
     require_sol = False
-    comps = compute(data_files, appr_file, json.dumps(prof_for_run, default=str),  # keep pillar order
-                    tuple(st.session_state["fl_shortlist"]), require_sol)
+    comps = compute(data_files, appr_file, json.dumps(prof_for_run, default=str), require_sol)  # keep pillar order
     by_kind = {c.kind: c for c in comps}
 
     if tab_res.open:
@@ -253,13 +257,8 @@ def _results_tab(by_kind: dict, d, palette: str) -> None:
     st.dataframe(style_ranking(view, ["Composite", "Raw"] + pl, palette), width="stretch", hide_index=True,
                  height=min(38 * (len(view) + 1), 620))
 
-    st.markdown("##### Shortlist")
-    sl = st.multiselect("Funds to carry into a Shortlist tab in the export", list(tab["Ticker"]),
-                        default=[t for t in st.session_state["fl_shortlist"] if t in set(tab["Ticker"])],
-                        key=f"fl_sl:{kind}")
-    if sorted(sl) != sorted(st.session_state["fl_shortlist"]):
-        st.session_state["fl_shortlist"] = sl
-        st.rerun()
+    shortlist_manager(by_kind["full"], palette, heat_css)
+    sl = next((x["tickers"] for x in lists() if x["tickers"]), [])
 
     st.markdown("##### Visualise")
     v1, v2 = st.columns([1.3, 1])
@@ -267,7 +266,7 @@ def _results_tab(by_kind: dict, d, palette: str) -> None:
         _scatter(c, d)
     with v2:
         top3 = [t for t in s.order if pd.notna(s.rank[t])][:3]
-        pick = st.multiselect("Compare pillar profiles", list(tab["Ticker"]), default=sl[:5] or top3, max_selections=6,
+        pick = st.multiselect("Compare pillar profiles", list(tab["Ticker"]), default=[t for t in sl if t in set(tab["Ticker"])][:5] or top3, max_selections=6,
                               key=f"fl_pp:{kind}")
         if pick:
             long = pd.DataFrame([{"Ticker": t, "Pillar": s.pillar_labels[p], "Score": s.pillar_scores.at[t, p]}
@@ -362,29 +361,65 @@ def _data_check_tab(c, ds) -> None:
 
 
 # =========================================================================== 4. Export
+def _zip(paths: list[Path], extra: dict[str, str]) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in paths:
+            z.write(p, p.name)
+        for n, txt in extra.items():
+            z.writestr(n, txt)
+    return buf.getvalue()
+
+
 def _export_tab(comps: list, prof_for_run: dict, palette: str) -> None:
     st.subheader("Generate workbooks")
-    st.caption("One click writes the full-universe workbook and, when an approved list is loaded, the approved-only "
-               "workbook. Colours are baked in, so they look the same in Google Sheets (upload to Drive -> Open with "
+    st.caption("Colours are baked in, so the workbooks look the same in Google Sheets (upload to Drive -> Open with "
                "Google Sheets), Excel and LibreOffice.")
     layout = st.radio("Table layout", list(LAYOUTS), horizontal=True, key="fl_layout",
                       format_func={"metrics_down": "Metrics down the side, tickers across (scroll down)",
                                    "funds_down": "Funds down the side (sortable with Excel filters)"}.get,
                       help="Only where cells go changes - every value and colour is identical in both layouts. "
                            "Shortlist tabs always list metrics down the side.")
-    st.write("**Will create:** " + ", ".join(f"`{output_name(c)}`" for c in comps))
-    if st.button("Build workbooks", type="primary"):
-        with st.spinner("Writing workbooks..."):
-            tmp = Path(tempfile.mkdtemp(prefix="fundlens_out_"))
-            paths = [write_workbook(c, tmp, palette, layout) for c in comps]
-            buf = io.BytesIO()
-            with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-                for p in paths:
-                    z.write(p, p.name)
-                z.writestr(f"{prof_for_run['id']}.yaml", to_yaml(prof_for_run))
-            st.session_state["fl_export"] = {"zip": buf.getvalue(), "files": [(p.name, p.read_bytes()) for p in paths]}
+    full = next(c for c in comps if c.kind == "full")
+    sls = for_export(set(full.df.index))
+    combined = st.toggle("Add a combined tab (every shortlisted fund together)", key="fl_combined",
+                         disabled=len(sls) < 2, help="Useful to see a requested list next to the composite standouts.")
+    yaml_txt = to_yaml(dict(prof_for_run, shortlists=sls))
+    if sls:
+        st.caption("Shortlists: " + " · ".join(f"**{x['name']}** ({len(x['tickers'])} funds"
+                                               + (f", {len(x['metrics'])} metrics)" if x["metrics"] else ")")
+                                               for x in sls))
+    else:
+        st.caption("No shortlists yet - add them on the Results tab.")
+
+    e1, e2 = st.columns(2)
+    with e1:
+        st.markdown("**Full workbooks**")
+        st.caption("All tabs" + (" plus your shortlist tabs" if sls else "") + ": "
+                   + ", ".join(f"`{output_name(c)}`" for c in comps))
+        if st.button("Build workbooks", type="primary", key="fl_build"):
+            with st.spinner("Writing workbooks..."):
+                tmp = Path(tempfile.mkdtemp(prefix="fundlens_out_"))
+                paths = [write_workbook(c, tmp, palette, layout, shortlists=sls, combined=combined) for c in comps]
+                st.session_state["fl_export"] = {"zip": _zip(paths, {f"{prof_for_run['id']}.yaml": yaml_txt}),
+                                                 "files": [(p.name, p.read_bytes()) for p in paths]}
+    with e2:
+        st.markdown("**Shortlist workbook**")
+        st.caption("Only the shortlist tabs (focused metrics, tickers across) + Metric Guide, Methodology and "
+                   f"Data Quality: `{shortlist_output_name(full)}`")
+        if st.button("Build shortlist workbook", key="fl_build_sl", disabled=not sls):
+            with st.spinner("Writing shortlist workbook..."):
+                tmp = Path(tempfile.mkdtemp(prefix="fundlens_out_"))
+                p = write_shortlist_workbook(full, tmp, sls, palette, combined)
+                st.session_state["fl_export_sl"] = (p.name, p.read_bytes())
     exp = st.session_state.get("fl_export")
     if exp:
-        st.download_button("Download all (.zip)", exp["zip"], "FundLens workbooks.zip", type="primary")
+        st.download_button("Download all (.zip)", exp["zip"], "FundLens workbooks.zip", type="primary", key="fl_dl_zip")
         for n, b in exp["files"]:
             st.download_button(f"Download {n}", b, n, key=f"fl_dl:{n}")
+    sl_exp = st.session_state.get("fl_export_sl")
+    if sl_exp:
+        st.download_button(f"Download {sl_exp[0]}", sl_exp[1], sl_exp[0], key="fl_dl_sl", type="primary")
+    st.download_button("Download profile + shortlists (.yaml)", yaml_txt, f"{prof_for_run['id']}.yaml",
+                       key="fl_dl_yaml", help="Load it later with '...or load a saved profile' to restore the "
+                                              "settings and every shortlist.")

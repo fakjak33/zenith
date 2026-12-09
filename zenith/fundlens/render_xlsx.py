@@ -27,6 +27,7 @@ from .lenses import NOT_CLASSIFIED, group_values
 from .dictionary import load_codes, norm_label
 from .ingest import to_date
 from .scoring import effective_direction, pct_rank
+from .shortlists import SCORE_FIELDS, Shortlist, normalise as normalise_shortlists, sheet_title
 
 # --------------------------------------------------------------------------- palette
 PALETTES = {
@@ -152,13 +153,23 @@ def _scope_scores(col: Col, values: list, groups: list | None, min_group: int = 
     return [None if pd.isna(x) else float(x) for x in out]
 
 
+# position of each SCORE_FIELDS key (except tier) in Writer.composite_cols()
+_COMPOSITE_INDEX = {"composite": 0, "raw": 1, "coverage": 2, "breadth": 3, "rank_range": 4, "robust": 5,
+                    "weakest": 6, "recency": 7}
+
+
 # --------------------------------------------------------------------------- writer
 class Writer:
-    def __init__(self, c: Comparison, palette: str = "standard", layout: str = "metrics_down"):
+    def __init__(self, c: Comparison, palette: str = "standard", layout: str = "metrics_down",
+                 shortlists=None, combined: bool = False):
         if layout not in LAYOUTS:
             raise ValueError(f"layout must be one of {LAYOUTS}")
         self.c = c
         self.layout = layout
+        # shortlists: list[Shortlist | dict]; None -> the comparison's legacy single shortlist (CLI --shortlist)
+        self.shortlists: list[Shortlist] = normalise_shortlists(c.shortlist if shortlists is None else shortlists,
+                                                                known=set(c.df.index))
+        self.combined = combined and len(self.shortlists) > 1
         self.st = Styles(palette)
         self.palette = palette
         self.codes = load_codes()
@@ -502,8 +513,7 @@ class Writer:
         self.sensitivity()
         self.recency()
         self.theme_tab()
-        if self.c.shortlist:
-            self.shortlist()
+        self.shortlist_tabs()
         if self.c.audit is not None:
             self.audit()
         self.coverage()
@@ -692,10 +702,110 @@ class Writer:
         ws = self._ws("Master Ranking", "0F4C5C")
         self.table(ws, self._master_cols(), self.c.ranked, top=1, freeze_cols=4, bench=True, swappable=True)
 
-    def shortlist(self):
-        ws = self._ws("Shortlist", "C9A227")
-        tick = [t for t in self.c.ranked if t in set(self.c.shortlist)]
-        self.table(ws, self._master_cols(), tick, top=1, freeze_cols=4, metrics_down=True)
+    # 2b. Shortlists ---------------------------------------------------------------------------------
+    def focus_col(self, key: str) -> Col | None:
+        """One shortlist focus key (see shortlists.py) -> column spec; None if not in this comparison."""
+        c, s = self.c, self.c.scores
+        kind, _, ref = key.partition(":")
+        if kind == "score" and ref in SCORE_FIELDS:
+            if ref == "tier":
+                return Col("Tier", lambda t: s.tier[t], "text", 7, None, band="Composite", band_key="composite")
+            return self.composite_cols()[_COMPOSITE_INDEX[ref]]
+        if kind == "pillar" and ref in s.pillar_scores:
+            return Col(s.pillar_labels[ref], lambda t, p=ref: s.pillar_scores.at[t, p], "score", 10, "score",
+                       band="Pillar Scores (0-100)", band_key="pillars")
+        if kind == "mscore" and ref in s.metric_scores:
+            stt = next(x for x in s.statuses if x.metric == ref and x.status == "scored")
+            return Col(f"{c.d.by_id[ref].label} (score)", lambda t, m=ref: s.metric_scores.at[t, m], "score", 9, "score",
+                       band=s.pillar_labels[stt.pillar], band_key=stt.pillar)
+        if kind == "col" and ref in c.df:
+            stt = next((x for x in s.statuses if x.status == "scored" and ref in x.columns), None)
+            if stt:
+                return self.metric_col(ref, band=s.pillar_labels[stt.pillar], band_key=stt.pillar)
+            return self.metric_col(ref, band="Data", band_key="display")
+        return None
+
+    def shortlist_cols(self, sl: Shortlist, tickers: list[str], members: dict | None = None) -> list[Col]:
+        s = self.c.scores
+        ranked_in = [t for t in tickers if pd.notna(s.rank[t])]
+        pos = {t: i for i, t in enumerate(ranked_in, start=1)}
+        ident = [Col("Rank\n(all funds)", lambda t: s.rank[t], "rank", 6, "rank", band="Fund", band_key="identity"),
+                 Col("Rank in\nthis list", lambda t: pos.get(t), "rank", 6, None, band="Fund", band_key="identity"),
+                 Col("Ticker", lambda t: t, "text", 8, None, band="Fund", band_key="identity"),
+                 Col("Fund", lambda t: self.v(t, "name"), "text", 36, None, band="Fund", band_key="identity")]
+        if members is not None:
+            ident.append(Col("In lists", lambda t: ", ".join(members.get(t, [])), "text", 20, None,
+                             band="Fund", band_key="identity"))
+        if sl.metrics:
+            body = [col for col in (self.focus_col(k) for k in sl.metrics) if col is not None]
+        else:                                     # no focus chosen: every Master Ranking column
+            body = [col for col in self._master_cols() if col.header not in ("Rank", "Ticker", "Fund")]
+        return ident + body
+
+    def shortlist_tab(self, sl: Shortlist, members: dict | None = None):
+        c = self.c
+        tick = [t for t in c.ranked if t in set(sl.tickers)]
+        if not tick:
+            return
+        ws = self._ws(sheet_title(sl.name), "C9A227")
+        missing = [t for t in sl.tickers if t not in set(tick)]
+        n = int(c.scores.rank.notna().sum())
+        focus = f"{len(sl.metrics)} chosen metric(s)" if sl.metrics else "full Master Ranking columns"
+        self.note(ws, 1, f"Shortlist '{sl.name}': {len(tick)} fund(s), {focus}. Rank (all funds) and 0-100 scores are "
+                         f"vs all {n} funds compared; value colours compare the funds on this tab."
+                         + (f" Not in this comparison: {', '.join(missing)}." if missing else ""))
+        self.table(ws, self.shortlist_cols(sl, tick, members), tick, top=2, metrics_down=True)
+
+    def shortlist_tabs(self):
+        for sl in self.shortlists:
+            self.shortlist_tab(sl)
+        if self.combined:
+            members: dict[str, list[str]] = {}
+            for sl in self.shortlists:
+                for t in sl.tickers:
+                    members.setdefault(t, []).append(sl.name)
+            keys = list(dict.fromkeys(k for sl in self.shortlists for k in sl.metrics))
+            self.shortlist_tab(Shortlist("Combined", list(members), keys), members)
+
+    def build_shortlists(self) -> Workbook:
+        """Slim workbook: an index of the lists, one tab per list (+ combined), then the method tabs."""
+        self.shortlist_index()
+        self.shortlist_tabs()
+        self.metric_guide()
+        self.methodology()
+        self.quality()
+        return self.wb
+
+    def shortlist_index(self):
+        c, st = self.c, self.st
+        ws = self._ws("Shortlists", NAVY)
+        ws.column_dimensions["A"].width = 28
+        ws.column_dimensions["B"].width = 9
+        ws.column_dimensions["C"].width = 60
+        ws.column_dimensions["D"].width = 70
+        ws["A1"] = f"FundLens  |  {c.title}  |  Shortlists"
+        ws["A1"].font = st.font(bold=True, color=NAVY, size=16)
+        asof = c.asof.isoformat() if c.asof else "n/a"
+        ws["A2"] = (f"Profile: {c.prof['name']}   ·   Returns as of {asof}   ·   Scores are vs all "
+                    f"{int(c.scores.rank.notna().sum())} funds compared   ·   Engine v{c.meta['engine_version']}")
+        ws["A2"].font = st.font(color=MUTED, size=10)
+        ws["A3"] = DATA_NOTICE
+        ws["A3"].font = st.font(color=MUTED, size=8, italic=True)
+        for k, h in enumerate(["Shortlist (tab)", "Funds", "Tickers (rank order)", "Focus metrics"], start=1):
+            cc = ws.cell(5, k, h)
+            cc.font, cc.fill, cc.alignment = st.font(bold=True, color="FFFFFF", size=9), st.fill(NAVY), HDR_ALIGN
+        r = 5
+        for sl in self.shortlists:
+            r += 1
+            tick = [t for t in c.ranked if t in set(sl.tickers)]
+            labels = [col.header.replace("\n", " ") for col in (self.focus_col(k) for k in sl.metrics) if col]
+            for k, v in enumerate([sheet_title(sl.name), len(tick), ", ".join(tick),
+                                   ", ".join(labels) or "All Master Ranking columns"], start=1):
+                cc = ws.cell(r, k, v)
+                cc.font, cc.alignment = st.font(size=9, bold=(k == 1)), WRAP
+        if not self.shortlists:
+            ws.cell(6, 1, "No shortlists with funds in this comparison.").font = st.font(size=9)
+        self._print_setup(ws)
 
     # 3. Pillar scorecard ---------------------------------------------------------------------------
     def scorecard(self):
@@ -1383,19 +1493,32 @@ def output_name(c: Comparison) -> str:
     return re.sub(r'[<>:"/\\|?*]', "-", base) + ".xlsx"
 
 
-def write_workbook(c: Comparison, out_dir: str | Path, palette: str = "standard",
-                   layout: str = "metrics_down") -> Path:
-    """``layout``: 'metrics_down' (metrics down the side, tickers across - default) or 'funds_down'
-    (one row per fund, sortable with Excel filters). Shortlist tabs are always metrics-down."""
-    out_dir = Path(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    w = Writer(c, palette, layout)
-    wb = w.build()
+def _save(wb: Workbook, c: Comparison, path: Path) -> Path:
     stamp = dt.datetime.combine(c.asof or dt.date(2000, 1, 1), dt.time())
     wb.properties.creator = "FundLens"
     wb.properties.title = f"FundLens - {c.title}"
     wb.properties.created = stamp
     wb.properties.modified = stamp
-    path = out_dir / output_name(c)
+    path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(path)
     return path
+
+
+def write_workbook(c: Comparison, out_dir: str | Path, palette: str = "standard",
+                   layout: str = "metrics_down", shortlists=None, combined: bool = False) -> Path:
+    """``layout``: 'metrics_down' (metrics down the side, tickers across - default) or 'funds_down'
+    (one row per fund, sortable with Excel filters). ``shortlists`` (list of Shortlist / dicts) each get an
+    'SL - <name>' tab, always metrics-down; ``combined`` adds one tab with every listed fund."""
+    w = Writer(c, palette, layout, shortlists, combined)
+    return _save(w.build(), c, Path(out_dir) / output_name(c))
+
+
+def shortlist_output_name(c: Comparison) -> str:
+    return output_name(c)[:-len(".xlsx")] + " - Shortlists.xlsx"
+
+
+def write_shortlist_workbook(c: Comparison, out_dir: str | Path, shortlists, palette: str = "standard",
+                             combined: bool = False) -> Path:
+    """A slim workbook holding only the shortlist tabs (plus Metric Guide, Methodology, Data Quality)."""
+    w = Writer(c, palette, "metrics_down", shortlists, combined)
+    return _save(w.build_shortlists(), c, Path(out_dir) / shortlist_output_name(c))

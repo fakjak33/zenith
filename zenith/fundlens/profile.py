@@ -48,6 +48,7 @@ def load_profile(ref: str | Path | dict) -> dict:
 
 
 def normalise(prof: dict) -> dict:
+    prof.pop("shortlists", None)        # saved alongside a profile in .yaml downloads; never part of scoring
     prof.setdefault("overrides", {})
     prof.setdefault("screens", {})
     prof.setdefault("lenses", [])

@@ -114,13 +114,18 @@ def test_benchmark_values_identical(books):
 
 
 def test_shortlist_tab_matches_master_ranking(books):
-    """Shortlist (always metrics-down) shows exactly the Master Ranking values for its funds."""
+    """The shortlist tab (always metrics-down) shows exactly the Master Ranking values for its funds."""
     a, b, wanted = books
     master, m_tick, m_heads = funds_down(a["Master Ranking"])
+    body_heads = [h for h in m_heads if h not in ("Rank", "Fund")]
     for wb in (a, b):
-        cells, s_tick, s_heads = metrics_down(wb["Shortlist"])
-        assert s_heads == m_heads and set(s_tick) == wanted
+        cells, s_tick, s_heads = metrics_down(wb["SL - Shortlist"])
+        assert set(s_tick) == wanted
+        assert s_heads[:3] == ["Rank (all funds)", "Rank in this list", "Fund"] and s_heads[3:] == body_heads
+        pairs = [(0, m_heads.index("Rank")), (2, m_heads.index("Fund"))] +                 [(3 + n, m_heads.index(h) if m_heads.count(h) == 1 else None) for n, h in enumerate(body_heads)]
         for i, t in enumerate(s_tick):
             mi = m_tick.index(t)
-            for j in range(len(s_heads)):
-                assert cells[(i, j)][:2] == master[(mi, j)][:2], (t, s_heads[j])
+            assert cells[(i, 1)][0] == i + 1                       # rank within the list, in rank order
+            for sj, mj in pairs:
+                if mj is not None:
+                    assert cells[(i, sj)][:2] == master[(mi, mj)][:2], (t, s_heads[sj])
