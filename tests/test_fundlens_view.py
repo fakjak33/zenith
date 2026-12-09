@@ -114,7 +114,7 @@ def test_shortlists_create_focus_preview_and_export():
     _ok(at)
     req = next(x for x in at.session_state["fl_lists"] if x["id"] == second)
     assert req == {"id": second, "name": "Requested", "tickers": ["CCC", "AAA", "HHH"], "metrics": focus}
-    preview = [df.value for df in at.dataframe if set(df.value.columns) == {"Metric", "CCC", "AAA", "HHH"}]
+    preview = [df.value for df in at.dataframe if set(df.value.columns) == {"Group", "Metric", "CCC", "AAA", "HHH"}]
     assert preview and list(preview[0]["Metric"])[3:] == ["Composite (Adjusted)", "Tier", "Risk-Adjusted",
                                                           "Net Expense Ratio", "Sharpe 3Y"]
 
@@ -165,3 +165,27 @@ def test_profile_yaml_restores_shortlists():
     raw = yaml.safe_load(txt)
     assert raw["shortlists"][0]["name"] == "Peers"
     assert "shortlists" not in load_profile(raw)          # never part of the scoring profile
+
+
+# --------------------------------------------------------------------------- rolling returns
+def test_rolling_tab_upload_flow():
+    """Rolling tab with a synthetic Hypothetical export already loaded into the session."""
+    from zenith.fundlens.demo import hypo_spreadsheetml
+
+    at = AppTest.from_string("from zenith.fundlens import demo, view\n"
+                             "view.demo_files = lambda: demo.demo_files(n=16)\n"
+                             "view.render()", default_timeout=180)
+    at.session_state["fl_tab"] = TABS[4]
+    at.session_state["fl_roll_files"] = (("Hypo_Export.xls", hypo_spreadsheetml()),)
+    at.run()
+    _ok(at)
+    assert any("Accuracy check passed" in s.value for s in at.success)
+    stats = next(df.value for df in at.dataframe if "Metric" in df.value.columns and "Weight" not in df.value.columns)
+    assert "Average" in list(stats["Metric"]) and len(stats.columns) == 2 + 3
+    assert list(stats["Group"])[1] == "12-month rolling return"
+    at.multiselect(key="fl_roll_w").set_value([12]).run()
+    _ok(at)
+    assert at.session_state["fl_roll_windows"] == [12]
+    at.radio(key="fl_roll_p").set_value("own").run()
+    _ok(at)
+    assert any("own full history" in c.value for c in at.caption)

@@ -26,7 +26,9 @@ from .engine import Comparison
 from .lenses import NOT_CLASSIFIED, group_values
 from .dictionary import load_codes, norm_label
 from .ingest import to_date
+from .quality import QualityLog
 from .scoring import effective_direction, pct_rank
+from .rolling import Rolling, stat_rows
 from .shortlists import SCORE_FIELDS, Shortlist, normalise as normalise_shortlists, sheet_title
 
 # --------------------------------------------------------------------------- palette
@@ -161,7 +163,7 @@ _COMPOSITE_INDEX = {"composite": 0, "raw": 1, "coverage": 2, "breadth": 3, "rank
 # --------------------------------------------------------------------------- writer
 class Writer:
     def __init__(self, c: Comparison, palette: str = "standard", layout: str = "metrics_down",
-                 shortlists=None, combined: bool = False):
+                 shortlists=None, combined: bool = False, rolling: Rolling | None = None):
         if layout not in LAYOUTS:
             raise ValueError(f"layout must be one of {LAYOUTS}")
         self.c = c
@@ -170,6 +172,7 @@ class Writer:
         self.shortlists: list[Shortlist] = normalise_shortlists(c.shortlist if shortlists is None else shortlists,
                                                                 known=set(c.df.index))
         self.combined = combined and len(self.shortlists) > 1
+        self.rolling = rolling
         self.st = Styles(palette)
         self.palette = palette
         self.codes = load_codes()
@@ -514,6 +517,7 @@ class Writer:
         self.recency()
         self.theme_tab()
         self.shortlist_tabs()
+        self.rolling_tabs()
         if self.c.audit is not None:
             self.audit()
         self.coverage()
@@ -771,6 +775,7 @@ class Writer:
         """Slim workbook: an index of the lists, one tab per list (+ combined), then the method tabs."""
         self.shortlist_index()
         self.shortlist_tabs()
+        self.rolling_tabs()
         self.metric_guide()
         self.methodology()
         self.quality()
@@ -805,6 +810,88 @@ class Writer:
                 cc.font, cc.alignment = st.font(size=9, bold=(k == 1)), WRAP
         if not self.shortlists:
             ws.cell(6, 1, "No shortlists with funds in this comparison.").font = st.font(size=9)
+        self._print_setup(ws)
+
+    # 2c. Rolling returns ----------------------------------------------------------------------------
+    _ROLL_BANDS = {12: "returns", 36: "risk_adjusted", 60: "consistency", 120: "fit"}
+
+    def rolling_cols(self) -> list[Col]:
+        r = self.rolling
+        cols = [Col("Ticker", lambda k: k, "text", 8, None, band="Fund", band_key="identity"),
+                Col("Fund", lambda k: r.names[k], "text", 36, None, band="Fund", band_key="identity")]
+        for key, lab, fmt, direction, band in stat_rows(r.windows):
+            w = int(key[1:].split("_")[0]) if key.startswith("r") else None
+            cols.append(Col(lab, lambda k, key=key: _clean(r.stats.at[key, k]), fmt, 11,
+                            None if direction == "none" else "dir", direction, band=band,
+                            band_key=self._ROLL_BANDS.get(w, "downside")))
+        return cols
+
+    def rolling_tabs(self):
+        r = self.rolling
+        if r is None or not r.labels:
+            return
+        st = self.st
+        ws = self._ws("Rolling Returns", "2E5E8C")
+        per = (f"{r.start.strftime('%b %Y')} - {r.end.strftime('%b %Y')}" if r.start is not None else "n/a")
+        self.note(ws, 1, f"Rolling returns from monthly total returns (Morningstar Hypothetical export), "
+                         f"{'common period' if r.period == 'common' else 'each fund over its own history'}: {per}. "
+                         "Windows over 12 months are annualised. Colours compare the funds on this tab. "
+                         + " ".join(r.notes))
+        self.table(ws, self.rolling_cols(), r.labels, top=2, metrics_down=True)
+
+        # series: one block per window, months down, funds across
+        ws = self._ws("Rolling Series", "2E5E8C")
+        self.note(ws, 1, "Each value is the compounded return of the window ending that month "
+                         "(annualised for windows over 12 months).")
+        ws.cell(3, 1, "Month").font = st.font(bold=True, color="FFFFFF", size=9)
+        ws.cell(3, 1).fill = st.fill(NAVY)
+        ws.column_dimensions["A"].width = 10
+        months = sorted(set().union(*[set(df.index) for df in r.series.values()])) if r.series else []
+        row_of = {m: 4 + i for i, m in enumerate(months)}
+        for m, rr in row_of.items():
+            ws.cell(rr, 1, m.strftime("%Y-%m")).font = st.font(size=9)
+        col = 2
+        for w, df in r.series.items():
+            if df.empty:
+                continue
+            c0 = col
+            for k in df.columns:
+                h = ws.cell(3, col, k)
+                h.font, h.fill, h.alignment = st.font(bold=True, color="FFFFFF", size=9), st.fill(NAVY), HDR_ALIGN
+                ws.column_dimensions[get_column_letter(col)].width = 11
+                for m, v in df[k].dropna().items():
+                    cc = ws.cell(row_of[m], col, float(v))
+                    cc.number_format, cc.font, cc.alignment = FORMATS["pct"], st.font(size=9), CENTER
+                col += 1
+            b = ws.cell(2, c0, f"{w}-month" + (" (annualised)" if w > 12 else ""))
+            b.font, b.alignment = st.font(bold=True, color="FFFFFF", size=9), CENTER
+            for k in range(c0, col):
+                ws.cell(2, k).fill = st.fill(BAND_COLORS.get(self._ROLL_BANDS.get(w, "downside"), NAVY))
+            if col - 1 > c0:
+                ws.merge_cells(start_row=2, start_column=c0, end_row=2, end_column=col - 1)
+            col += 1
+        ws.freeze_panes = "B4"
+        self._print_setup(ws)
+
+        # inputs, for audit
+        ws = self._ws("Monthly Returns (input)", "595959")
+        self.note(ws, 1, "Monthly total returns as read from the uploaded file(s), for the analysed period. Every "
+                         "calendar-year and quarterly figure in the export was re-compounded from these and checked "
+                         "(see Data Quality).")
+        ws.cell(2, 1, "Month").font = st.font(bold=True, color="FFFFFF", size=9)
+        ws.cell(2, 1).fill = st.fill(NAVY)
+        ws.column_dimensions["A"].width = 10
+        for j, k in enumerate(r.monthly.columns, start=2):
+            h = ws.cell(2, j, k)
+            h.font, h.fill, h.alignment = st.font(bold=True, color="FFFFFF", size=9), st.fill(NAVY), HDR_ALIGN
+            ws.column_dimensions[get_column_letter(j)].width = 11
+        for i, (m, row) in enumerate(r.monthly.iterrows(), start=3):
+            ws.cell(i, 1, m.strftime("%Y-%m")).font = st.font(size=9)
+            for j, v in enumerate(row.values, start=2):
+                if pd.notna(v):
+                    cc = ws.cell(i, j, float(v))
+                    cc.number_format, cc.font, cc.alignment = '0.00000"%"', st.font(size=9), CENTER
+        ws.freeze_panes = "B3"
         self._print_setup(ws)
 
     # 3. Pillar scorecard ---------------------------------------------------------------------------
@@ -1436,14 +1523,27 @@ class Writer:
             ("Colours", "Static fills computed by FundLens: green = better in the metric's good direction, red = worse; positioned by "
                         "percentile so one outlier does not wash out a column. Neutral blue = characteristic with no good/bad. "
                         "Grey '—' = no data. Lens tabs colour within each group. Editing a value does not recolour - re-run FundLens."),
-            ("Limitations", "No monthly return series, so true correlations and max drawdown are not computed; the calendar-year "
-                            "correlation tab is indicative only. Scores are relative to the funds supplied. Morningstar data accuracy applies."),
+            ("Limitations", ("Scores use the Morningstar export's trailing statistics, not monthly series; the calendar-year "
+                             "correlation tab is indicative only. " if self.rolling is None else
+                             "Monthly series were supplied only for the funds on the Rolling Returns tab; scores still use "
+                             "the export's trailing statistics. ")
+                            + "Scores are relative to the funds supplied. Morningstar data accuracy applies."),
             ("Data rights", "Underlying data (c) Morningstar, Inc., supplied under the user's licence. FundLens reformats and scores "
                             "it for internal research; Morningstar's terms on copying and redistribution continue to apply to "
                             "this workbook and anything derived from it."),
             ("Reproducibility", f"FundLens engine v{c.meta['engine_version']}; profile '{c.meta['profile_id']}' [hash {c.meta['profile_hash']}]. "
                                 "The same inputs and profile always produce the same rankings and colours."),
         ]
+        if self.rolling is not None:
+            r = self.rolling
+            rows.insert(-3, ("Rolling returns", (
+                f"Monthly total returns for {len(r.labels)} fund(s) from a Morningstar Hypothetical export. Window "
+                "return = product of (1 + monthly return) over the window - 1, annualised as (1 + R)^(12/months) - 1 for "
+                f"windows over 12 months; windows: {', '.join(f'{w} months' for w in r.windows)}. Period: "
+                + ("the common period of all funds" if r.period == "common" else "each fund's own history")
+                + f" ({r.start} to {r.end}). '% ranked 1st' / 'above group median' compare the funds at each window end. "
+                "Accuracy check: every calendar-year and quarterly return printed in the export is re-compounded from the "
+                f"monthly figures (tolerance 0.01 pts). Descriptive only - rolling statistics are not part of the composite.")))
         if c.approved is not None:
             rows.insert(2, ("Approved list", f"{c.approved.file} [sha {c.approved.hash}]: {len(c.approved.tickers)} tickers; "
                                               "matched on ticker. See Approval Audit."))
@@ -1468,7 +1568,10 @@ class Writer:
             ws.column_dimensions[get_column_letter(k)].width = w
         sev_fill = {"error": "FFC7CE", "warning": "FFEB9C", "info": "EEF2F8"}
         r = 1
-        for e in c.log.sorted():
+        log = c.log
+        if self.rolling is not None and self.rolling.log is not None:
+            log = QualityLog(c.log.entries + [e for e in self.rolling.log.entries if e not in c.log.entries])
+        for e in log.sorted():
             r += 1
             for k, v in enumerate([e.severity.upper(), e.area, e.ticker or None, e.message], start=1):
                 cc = ws.cell(r, k, v)
@@ -1505,11 +1608,12 @@ def _save(wb: Workbook, c: Comparison, path: Path) -> Path:
 
 
 def write_workbook(c: Comparison, out_dir: str | Path, palette: str = "standard",
-                   layout: str = "metrics_down", shortlists=None, combined: bool = False) -> Path:
+                   layout: str = "metrics_down", shortlists=None, combined: bool = False,
+                   rolling: Rolling | None = None) -> Path:
     """``layout``: 'metrics_down' (metrics down the side, tickers across - default) or 'funds_down'
     (one row per fund, sortable with Excel filters). ``shortlists`` (list of Shortlist / dicts) each get an
     'SL - <name>' tab, always metrics-down; ``combined`` adds one tab with every listed fund."""
-    w = Writer(c, palette, layout, shortlists, combined)
+    w = Writer(c, palette, layout, shortlists, combined, rolling)
     return _save(w.build(), c, Path(out_dir) / output_name(c))
 
 
@@ -1518,7 +1622,8 @@ def shortlist_output_name(c: Comparison) -> str:
 
 
 def write_shortlist_workbook(c: Comparison, out_dir: str | Path, shortlists, palette: str = "standard",
-                             combined: bool = False) -> Path:
-    """A slim workbook holding only the shortlist tabs (plus Metric Guide, Methodology, Data Quality)."""
-    w = Writer(c, palette, "metrics_down", shortlists, combined)
+                             combined: bool = False, rolling: Rolling | None = None) -> Path:
+    """A slim workbook holding only the shortlist tabs (+ Rolling Returns when supplied, Metric Guide,
+    Methodology, Data Quality)."""
+    w = Writer(c, palette, "metrics_down", shortlists, combined, rolling)
     return _save(w.build_shortlists(), c, Path(out_dir) / shortlist_output_name(c))

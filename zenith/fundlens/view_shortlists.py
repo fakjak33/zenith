@@ -11,6 +11,7 @@ import datetime as dt
 import pandas as pd
 import streamlit as st
 
+from ..config import THEME as T
 from .render_xlsx import Writer, _clean, _scope_scores
 from .shortlists import focus_options, normalise
 
@@ -99,29 +100,47 @@ def _fmt(v, col) -> str:
     return str(v)
 
 
+def metrics_down_frame(cols, items: list, palette: str, heat_css) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(display strings, css) for a metrics-down table: the workbook's own column getters and colours."""
+    rows, css, labels, bands = [], [], [], []
+    tick_col = next((col for col in cols if col.header == "Ticker"), None)
+    heads = [_clean(tick_col.get(t)) for t in items] if tick_col else [str(t) for t in items]
+    for col in cols:
+        if col is tick_col:
+            continue
+        vals = [_clean(col.get(t)) for t in items]
+        heat = _scope_scores(col, vals, None)
+        labels.append(col.header.replace("\n", " "))
+        bands.append(col.band or "")
+        rows.append([_fmt(v, col) for v in vals])
+        neutral = col.color == "dir" and col.direction == "none"
+        css.append([heat_css(h, palette, neutral) if col.color and (h is not None or v is None) else ""
+                    for v, h in zip(vals, heat)])
+    disp = pd.DataFrame(rows, columns=heads)
+    disp.insert(0, "Metric", labels)
+    # group (band) shown once per run, like the workbook's merged column A
+    disp.insert(0, "Group", [b if i == 0 or b != bands[i - 1] else "" for i, b in enumerate(bands)])
+    style = pd.DataFrame(css, columns=heads)
+    style.insert(0, "Metric", "font-weight:600")
+    style.insert(0, "Group", f"color:{T.muted}")
+    return disp, style
+
+
+def show_metrics_down(disp: pd.DataFrame, css: pd.DataFrame, max_height: int = 560) -> None:
+    st.dataframe(disp.style.apply(lambda _: css, axis=None), hide_index=True, width="stretch",
+                 height=min(36 * (len(disp) + 1) + 4, max_height),
+                 column_config={"Group": st.column_config.TextColumn(width="medium", pinned=True),
+                                "Metric": st.column_config.TextColumn(width="medium", pinned=True)})
+
+
 def preview_table(c, x: dict, palette: str, heat_css) -> tuple[pd.DataFrame, pd.DataFrame] | None:
-    """(display strings, css) - same columns, values and colours as the workbook's SL tab."""
+    """Same columns, values and colours as the workbook's SL tab."""
     w = Writer(c, palette, shortlists=[x])
     if not w.shortlists:
         return None
     sl = w.shortlists[0]
     tick = [t for t in c.ranked if t in set(sl.tickers)]
-    rows, css, labels = [], [], []
-    for col in w.shortlist_cols(sl, tick):
-        if col.header == "Ticker":
-            continue
-        vals = [_clean(col.get(t)) for t in tick]
-        heat = _scope_scores(col, vals, None)
-        labels.append(col.header.replace("\n", " "))
-        rows.append([_fmt(v, col) for v in vals])
-        neutral = col.color == "dir" and col.direction == "none"
-        css.append([heat_css(h, palette, neutral) if col.color and (h is not None or v is None) else ""
-                    for v, h in zip(vals, heat)])
-    disp = pd.DataFrame(rows, columns=tick)
-    disp.insert(0, "Metric", labels)
-    style = pd.DataFrame(css, columns=tick)
-    style.insert(0, "Metric", "font-weight:600")
-    return disp, style
+    return metrics_down_frame(w.shortlist_cols(sl, tick), tick, palette, heat_css)
 
 
 # --------------------------------------------------------------------------- manager
@@ -173,7 +192,4 @@ def shortlist_manager(c, palette: str, heat_css) -> None:
             b3.button("Delete", key=f"fl_sl:{lid}:del", type="tertiary", on_click=_cb_delete, args=(lid,))
             pv = preview_table(c, x, palette, heat_css) if x["tickers"] else None
             if pv is not None:
-                disp, css = pv
-                st.dataframe(disp.style.apply(lambda _: css, axis=None), hide_index=True, width="stretch",
-                             height=min(36 * (len(disp) + 1) + 4, 560),
-                             column_config={"Metric": st.column_config.TextColumn(width="medium", pinned=True)})
+                show_metrics_down(*pv)
