@@ -33,6 +33,7 @@ def transposed_workbook(n: int = 12, seed: int = 7, dup: bool = True) -> openpyx
     tick = TICKERS[:n]
     young_from = max(1, n - 2)
     funds = [_fund_values(rng, i, young_from) for i in range(n)]
+    dup = dup and n > 3
     cols = list(range(n)) + ([3] if dup else [])     # duplicate of fund #3 (thin record) at the end
     wb = openpyxl.Workbook()
     ws = wb.active

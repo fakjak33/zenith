@@ -108,6 +108,12 @@ def score(df: pd.DataFrame, prof: dict, d: Dictionary, log: QualityLog) -> Score
     sc = prof["scoring"]
     hw = prof["horizon_weights"]
     min_n = int(sc["min_funds_per_metric"])
+    if 0 < len(idx) < min_n:
+        # A short list (e.g. 3 funds re-uploaded after shortlisting) would otherwise score nothing at all.
+        log.add("warning", "Scoring", f"Only {len(idx)} fund(s) in this comparison - 'min funds per metric' lowered "
+                                      f"from {min_n} to {len(idx)} so they can be compared. Percentile scores are "
+                                      f"coarse with so few funds (e.g. 0 / 50 / 100 for three).")
+        min_n = len(idx)
     rel_ok = benchmark_relative_ok(df, prof, log)
 
     col_scores: dict[str, pd.Series] = {}

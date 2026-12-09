@@ -221,3 +221,14 @@ def test_theme_scan_flags_hot_and_persistent_groups():
     assert flags["Momentum"] == "Hot year"
     assert flags["Quality"] == "Persistent leader"
     assert hot["F0"] == ["Momentum"] and "F3" not in hot
+
+
+# --------------------------------------------------------------------------- short lists
+@pytest.mark.parametrize("n", [1, 2, 3, 4])
+def test_short_lists_are_scored_and_exported(tmp_path, n):
+    """A re-uploaded shortlist of a few funds used to score nothing (min 5 funds per metric)."""
+    p = write_transposed(tmp_path / "few.xlsx", n=n)
+    c = run([p])[0]
+    assert int(c.scores.rank.notna().sum()) == n
+    assert any("min funds per metric' lowered" in e.message for e in c.log.sorted())
+    assert write_workbook(c, tmp_path).exists()
