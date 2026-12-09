@@ -181,7 +181,7 @@ def to_date(v):
     n = to_number(s)
     if n is not None and 10000 < n < 80000:
         return EXCEL_EPOCH + dt.timedelta(days=int(n))
-    for fmt in ("%m/%d/%Y", "%Y-%m-%d", "%m/%d/%y", "%d-%b-%Y", "%b %d, %Y"):
+    for fmt in ("%m/%d/%Y", "%Y-%m-%d", "%m-%d-%Y", "%m/%d/%y", "%d-%b-%Y", "%b %d, %Y"):
         try:
             return dt.datetime.strptime(s, fmt).date()
         except ValueError:

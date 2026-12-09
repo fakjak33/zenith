@@ -34,9 +34,10 @@ from .render_xlsx import (LAYOUTS, NEUTRAL, PALETTES, _interp, output_name, shor
                           write_shortlist_workbook, write_workbook)
 from .results import results_dict  # noqa: F401  (kept for parity with the CLI / skill)
 from .view_priorities import CANDIDATES, render_priorities  # noqa: F401  (CANDIDATES re-exported)
+from .view_rolling import current as rolling_current, render_rolling
 from .view_shortlists import for_export, lists, set_lists, shortlist_manager
 
-TABS = ["1 · Priorities", "2 · Results", "3 · Data check", "4 · Export"]
+TABS = ["1 · Priorities", "2 · Results", "3 · Data check", "4 · Export", "5 · Rolling returns"]
 
 
 # --------------------------------------------------------------------------- computation
@@ -163,13 +164,13 @@ def render() -> None:
         return mid in present
 
 
-    tab_pri, tab_res, tab_data, tab_exp = st.tabs(TABS, key="fl_tab", on_change="rerun")
+    tab_pri, tab_res, tab_data, tab_exp, tab_roll = st.tabs(TABS, key="fl_tab", on_change="rerun")
 
     # =========================================================================== 1. Priorities
     with tab_pri:     # always drawn (cheap) so its widgets keep their values on every tab
         prof_for_run = render_priorities("fl_" + base_key, base, prof, d, ds, metric_available)
 
-    if not (tab_res.open or tab_data.open or tab_exp.open):
+    if not (tab_res.open or tab_data.open or tab_exp.open or tab_roll.open):
         return        # scoring runs only when a tab that shows it is open
 
     # =========================================================================== compute
@@ -186,6 +187,9 @@ def render() -> None:
     if tab_exp.open:
         with tab_exp:
             _export_tab(comps, prof_for_run, palette)
+    if tab_roll.open:
+        with tab_roll:
+            render_rolling(by_kind["full"], palette, heat_css)
 
 
 def _scatter(c, d) -> None:
@@ -385,6 +389,10 @@ def _export_tab(comps: list, prof_for_run: dict, palette: str) -> None:
     combined = st.toggle("Add a combined tab (every shortlisted fund together)", key="fl_combined",
                          disabled=len(sls) < 2, help="Useful to see a requested list next to the composite standouts.")
     yaml_txt = to_yaml(dict(prof_for_run, shortlists=sls))
+    roll = rolling_current(full)
+    if roll is not None:
+        st.caption(f"Rolling returns: {len(roll.labels)} fund(s) will be added as Rolling Returns / Rolling Series / "
+                   "Monthly Returns tabs (set up on the Rolling returns tab).")
     if sls:
         st.caption("Shortlists: " + " · ".join(f"**{x['name']}** ({len(x['tickers'])} funds"
                                                + (f", {len(x['metrics'])} metrics)" if x["metrics"] else ")")
@@ -400,17 +408,18 @@ def _export_tab(comps: list, prof_for_run: dict, palette: str) -> None:
         if st.button("Build workbooks", type="primary", key="fl_build"):
             with st.spinner("Writing workbooks..."):
                 tmp = Path(tempfile.mkdtemp(prefix="fundlens_out_"))
-                paths = [write_workbook(c, tmp, palette, layout, shortlists=sls, combined=combined) for c in comps]
+                paths = [write_workbook(c, tmp, palette, layout, shortlists=sls, combined=combined, rolling=roll)
+                         for c in comps]
                 st.session_state["fl_export"] = {"zip": _zip(paths, {f"{prof_for_run['id']}.yaml": yaml_txt}),
                                                  "files": [(p.name, p.read_bytes()) for p in paths]}
     with e2:
         st.markdown("**Shortlist workbook**")
         st.caption("Only the shortlist tabs (focused metrics, tickers across) + Metric Guide, Methodology and "
                    f"Data Quality: `{shortlist_output_name(full)}`")
-        if st.button("Build shortlist workbook", key="fl_build_sl", disabled=not sls):
+        if st.button("Build shortlist workbook", key="fl_build_sl", disabled=not (sls or roll)):
             with st.spinner("Writing shortlist workbook..."):
                 tmp = Path(tempfile.mkdtemp(prefix="fundlens_out_"))
-                p = write_shortlist_workbook(full, tmp, sls, palette, combined)
+                p = write_shortlist_workbook(full, tmp, sls, palette, combined, roll)
                 st.session_state["fl_export_sl"] = (p.name, p.read_bytes())
     exp = st.session_state.get("fl_export")
     if exp:
