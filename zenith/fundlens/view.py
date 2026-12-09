@@ -32,19 +32,9 @@ from .profile import PROFILE_DIR, list_profiles, load_profile, to_yaml
 from .quality import QualityLog
 from .render_xlsx import NEUTRAL, PALETTES, _interp, output_name, write_workbook
 from .results import results_dict  # noqa: F401  (kept for parity with the CLI / skill)
+from .view_priorities import CANDIDATES, render_priorities  # noqa: F401  (CANDIDATES re-exported)
 
-# Optional metrics offered per pillar in the Priorities editor (scored only if present in the data).
-CANDIDATES = {
-    "returns": ["nav_ret", "yield_12m"],
-    "risk_adjusted": ["sharpe", "sortino", "capture_spread", "alpha", "info_ratio", "treynor", "best_fit_alpha"],
-    "downside": ["down_capture", "std_dev", "bear_market_pct", "worst_year_5y", "worst_3m_eligible", "kurtosis", "skew"],
-    "consistency": ["batting_avg", "top_half_pct"],
-    "cost": ["net_er", "aum", "avg_daily_vol", "abs_prem_disc", "turnover", "index_te", "manager_tenure", "star_rating"],
-    "fit": ["beta", "r_squared", "te_ratio", "corr_est"],
-    "stewardship": ["med_mgr_ir_rk", "med_success_rk", "med_mgr_exp_rk", "med_brand_retention_rk", "med_brand_tenure_rk",
-                    "med_parent_success", "med_obsolete", "med_fee_rank", "med_pas_te_rk", "med_ap_ir_rk",
-                    "med_mgr_ownership", "med_brand_ir_rk", "med_proc_ir_rk", "med_fee_rk"],
-}
+TABS = ["1 · Priorities", "2 · Results", "3 · Data check", "4 · Export"]
 
 
 # --------------------------------------------------------------------------- computation
@@ -168,127 +158,14 @@ def render() -> None:
         return mid in present
 
 
-    tab_pri, tab_res, tab_data, tab_exp = st.tabs(["1 · Priorities", "2 · Results", "3 · Data check", "4 · Export"])
+    tab_pri, tab_res, tab_data, tab_exp = st.tabs(TABS, key="fl_tab", on_change="rerun")
 
     # =========================================================================== 1. Priorities
-    with tab_pri:
-        k = "fl_" + base_key
-        st.subheader("What matters for this comparison?")
-        st.caption("Pillar weights are relative (they are normalised). Inside each pillar, tick the metrics to score "
-                   "and set their relative weight. Everything here is saved in the workbook's Methodology tab.")
-        cols = st.columns(len(prof["pillars"]))
-        for c, (pk, p) in zip(cols, prof["pillars"].items()):
-            with c:
-                p["weight"] = float(st.slider(p["label"], 0, 50, int(round(p["weight"])), key=f"{k}:pw:{pk}"))
-        tot = sum(p["weight"] for p in prof["pillars"].values()) or 1
-        st.caption("Normalised: " + " · ".join(f"{p['label']} {p['weight'] / tot:.0%}" for p in prof["pillars"].values()))
+    with tab_pri:     # always drawn (cheap) so its widgets keep their values on every tab
+        prof_for_run = render_priorities("fl_" + base_key, base, prof, d, ds, metric_available)
 
-        st.markdown("##### Metrics inside each pillar")
-        user_ids = [m.id for m in d.metrics if m.id not in {x for v in CANDIDATES.values() for x in v}
-                    and m.kind == "directional" and metric_available(m.id)]
-        pcols = st.columns(3)
-        for i, (pk, p) in enumerate(prof["pillars"].items()):
-            with pcols[i % 3].expander(f"{p['label']}  ({len(p['metrics'])} scored)", expanded=False):
-                cands = list(dict.fromkeys(list(p["metrics"]) + CANDIDATES.get(pk, [])))
-                rows = [{"Metric": d.by_id[m].label if m in d.by_id else m, "id": m, "Score it": m in p["metrics"],
-                         "Weight": p["metrics"].get(m, 1.0), "In data": metric_available(m)} for m in cands]
-                extra = st.multiselect("Add another metric", [u for u in user_ids if u not in cands],
-                                       format_func=lambda x: d.by_id[x].label, key=f"{k}:extra:{pk}")
-                rows += [{"Metric": d.by_id[m].label, "id": m, "Score it": True, "Weight": 1.0, "In data": True} for m in extra]
-                ed = st.data_editor(pd.DataFrame(rows), key=f"{k}:ed:{pk}", hide_index=True, width="stretch",
-                                    column_config={"id": None,
-                                                   "Weight": st.column_config.NumberColumn(min_value=0.0, max_value=5.0, step=0.25),
-                                                   "In data": st.column_config.CheckboxColumn(disabled=True)},
-                                    disabled=["Metric", "In data"])
-                p["metrics"] = {r["id"]: float(r["Weight"]) for _, r in ed.iterrows() if r["Score it"] and r["Weight"] > 0}
-
-        c1, c2, c3 = st.columns([1.2, 1.2, 1])
-        with c1:
-            st.markdown("##### Horizon emphasis")
-            st.caption("How the 3/5/10/15-year versions of a metric are blended (renormalised when a fund lacks a horizon).")
-            hc = st.columns(4)
-            for col, h in zip(hc, SCORING_HORIZONS):
-                prof["horizon_weights"][h] = col.number_input(h.upper(), 0.0, 1.0, float(prof["horizon_weights"][h]), 0.05,
-                                                              key=f"{k}:hw:{h}")
-        with c2:
-            st.markdown("##### Beta & correlation preference")
-            ov = prof["overrides"]
-            b = ov.get("beta") or {"direction": "target", "target": 1.0}
-            opts = ["target", "lower", "higher", "none"]
-            bl = {"target": "Closest to a target", "lower": "Lower is better", "higher": "Higher is better", "none": "Ignore (neutral)"}
-            bd = st.radio("Beta", opts, index=opts.index(b.get("direction", "target")), format_func=bl.get, horizontal=True,
-                          key=f"{k}:beta")
-            bt = st.number_input("Beta target", -1.0, 2.0, float(b.get("target", 1.0) or 0.0), 0.05, key=f"{k}:bt",
-                                 disabled=bd != "target")
-            ov["beta"] = {"direction": bd, "target": bt} if bd == "target" else {"direction": bd}
-            r2 = (ov.get("r_squared") or {}).get("direction", "higher")
-            r2d = st.radio("R-squared / correlation to index", ["higher", "lower", "none"], index=["higher", "lower", "none"].index(r2),
-                           format_func={"higher": "Higher (want beta exposure)", "lower": "Lower (want diversification)",
-                                        "none": "Ignore"}.get, horizontal=True, key=f"{k}:r2")
-            ov["r_squared"] = {"direction": r2d}
-            ov["corr_est"] = {"direction": r2d}
-        with c3:
-            st.markdown("##### Screens")
-            scr = prof["screens"]
-            v = st.number_input("Min AUM ($MM)", 0.0, value=float(scr.get("min_aum_mm") or 0.0), step=25.0, key=f"{k}:aum")
-            scr["min_aum_mm"] = v or None
-            v = st.number_input("Max net expense (%)", 0.0, 5.0, float(scr.get("max_net_er") or 0.0), 0.05, key=f"{k}:er",
-                                help="0 = no limit")
-            scr["max_net_er"] = v or None
-            v = st.selectbox("Min track record", [None, 3, 5, 10], index=[None, 3, 5, 10].index(scr.get("min_history_years")),
-                             format_func=lambda x: "None" if x is None else f"{x} years", key=f"{k}:hist")
-            scr["min_history_years"] = v
-            scr["exclude_leveraged"] = st.checkbox("Exclude leveraged funds", bool(scr.get("exclude_leveraged", True)),
-                                                   key=f"{k}:lev")
-            objs = sorted(ds.df["objective"].dropna().unique()) if "objective" in ds.df else []
-            scr["exclude_objectives"] = st.multiselect("Exclude objectives", objs,
-                                                       [o for o in scr.get("exclude_objectives", []) if o in objs], key=f"{k}:obj")
-
-        st.markdown("##### Recency bias")
-        rc = prof.setdefault("recency", {"mode": "off", "surge_flag": 35})
-        r1c, r2c = st.columns([3, 1])
-        rc["mode"] = r1c.radio(
-            "How much should the latest 12 months be allowed to drive the ranking?", ["off", "balanced", "strict"],
-            index=["off", "balanced", "strict"].index(rc.get("mode", "off")), horizontal=True, key=f"{k}:rec",
-            format_func={"off": "Off - standard trailing returns",
-                         "balanced": "Balanced - blend in ex-latest-year returns + penalise one-year surges",
-                         "strict": "Strict - ex-latest-year returns only"}.get,
-            help="Use when one style (e.g. momentum) had an outsized year and is lifting funds in every category. "
-                 "The Recency Check tab in the workbook shows each fund's rank with this off.")
-        rc["surge_flag"] = r2c.slider("Flag 'Recent surge' at (pct pts)", 20, 60, int(rc.get("surge_flag", 35)), 5, key=f"{k}:sf")
-        t1, t2 = st.columns(2)
-        rc["theme_gap"] = t1.slider("Theme Scan: flag groups whose median 1Y return beats the comparison by (pts)", 2.0, 15.0,
-                                    float(rc.get("theme_gap", 5.0)), 0.5, key=f"{k}:tg")
-        rc["theme_skew"] = t2.slider("...and whose median recency skew is at least (pct pts)", 5.0, 40.0,
-                                     float(rc.get("theme_skew", 15.0)), 2.5, key=f"{k}:ts")
-
-        with st.expander("Advanced scoring settings"):
-            sc = prof["scoring"]
-            a1, a2, a3, a4 = st.columns(4)
-            sc["shrinkage_k"] = a1.slider("Short-history shrinkage strength (k)", 0.0, 2.0, float(sc["shrinkage_k"]), 0.1,
-                                          key=f"{k}:k", help="Adjusted = 50 + (Raw-50) x Coverage^k. 0 = no shrinkage.")
-            sc["breadth_threshold"] = a2.slider("Breadth threshold", 50, 80, int(sc["breadth_threshold"]), 5, key=f"{k}:br")
-            sc["min_funds_per_metric"] = a3.number_input("Min funds per metric", 2, 20, int(sc["min_funds_per_metric"]),
-                                                         key=f"{k}:mn")
-            sc["stress_year"] = a4.number_input("Crisis-tested year (worst 3M)", 2000, 2030, int(sc["stress_year"]), key=f"{k}:sy")
-            prof["relative_metrics_basis"] = st.radio(
-                "Risk statistics in the export are computed against...", ["standard_index", "prospectus"],
-                index=["standard_index", "prospectus"].index(prof.get("relative_metrics_basis", "standard_index")),
-                format_func={"standard_index": "Morningstar's standard index for the category (default)",
-                             "prospectus": "Each fund's prospectus benchmark"}.get, horizontal=True, key=f"{k}:basis")
-
-        st.markdown("##### Save these settings")
-        s1, s2, s3 = st.columns([2, 1, 1])
-        new_name = s1.text_input("Profile name", value=prof["name"] if prof["id"] == base["id"] else prof["name"], key=f"{k}:nm")
-        out_prof = copy.deepcopy(prof)
-        out_prof["name"] = new_name
-        out_prof["id"] = re.sub(r"[^a-z0-9]+", "_", new_name.lower()).strip("_")[:40] or "custom"
-        if s2.button("Save as profile", width="stretch"):
-            (PROFILE_DIR / f"{out_prof['id']}.yaml").write_text(to_yaml(out_prof), encoding="utf-8")
-            st.success(f"Saved profiles/{out_prof['id']}.yaml - it now appears in the Profile list "
-                       "(on the hosted app this lasts until the next restart; download the .yaml to keep it).")
-        s3.download_button("Download .yaml", to_yaml(out_prof), f"{out_prof['id']}.yaml", width="stretch")
-        prof_for_run = out_prof
+    if not (tab_res.open or tab_data.open or tab_exp.open):
+        return        # scoring runs only when a tab that shows it is open
 
     # =========================================================================== compute
     require_sol = False
@@ -296,196 +173,213 @@ def render() -> None:
                     tuple(st.session_state["fl_shortlist"]), require_sol)
     by_kind = {c.kind: c for c in comps}
 
-    # =========================================================================== 2. Results
-    with tab_res:
-        kinds = list(by_kind)
-        kind = st.radio("Universe", kinds, horizontal=True,
-                        format_func={"full": "All funds", "approved": "Approved only (re-ranked)"}.get) if len(kinds) > 1 else kinds[0]
-        c = by_kind[kind]
-        s, dg = c.scores, c.diag
-        m1, m2, m3, m4, m5 = st.columns(5)
-        m1.metric("Funds ranked", int(s.rank.notna().sum()))
-        m2.metric("Screened out", len(c.excluded))
-        m3.metric("Tier 1", int((s.tier == "Tier 1").sum()))
-        m4.metric("Robust leaders", int(dg.robust.sum()))
-        m5.metric("Returns as of", str(c.asof))
+    if tab_res.open:
+        with tab_res:
+            _results_tab(by_kind, d, palette)
+    if tab_data.open:
+        with tab_data:
+            _data_check_tab(by_kind["full"], ds)
+    if tab_exp.open:
+        with tab_exp:
+            _export_tab(comps, prof_for_run, palette)
 
-        pl = [s.pillar_labels[p] for p in s.pillar_weights]
-        tab = pd.DataFrame({
-            "Rank": s.rank, "Tier": s.tier, "Ticker": c.df.index, "Fund": c.df["name"].fillna("(name not captured)"),
-            **({"Approved": c.approved_flag.map({True: "Yes", False: ""})} if c.approved_flag is not None and kind == "full" else {}),
-            "Composite": s.adjusted, "Raw": s.raw, "Coverage": s.coverage,
-            **{s.pillar_labels[p]: s.pillar_scores[p] for p in s.pillar_weights},
-            "Breadth": dg.breadth, "Robust": dg.robust.map({True: "Yes", False: ""}), "Weakest": dg.weakest,
-            "Recency": recency_flags(c),
-            "Hot themes": pd.Series({t: ", ".join(c.recency.get("fund_hot", {}).get(t, [])) for t in c.df.index}),
-            "Rank (recency off)": c.recency.get("rank_off"),
-            "Objective": c.df.get("objective"),
-        }).loc[s.order]
-        f1, f2 = st.columns([1, 3])
-        tiers = f1.multiselect("Tier filter", sorted(tab["Tier"].unique()), key="fl_tierf")
-        q = f2.text_input("Search ticker / name", key="fl_q")
-        view = tab
-        if tiers:
-            view = view[view["Tier"].isin(tiers)]
-        if q:
-            view = view[view["Ticker"].str.contains(q, case=False) | view["Fund"].astype(str).str.contains(q, case=False)]
-        st.dataframe(style_ranking(view, ["Composite", "Raw"] + pl, palette), width="stretch", hide_index=True,
-                     height=min(38 * (len(view) + 1), 620))
 
-        st.markdown("##### Shortlist")
-        sl = st.multiselect("Funds to carry into a Shortlist tab in the export", list(tab["Ticker"]),
-                            default=[t for t in st.session_state["fl_shortlist"] if t in set(tab["Ticker"])],
-                            key=f"fl_sl:{kind}")
-        if sorted(sl) != sorted(st.session_state["fl_shortlist"]):
-            st.session_state["fl_shortlist"] = sl
-            st.rerun()
+def _scatter(c, d) -> None:
+    """Risk / return scatter; works for any list size (short lists use a lower data threshold)."""
+    s = c.scores
+    min_pts = max(1, min(5, len(c.df)))
+    num_cols = [x for x in c.df.columns if any(x.startswith(p) for p in
+                ("nav_ret_", "sharpe_", "sortino_", "std_dev_", "down_capture_", "up_capture_", "alpha_",
+                 "beta_", "r_squared_", "capture_spread_")) and c.df[x].notna().sum() >= min_pts]
+    if not num_cols:
+        st.caption("Not enough return / risk data in this upload to draw the scatter chart.")
+        return
+    default_x = next((x for x in ("std_dev_5y", "std_dev_3y") if x in num_cols), num_cols[0])
+    default_y = next((x for x in ("nav_ret_5y", "nav_ret_3y") if x in num_cols), num_cols[0])
+    xa = st.selectbox("X axis", num_cols, num_cols.index(default_x), format_func=d.column_label, key="fl_xa")
+    ya = st.selectbox("Y axis", num_cols, num_cols.index(default_y), format_func=d.column_label, key="fl_ya")
+    pdf = pd.DataFrame({"Ticker": c.df.index, "Fund": c.df["name"], "x": pd.to_numeric(c.df[xa], errors="coerce"),
+                        "y": pd.to_numeric(c.df[ya], errors="coerce"),
+                        "AUM": pd.to_numeric(c.df.get("aum"), errors="coerce"),
+                        "Composite": s.adjusted, "Rank": s.rank, "Tier": s.tier}).dropna(subset=["x", "y"])
+    base_c = alt.Chart(pdf).encode(
+        x=alt.X("x:Q", title=d.column_label(xa), scale=alt.Scale(zero=False)),
+        y=alt.Y("y:Q", title=d.column_label(ya), scale=alt.Scale(zero=False)),
+        tooltip=["Ticker", "Fund", alt.Tooltip("x:Q", title=d.column_label(xa), format=".2f"),
+                 alt.Tooltip("y:Q", title=d.column_label(ya), format=".2f"),
+                 alt.Tooltip("Composite:Q", format=".1f"), "Rank:Q", "Tier", alt.Tooltip("AUM:Q", format=",.0f")])
+    pts = base_c.mark_circle(opacity=0.85, stroke=T.line, strokeWidth=0.4).encode(
+        size=alt.Size("AUM:Q", scale=alt.Scale(range=[30, 900]), legend=None),
+        color=alt.Color("Composite:Q", scale=alt.Scale(domain=[20, 50, 80], range=[T.coral, T.amber, T.teal]),
+                        legend=alt.Legend(title="Composite")))
+    lbl = base_c.transform_filter(alt.datum.Rank <= 10).mark_text(dx=9, dy=-7, fontSize=10, color=T.text).encode(text="Ticker")
+    st.altair_chart((pts + lbl).properties(height=430), width="stretch")
 
-        st.markdown("##### Visualise")
-        v1, v2 = st.columns([1.3, 1])
-        with v1:
-            min_pts = max(1, min(5, len(c.df)))          # short lists (e.g. 3 funds) still get a chart
-            num_cols = [x for x in c.df.columns if any(x.startswith(p) for p in
-                        ("nav_ret_", "sharpe_", "sortino_", "std_dev_", "down_capture_", "up_capture_", "alpha_",
-                         "beta_", "r_squared_", "capture_spread_")) and c.df[x].notna().sum() >= min_pts]
-        if not num_cols:
-            v1.caption("Not enough return / risk data in this upload to draw the scatter chart.")
+
+# =========================================================================== 2. Results
+def _results_tab(by_kind: dict, d, palette: str) -> None:
+    kinds = list(by_kind)
+    kind = st.radio("Universe", kinds, horizontal=True,
+                    format_func={"full": "All funds", "approved": "Approved only (re-ranked)"}.get) if len(kinds) > 1 else kinds[0]
+    c = by_kind[kind]
+    s, dg = c.scores, c.diag
+    m1, m2, m3, m4, m5 = st.columns(5)
+    m1.metric("Funds ranked", int(s.rank.notna().sum()))
+    m2.metric("Screened out", len(c.excluded))
+    m3.metric("Tier 1", int((s.tier == "Tier 1").sum()))
+    m4.metric("Robust leaders", int(dg.robust.sum()))
+    m5.metric("Returns as of", str(c.asof))
+
+    pl = [s.pillar_labels[p] for p in s.pillar_weights]
+    tab = pd.DataFrame({
+        "Rank": s.rank, "Tier": s.tier, "Ticker": c.df.index, "Fund": c.df["name"].fillna("(name not captured)"),
+        **({"Approved": c.approved_flag.map({True: "Yes", False: ""})} if c.approved_flag is not None and kind == "full" else {}),
+        "Composite": s.adjusted, "Raw": s.raw, "Coverage": s.coverage,
+        **{s.pillar_labels[p]: s.pillar_scores[p] for p in s.pillar_weights},
+        "Breadth": dg.breadth, "Robust": dg.robust.map({True: "Yes", False: ""}), "Weakest": dg.weakest,
+        "Recency": recency_flags(c),
+        "Hot themes": pd.Series({t: ", ".join(c.recency.get("fund_hot", {}).get(t, [])) for t in c.df.index}),
+        "Rank (recency off)": c.recency.get("rank_off"),
+        "Objective": c.df.get("objective"),
+    }).loc[s.order]
+    f1, f2 = st.columns([1, 3])
+    tiers = f1.multiselect("Tier filter", sorted(tab["Tier"].unique()), key="fl_tierf")
+    q = f2.text_input("Search ticker / name", key="fl_q")
+    view = tab
+    if tiers:
+        view = view[view["Tier"].isin(tiers)]
+    if q:
+        view = view[view["Ticker"].str.contains(q, case=False) | view["Fund"].astype(str).str.contains(q, case=False)]
+    st.dataframe(style_ranking(view, ["Composite", "Raw"] + pl, palette), width="stretch", hide_index=True,
+                 height=min(38 * (len(view) + 1), 620))
+
+    st.markdown("##### Shortlist")
+    sl = st.multiselect("Funds to carry into a Shortlist tab in the export", list(tab["Ticker"]),
+                        default=[t for t in st.session_state["fl_shortlist"] if t in set(tab["Ticker"])],
+                        key=f"fl_sl:{kind}")
+    if sorted(sl) != sorted(st.session_state["fl_shortlist"]):
+        st.session_state["fl_shortlist"] = sl
+        st.rerun()
+
+    st.markdown("##### Visualise")
+    v1, v2 = st.columns([1.3, 1])
+    with v1:
+        _scatter(c, d)
+    with v2:
+        top3 = [t for t in s.order if pd.notna(s.rank[t])][:3]
+        pick = st.multiselect("Compare pillar profiles", list(tab["Ticker"]), default=sl[:5] or top3, max_selections=6,
+                              key=f"fl_pp:{kind}")
+        if pick:
+            long = pd.DataFrame([{"Ticker": t, "Pillar": s.pillar_labels[p], "Score": s.pillar_scores.at[t, p]}
+                                 for t in pick for p in s.pillar_weights]).dropna()
+            ch = alt.Chart(long).mark_bar().encode(
+                y=alt.Y("Pillar:N", sort=pl, title=None), x=alt.X("Score:Q", scale=alt.Scale(domain=[0, 100])),
+                yOffset="Ticker:N", color=alt.Color("Ticker:N", scale=alt.Scale(range=list(T.cat))),
+                tooltip=["Ticker", "Pillar", alt.Tooltip("Score:Q", format=".1f")])
+            rule = alt.Chart(pd.DataFrame({"x": [50]})).mark_rule(strokeDash=[4, 3], color=T.muted).encode(x="x:Q")
+            st.altair_chart((ch + rule).properties(height=430), width="stretch")
+
+    th = c.recency.get("themes")
+    if th is not None and not th.empty:
+        hot = th[th["flag"] != ""]
+        with st.expander(f"Theme scan - {len(hot)} flagged theme(s) / tilt(s) with an outlier latest year",
+                         expanded=bool((th["flag"] == "Hot year").any())):
+            st.caption("Groups compared with this comparison's median. 'Hot year' = strong latest year that is unusual for "
+                       "the group (may be skewing rankings); 'Persistent leader' = strong now and in the prior 2 years.")
+            show = th.rename(columns={"dimension": "Dimension", "group": "Group", "n": "Funds", "flag": "Flag",
+                                      "median_1y": "Median 1Y %", "excess_1y": "1Y excess", "excess_ytd": "YTD excess",
+                                      "excess_prior": "Prior 2Y excess", "median_skew": "Median skew",
+                                      "top_quintile_off": "Top-20% (recency off)", "top_quintile_now": "Top-20% (now)",
+                                      "avg_rank_change": "Avg rank chg", "tickers": "Funds in group"})
+            def _fl(v):
+                return {"Hot year": f"background-color:{rgba(T.coral, 0.35)}",
+                        "Cold year": f"background-color:{rgba(T.cyan, 0.35)}",
+                        "Persistent leader": f"background-color:{rgba(T.teal, 0.35)}"}.get(v, "")
+            st.dataframe(show.style.map(_fl, subset=["Flag"]).format(
+                {c_: "{:+.1f}" for c_ in ("1Y excess", "YTD excess", "Prior 2Y excess", "Median skew", "Avg rank chg")}
+                | {"Median 1Y %": "{:.1f}"}, na_rep="—"), hide_index=True, width="stretch", height=360)
+
+    with st.expander("Lens leaders (top 3 within each group)"):
+        if not c.leaders.empty:
+            ldr = c.leaders.copy()
+            ldr["Fund"] = ldr["ticker"].map(c.df["name"])
+            ldr["Composite"] = ldr["ticker"].map(s.adjusted).round(1)
+            ldr["Overall rank"] = ldr["ticker"].map(s.rank)
+            st.dataframe(ldr.rename(columns={"lens": "Lens", "group": "Group", "group_n": "n", "within_rank": "Within",
+                                             "ticker": "Ticker"}), hide_index=True, width="stretch")
+
+
+# =========================================================================== 3. Data check
+def _data_check_tab(c, ds) -> None:
+    st.subheader("What was read")
+    a, b = st.columns(2)
+    with a:
+        st.write("**Files**")
+        for n, h in c.meta["files"].items():
+            st.write(f"- `{n}` · sha {h}")
+        if ds.pages:
+            st.dataframe(pd.DataFrame([{"Data set": p["kind"], "File": p["file"], "Print date": p.get("print_date"),
+                                        "Funds": len(p["tickers"]), "Benchmark values": p.get("bench", 0)}
+                                       for p in ds.pages]), hide_index=True, width="stretch")
         else:
-          with v1:
-            default_x = next((x for x in ("std_dev_5y", "std_dev_3y") if x in num_cols), num_cols[0])
-            default_y = next((x for x in ("nav_ret_5y", "nav_ret_3y") if x in num_cols), num_cols[0])
-            xa = st.selectbox("X axis", num_cols, num_cols.index(default_x), format_func=d.column_label, key="fl_xa")
-            ya = st.selectbox("Y axis", num_cols, num_cols.index(default_y), format_func=d.column_label, key="fl_ya")
-            pdf = pd.DataFrame({"Ticker": c.df.index, "Fund": c.df["name"], "x": pd.to_numeric(c.df[xa], errors="coerce"),
-                                "y": pd.to_numeric(c.df[ya], errors="coerce"),
-                                "AUM": pd.to_numeric(c.df.get("aum"), errors="coerce"),
-                                "Composite": s.adjusted, "Rank": s.rank, "Tier": s.tier}).dropna(subset=["x", "y"])
-            base_c = alt.Chart(pdf).encode(
-                x=alt.X("x:Q", title=d.column_label(xa), scale=alt.Scale(zero=False)),
-                y=alt.Y("y:Q", title=d.column_label(ya), scale=alt.Scale(zero=False)),
-                tooltip=["Ticker", "Fund", alt.Tooltip("x:Q", title=d.column_label(xa), format=".2f"),
-                         alt.Tooltip("y:Q", title=d.column_label(ya), format=".2f"),
-                         alt.Tooltip("Composite:Q", format=".1f"), "Rank:Q", "Tier", alt.Tooltip("AUM:Q", format=",.0f")])
-            pts = base_c.mark_circle(opacity=0.85, stroke=T.line, strokeWidth=0.4).encode(
-                size=alt.Size("AUM:Q", scale=alt.Scale(range=[30, 900]), legend=None),
-                color=alt.Color("Composite:Q", scale=alt.Scale(domain=[20, 50, 80], range=[T.coral, T.amber, T.teal]),
-                                legend=alt.Legend(title="Composite")))
-            lbl = base_c.transform_filter(alt.datum.Rank <= 10).mark_text(dx=9, dy=-7, fontSize=10, color=T.text).encode(text="Ticker")
-            st.altair_chart((pts + lbl).properties(height=430), width="stretch")
-        with v2:
-            top3 = [t for t in s.order if pd.notna(s.rank[t])][:3]
-            pick = st.multiselect("Compare pillar profiles", list(tab["Ticker"]), default=sl[:5] or top3, max_selections=6,
-                                  key=f"fl_pp:{kind}")
-            if pick:
-                long = pd.DataFrame([{"Ticker": t, "Pillar": s.pillar_labels[p], "Score": s.pillar_scores.at[t, p]}
-                                     for t in pick for p in s.pillar_weights]).dropna()
-                ch = alt.Chart(long).mark_bar().encode(
-                    y=alt.Y("Pillar:N", sort=pl, title=None), x=alt.X("Score:Q", scale=alt.Scale(domain=[0, 100])),
-                    yOffset="Ticker:N", color=alt.Color("Ticker:N", scale=alt.Scale(range=list(T.cat))),
-                    tooltip=["Ticker", "Pillar", alt.Tooltip("Score:Q", format=".1f")])
-                rule = alt.Chart(pd.DataFrame({"x": [50]})).mark_rule(strokeDash=[4, 3], color=T.muted).encode(x="x:Q")
-                st.altair_chart((ch + rule).properties(height=430), width="stretch")
+            for lay in ds.layouts:
+                st.write(f"- {lay}")
+        st.write(f"**Funds:** {c.meta['n_input']} · **Returns basis:** {c.meta['returns_basis']} · **As of:** {c.asof}")
+    with b:
+        sev = pd.DataFrame([{"Severity": e.severity, "Area": e.area, "Ticker": e.ticker, "Message": e.message}
+                            for e in c.log.sorted()])
+        st.write("**Data quality log**")
+        st.dataframe(sev, hide_index=True, width="stretch", height=260)
 
-        th = c.recency.get("themes")
-        if th is not None and not th.empty:
-            hot = th[th["flag"] != ""]
-            with st.expander(f"Theme scan - {len(hot)} flagged theme(s) / tilt(s) with an outlier latest year",
-                             expanded=bool((th["flag"] == "Hot year").any())):
-                st.caption("Groups compared with this comparison's median. 'Hot year' = strong latest year that is unusual for "
-                           "the group (may be skewing rankings); 'Persistent leader' = strong now and in the prior 2 years.")
-                show = th.rename(columns={"dimension": "Dimension", "group": "Group", "n": "Funds", "flag": "Flag",
-                                          "median_1y": "Median 1Y %", "excess_1y": "1Y excess", "excess_ytd": "YTD excess",
-                                          "excess_prior": "Prior 2Y excess", "median_skew": "Median skew",
-                                          "top_quintile_off": "Top-20% (recency off)", "top_quintile_now": "Top-20% (now)",
-                                          "avg_rank_change": "Avg rank chg", "tickers": "Funds in group"})
-                def _fl(v):
-                    return {"Hot year": f"background-color:{rgba(T.coral, 0.35)}",
-                            "Cold year": f"background-color:{rgba(T.cyan, 0.35)}",
-                            "Persistent leader": f"background-color:{rgba(T.teal, 0.35)}"}.get(v, "")
-                st.dataframe(show.style.map(_fl, subset=["Flag"]).format(
-                    {c_: "{:+.1f}" for c_ in ("1Y excess", "YTD excess", "Prior 2Y excess", "Median skew", "Avg rank chg")}
-                    | {"Median 1Y %": "{:.1f}"}, na_rep="—"), hide_index=True, width="stretch", height=360)
+    st.markdown("##### Unmapped labels")
+    if not ds.unmapped:
+        st.success("Every label in the export matched the metric dictionary.")
+    else:
+        st.caption("These labels are kept in Original Data but not used. Map one here to make it permanent "
+                   "(saved to zenith/fundlens/metrics_user.yaml), or ask the Claude Code skill `/fund-compare` to propose mappings.")
+        with st.form("fl_map"):
+            lab = st.selectbox("Label", ds.unmapped)
+            m1_, m2_, m3_, m4_ = st.columns(4)
+            name = m1_.text_input("Display name", value=lab.title())
+            kind_ = m2_.selectbox("Type", ["directional", "characteristic", "text"])
+            direction = m3_.selectbox("Good direction", ["higher", "lower", "none"])
+            fmt = m4_.selectbox("Format", ["ratio", "pct", "int", "money_mm", "num", "text"])
+            if st.form_submit_button("Save mapping"):
+                mid = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+                add_user_metric({"id": mid, "label": name, "kind": kind_, "direction": direction, "format": fmt,
+                                 "patterns": [re.escape(norm_label(lab))],
+                                 "description": f"User mapping of Morningstar label '{lab}'."})
+                st.cache_resource.clear()
+                st.success(f"Mapped '{lab}' -> {mid}. Add it to a pillar on the Priorities tab to score it.")
+                st.rerun()
 
-        with st.expander("Lens leaders (top 3 within each group)"):
-            if not c.leaders.empty:
-                ldr = c.leaders.copy()
-                ldr["Fund"] = ldr["ticker"].map(c.df["name"])
-                ldr["Composite"] = ldr["ticker"].map(s.adjusted).round(1)
-                ldr["Overall rank"] = ldr["ticker"].map(s.rank)
-                st.dataframe(ldr.rename(columns={"lens": "Lens", "group": "Group", "group_n": "n", "within_rank": "Within",
-                                                 "ticker": "Ticker"}), hide_index=True, width="stretch")
+    if c.audit is not None:
+        st.markdown("##### Approval audit")
+        st.dataframe(c.audit, hide_index=True, width="stretch", height=300)
+    if c.excluded:
+        st.markdown("##### Screened out")
+        st.dataframe(pd.DataFrame(c.excluded), hide_index=True, width="stretch")
 
-    # =========================================================================== 3. Data check
-    with tab_data:
-        c = by_kind["full"]
-        st.subheader("What was read")
-        a, b = st.columns(2)
-        with a:
-            st.write("**Files**")
-            for n, h in c.meta["files"].items():
-                st.write(f"- `{n}` · sha {h}")
-            if ds.pages:
-                st.dataframe(pd.DataFrame([{"Data set": p["kind"], "File": p["file"], "Print date": p.get("print_date"),
-                                            "Funds": len(p["tickers"]), "Benchmark values": p.get("bench", 0)}
-                                           for p in ds.pages]), hide_index=True, width="stretch")
-            else:
-                for lay in ds.layouts:
-                    st.write(f"- {lay}")
-            st.write(f"**Funds:** {c.meta['n_input']} · **Returns basis:** {c.meta['returns_basis']} · **As of:** {c.asof}")
-        with b:
-            sev = pd.DataFrame([{"Severity": e.severity, "Area": e.area, "Ticker": e.ticker, "Message": e.message}
-                                for e in c.log.sorted()])
-            st.write("**Data quality log**")
-            st.dataframe(sev, hide_index=True, width="stretch", height=260)
 
-        st.markdown("##### Unmapped labels")
-        if not ds.unmapped:
-            st.success("Every label in the export matched the metric dictionary.")
-        else:
-            st.caption("These labels are kept in Original Data but not used. Map one here to make it permanent "
-                       "(saved to zenith/fundlens/metrics_user.yaml), or ask the Claude Code skill `/fund-compare` to propose mappings.")
-            with st.form("fl_map"):
-                lab = st.selectbox("Label", ds.unmapped)
-                m1_, m2_, m3_, m4_ = st.columns(4)
-                name = m1_.text_input("Display name", value=lab.title())
-                kind_ = m2_.selectbox("Type", ["directional", "characteristic", "text"])
-                direction = m3_.selectbox("Good direction", ["higher", "lower", "none"])
-                fmt = m4_.selectbox("Format", ["ratio", "pct", "int", "money_mm", "num", "text"])
-                if st.form_submit_button("Save mapping"):
-                    mid = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
-                    add_user_metric({"id": mid, "label": name, "kind": kind_, "direction": direction, "format": fmt,
-                                     "patterns": [re.escape(norm_label(lab))],
-                                     "description": f"User mapping of Morningstar label '{lab}'."})
-                    st.cache_resource.clear()
-                    st.success(f"Mapped '{lab}' -> {mid}. Add it to a pillar on the Priorities tab to score it.")
-                    st.rerun()
-
-        if c.audit is not None:
-            st.markdown("##### Approval audit")
-            st.dataframe(c.audit, hide_index=True, width="stretch", height=300)
-        if c.excluded:
-            st.markdown("##### Screened out")
-            st.dataframe(pd.DataFrame(c.excluded), hide_index=True, width="stretch")
-
-    # =========================================================================== 4. Export
-    with tab_exp:
-        st.subheader("Generate workbooks")
-        st.caption("One click writes the full-universe workbook and, when an approved list is loaded, the approved-only "
-                   "workbook. Colours are baked in, so they look the same in Google Sheets (upload to Drive -> Open with "
-                   "Google Sheets), Excel and LibreOffice.")
-        st.write("**Will create:** " + ", ".join(f"`{output_name(c)}`" for c in comps))
-        if st.button("Build workbooks", type="primary"):
-            with st.spinner("Writing workbooks..."):
-                tmp = Path(tempfile.mkdtemp(prefix="fundlens_out_"))
-                paths = [write_workbook(c, tmp, palette) for c in comps]
-                buf = io.BytesIO()
-                with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-                    for p in paths:
-                        z.write(p, p.name)
-                    z.writestr(f"{prof_for_run['id']}.yaml", to_yaml(prof_for_run))
-                st.session_state["fl_export"] = {"zip": buf.getvalue(), "files": [(p.name, p.read_bytes()) for p in paths]}
-        exp = st.session_state.get("fl_export")
-        if exp:
-            st.download_button("Download all (.zip)", exp["zip"], "FundLens workbooks.zip", type="primary")
-            for n, b in exp["files"]:
-                st.download_button(f"Download {n}", b, n, key=f"fl_dl:{n}")
+# =========================================================================== 4. Export
+def _export_tab(comps: list, prof_for_run: dict, palette: str) -> None:
+    st.subheader("Generate workbooks")
+    st.caption("One click writes the full-universe workbook and, when an approved list is loaded, the approved-only "
+               "workbook. Colours are baked in, so they look the same in Google Sheets (upload to Drive -> Open with "
+               "Google Sheets), Excel and LibreOffice.")
+    st.write("**Will create:** " + ", ".join(f"`{output_name(c)}`" for c in comps))
+    if st.button("Build workbooks", type="primary"):
+        with st.spinner("Writing workbooks..."):
+            tmp = Path(tempfile.mkdtemp(prefix="fundlens_out_"))
+            paths = [write_workbook(c, tmp, palette) for c in comps]
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+                for p in paths:
+                    z.write(p, p.name)
+                z.writestr(f"{prof_for_run['id']}.yaml", to_yaml(prof_for_run))
+            st.session_state["fl_export"] = {"zip": buf.getvalue(), "files": [(p.name, p.read_bytes()) for p in paths]}
+    exp = st.session_state.get("fl_export")
+    if exp:
+        st.download_button("Download all (.zip)", exp["zip"], "FundLens workbooks.zip", type="primary")
+        for n, b in exp["files"]:
+            st.download_button(f"Download {n}", b, n, key=f"fl_dl:{n}")
