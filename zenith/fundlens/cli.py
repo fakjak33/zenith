@@ -22,7 +22,7 @@ def cmd_run(a) -> int:
     out = Path(a.out)
     summary = []
     for c in comps:
-        path = write_workbook(c, out, a.palette)
+        path = write_workbook(c, out, a.palette, a.layout)
         res = results_dict(c)
         if a.json:
             (out / (path.stem + ".json")).write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")
@@ -59,6 +59,8 @@ def main(argv=None) -> int:
     r.add_argument("--profile", default="us_equity_style", help="profile id or path to a .yaml")
     r.add_argument("--out", default="output", help="output folder")
     r.add_argument("--palette", default="standard", choices=["standard", "colorblind"])
+    r.add_argument("--layout", default="metrics_down", choices=["metrics_down", "funds_down"],
+                   help="metrics down the side + tickers across (default), or one row per fund")
     r.add_argument("--shortlist", help="comma-separated tickers for a Shortlist tab")
     r.add_argument("--require-solicitation", action="store_true", help="approved funds must be 'Available for Solicitation = Yes'")
     r.add_argument("--json", action="store_true", help="also write a results .json next to each workbook")

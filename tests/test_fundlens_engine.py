@@ -156,7 +156,8 @@ def test_workbook_is_deterministic_and_colours_follow_direction(synth, synth_app
     a = write_workbook(run([synth], approved_path=synth_approved)[0], tmp_path / "a")
     b = write_workbook(run([synth], approved_path=synth_approved)[0], tmp_path / "b")
     assert _book_digest(a) == _book_digest(b)
-    wb = openpyxl.load_workbook(a)
+    fd = write_workbook(run([synth], approved_path=synth_approved)[0], tmp_path / "fd", layout="funds_down")
+    wb = openpyxl.load_workbook(fd)
     assert {"Summary", "Master Ranking", "Pillar Scorecard", "Group Leaders", "Calendar Years", "Risk & Fit",
             "Sensitivity", "Approval Audit", "Original Data", "Metric Guide", "Methodology",
             "Data Quality"} <= set(wb.sheetnames)

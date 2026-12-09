@@ -78,6 +78,7 @@ class ScoreResult:
     pillar_weights: dict[str, float] # normalised over pillars with >=1 scored metric
     pillar_labels: dict[str, str]
     optional: frozenset = frozenset()  # pillars that do not reduce coverage when a fund has no data (e.g. Medalist)
+    min_funds: int = 0               # min funds per metric actually applied (lowered for short lists)
 
 
 def _metric_columns(metric_id: str, d: Dictionary, df: pd.DataFrame, prof: dict) -> list[str]:
@@ -222,7 +223,7 @@ def score(df: pd.DataFrame, prof: dict, d: Dictionary, log: QualityLog) -> Score
         pillar_scores=ps, pillar_cov=pc, raw=raw, coverage=cov, adjusted=adj,
         rank=rank, tier=tier, order=order, statuses=statuses, pillar_weights=pw,
         pillar_labels={k: p["label"] for k, p in prof["pillars"].items()},
-        optional=optional,
+        optional=optional, min_funds=min_n,
     )
 
 
