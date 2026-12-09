@@ -13,16 +13,17 @@ from .profile import list_profiles
 from .quality import QualityLog
 from .render_xlsx import write_workbook
 from .results import results_dict
+from .shortlists import parse_cli
 
 
 def cmd_run(a) -> int:
-    shortlist = [t.strip().upper() for t in (a.shortlist or "").split(",") if t.strip()]
-    comps = run(a.data, profile=a.profile, approved_path=a.approved, shortlist=shortlist,
+    shortlists = parse_cli(a.shortlist)
+    comps = run(a.data, profile=a.profile, approved_path=a.approved,
                 approved_require_solicitation=a.require_solicitation)
     out = Path(a.out)
     summary = []
     for c in comps:
-        path = write_workbook(c, out, a.palette, a.layout)
+        path = write_workbook(c, out, a.palette, a.layout, shortlists=shortlists, combined=a.combined)
         res = results_dict(c)
         if a.json:
             (out / (path.stem + ".json")).write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")
@@ -61,7 +62,9 @@ def main(argv=None) -> int:
     r.add_argument("--palette", default="standard", choices=["standard", "colorblind"])
     r.add_argument("--layout", default="metrics_down", choices=["metrics_down", "funds_down"],
                    help="metrics down the side + tickers across (default), or one row per fund")
-    r.add_argument("--shortlist", help="comma-separated tickers for a Shortlist tab")
+    r.add_argument("--shortlist", action="append",
+                   help="tickers for an 'SL - <name>' tab: 'Name=AAA,BBB' or 'AAA,BBB'; repeat for several lists")
+    r.add_argument("--combined", action="store_true", help="add one tab with every shortlisted fund")
     r.add_argument("--require-solicitation", action="store_true", help="approved funds must be 'Available for Solicitation = Yes'")
     r.add_argument("--json", action="store_true", help="also write a results .json next to each workbook")
     r.set_defaults(fn=cmd_run)

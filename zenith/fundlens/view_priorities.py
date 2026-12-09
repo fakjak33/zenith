@@ -16,6 +16,7 @@ import streamlit as st
 
 from .dictionary import SCORING_HORIZONS
 from .profile import PROFILE_DIR, to_yaml
+from .view_shortlists import for_export
 
 # Optional metrics offered per pillar (scored only if present in the data).
 CANDIDATES = {
@@ -120,7 +121,8 @@ def metric_picker(k: str, base: dict, d, available) -> None:
             with col.container(border=True):
                 st.markdown(f"**{p['label']}**")
                 st.multiselect(p["label"], metric_options(pk, base, d, available), key=ms_key(k, pk),
-                               format_func=fmt, label_visibility="collapsed", placeholder="Type to search metrics…")
+                               format_func=fmt, label_visibility="collapsed", placeholder="Type to search metrics…",
+                               filter_mode="contains")
                 b1, b2, b3 = st.columns(3)
                 b1.button("All", key=f"{k}:all:{pk}", type="tertiary", width="stretch",
                           on_click=_cb_set, args=(k, pk, _usual_available(pk, base, available)),
@@ -260,5 +262,7 @@ def render_priorities(k: str, base: dict, prof: dict, d, ds, available) -> dict:
         (PROFILE_DIR / f"{out_prof['id']}.yaml").write_text(to_yaml(out_prof), encoding="utf-8")
         st.success(f"Saved profiles/{out_prof['id']}.yaml - it now appears in the Profile list "
                    "(on the hosted app this lasts until the next restart; download the .yaml to keep it).")
-    s3.download_button("Download .yaml", to_yaml(out_prof), f"{out_prof['id']}.yaml", width="stretch", key=f"{k}:dl")
+    s3.download_button("Download .yaml", to_yaml(dict(out_prof, shortlists=for_export())), f"{out_prof['id']}.yaml",
+                       width="stretch", key=f"{k}:dl", help="Settings plus your shortlists - reload it with "
+                                                            "'...or load a saved profile'.")
     return out_prof
