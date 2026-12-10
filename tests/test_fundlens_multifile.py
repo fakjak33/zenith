@@ -124,9 +124,10 @@ def all_securities_files(d: Path, funds=MIXED):
                                lambda i: [1 + i, 5 + i * 0.5, 5.1 + i * 0.5, 80 - i * 20, 6 - i * 0.5, 0.2 + i * 0.1], funds)
     # credit-quality columns look like tickers (AAA, AA, A, BBB, BB, B) and outnumber the 4 funds below
     bond = write_all_securities(d / "bond.xlsx", "Bond Portfolio Analysis",
-                                ["Yield 12 Mo", "Average Effective Duration", "AAA", "AA", "A", "BBB", "BB", "B",
-                                 "Below B", "Government % Net", "Corporate % Net"],
-                                lambda i: [5 + i, 4 + i, 10, 20, 15, 25, 20, 5, 5, 30, 40], funds)
+                                ["Yield 12 Mo", "SEC  Yield", "Average Effective Duration", "Average Credit Quality",
+                                 "AAA", "AA", "A", "BBB", "BB", "B", "Below B", "Government % Net", "Corporate % Net"],
+                                lambda i: [5 + i, 4.5 + i, 4 + i, ["BBB", "BB", "A", "BB"][i % 4],
+                                           10, 20, 15, 25, 20 - i, 5, 5, 30, 40], funds)
     return [ret, bond]
 
 
@@ -150,6 +151,28 @@ def test_identifier_column_etf_only(tmp_path):
     c = run(all_securities_files(tmp_path / "in", etfs))[0]
     assert sorted(c.df.index) == sorted(t for t, _ in etfs)
     assert c.vehicle == "ETFs" and len(c.ranked) == 4
+
+
+def test_bond_portfolio_fields_and_fixed_income_profile(tmp_path):
+    c = run(all_securities_files(tmp_path / "in"), profile="fixed_income")[0]
+    df = c.df
+    # DIAL is fund 0: SEC yield 4.5, duration 4, BBB, BB 20 + B 5 + below B 5 = 30% below investment grade
+    assert df.at["DIAL", "sec_yield"] == 4.5 and df.at["DIAL", "eff_duration"] == 4
+    assert df.at["DIAL", "avg_credit_quality"] == "BBB" and df.at["DIAL", "credit_score"] == 9
+    assert df.at["DIAL", "cq_aaa"] == 10 and df.at["DIAL", "fi_government"] == 30
+    assert df.at["DIAL", "below_ig_pct"] == 30 and df.at["ESIIX", "below_ig_pct"] == 29
+    # both bond pillars are scored, with lower duration / better credit = better
+    ps = c.scores.pillar_scores
+    assert {"income", "rate_credit"} <= set(ps.columns)
+    assert ps.at["XAGG", "income"] > ps.at["DIAL", "income"]               # higher SEC + 12M yield
+    assert ps.at["XAGG", "rate_credit"] > ps.at["HDBIX", "rate_credit"]     # A, 6y dur vs BB, 7y dur
+
+
+def test_credit_score_scale():
+    from zenith.fundlens.derive import credit_score
+    assert [credit_score(x) for x in ("AAA", "AA+", "AA", "A-", "BBB", "BB+", "B", "Below B")] == [1, 2, 3, 7, 9, 11, 15, 17]
+    assert credit_score(" bbb ") == 9
+    assert all(credit_score(x) != credit_score(x) for x in (None, "Not Rated", "AAA+", "-"))   # NaN
 
 
 def test_no_ticker_column_gives_a_clear_error(tmp_path):

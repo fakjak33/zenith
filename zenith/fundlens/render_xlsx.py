@@ -41,6 +41,7 @@ NAVY, INK, MUTED, GRID = "1F2A44", "1F2937", "6B7280", "D9DDE3"
 MISSING_FILL = "F2F2F2"
 BAND_COLORS = {"identity": "1F2A44", "composite": "0F4C5C", "returns": "2E5E8C", "risk_adjusted": "2F7D6B",
                "downside": "8C4A3A", "consistency": "6B5B95", "cost": "8A6D2F", "fit": "4A6274",
+               "income": "3D6B4F", "rate_credit": "7A4E6B",
                "display": "595959", "pillars": "0F4C5C", "group": "1F2A44"}
 FORMATS = {"pct": '0.00"%"', "ratio": "0.00", "int": "0", "money_mm": "#,##0", "score": "0.0",
            "cov": "0%", "num": "#,##0.00", "date": "yyyy-mm-dd", "text": "@", "rank": "0"}
@@ -1177,13 +1178,24 @@ class Writer:
     CHAR_COLS = ["equity_style_box", "style_consistency", "avg_mkt_cap", "pe", "pb", "pc", "ps", "roe", "roa",
                  "net_margin", "debt_cap", "eps_growth_3y", "med_top10", "med_n_hold", "turnover"]
     BOX_COLS = ["sbox_lv", "sbox_lb", "sbox_lg", "sbox_mv", "sbox_mb", "sbox_mg", "sbox_sv", "sbox_sb", "sbox_sg"]
+    BOND_GROUPS = [
+        ("Fixed income statistics", "rate_credit",
+         ["fi_style_box", "eff_duration", "avg_maturity", "sec_yield", "yield_12m", "avg_coupon", "avg_bond_price"]),
+        ("Credit quality", "income",
+         ["avg_credit_quality", "credit_score", "surveyed_credit_rating", "below_ig_pct", "cq_aaa", "cq_aa", "cq_a",
+          "cq_bbb", "cq_bb", "cq_b", "cq_below_b", "cq_nr"]),
+        ("Fixed income sectors (% of net assets)", "fit",
+         ["fi_government", "fi_corporate", "fi_securitized", "fi_municipal", "fi_cash", "fi_derivative"]),
+    ]
 
     def portfolio(self):
         c = self.c
         sec = [x for x in self.SECTOR_COLS if x in c.df and c.df[x].notna().any()]
         chars = [x for x in self.CHAR_COLS if x in c.df and c.df[x].notna().any()]
         box = [x for x in self.BOX_COLS if x in c.df and c.df[x].notna().any()]
-        if not (sec or chars or box):
+        bond = [(g, k, [x for x in xs if x in c.df and c.df[x].notna().any()]) for g, k, xs in self.BOND_GROUPS]
+        bond = [(g, k, xs) for g, k, xs in bond if xs]
+        if not (sec or chars or box or bond):
             return
         ws = self._ws("Portfolio", "4A6274")
         cols = self.id_cols(approved=False)
@@ -1205,6 +1217,10 @@ class Writer:
                                         width=10 if x not in ("equity_style_box", "style_consistency") else 14))
         for x in box:
             cols.append(self.metric_col(x, band="Style box exposure (%)", band_key="cost", width=8))
+        for g, k, xs in bond:
+            for x in xs:
+                cols.append(self.metric_col(x, band=g, band_key=k,
+                                            width=14 if x in ("fi_style_box", "avg_credit_quality", "surveyed_credit_rating") else 10))
         self.note(ws, 1, "Portfolio characteristics are shaded by level (neutral blue: not good or bad in themselves). "
                          "Active weight = fund sector weight minus the benchmark row in the input. "
                          "Use with the Theme Scan to see which tilts drove the latest year.")

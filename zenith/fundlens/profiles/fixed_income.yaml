@@ -1,0 +1,21 @@
+id: fixed_income
+name: "Fixed Income - Core / Multisector Bond"
+description: >
+  For bond funds and bond ETFs. Rewards risk-adjusted return, downside resilience, income (SEC yield)
+  and low cost, balanced against a Rate & Credit Risk pillar that prefers shorter duration, higher
+  average credit quality and less below-investment-grade debt. Portfolio Fit (beta to the index) is off.
+extends: us_equity_style
+pillars:
+  returns:        {weight: 20}
+  risk_adjusted:  {weight: 20, metrics: {sharpe: 1, sortino: 1, capture_spread: 1, alpha: 0.5, info_ratio: 0.5}}
+  downside:       {weight: 20, metrics: {down_capture: 1, std_dev: 1, worst_year_5y: 1, worst_3m_eligible: 0.5}}
+  consistency:    {weight: 10}
+  income:         {label: "Income", weight: 10, metrics: {sec_yield: 1, yield_12m: 0.5}}
+  rate_credit:    {label: "Rate & Credit Risk", weight: 10, metrics: {eff_duration: 1, credit_score: 1, below_ig_pct: 1}}
+  cost:           {weight: 15, metrics: {net_er: 2, aum: 1, avg_daily_vol: 0.5, abs_prem_disc: 0.5}}
+  fit:            {weight: 0}
+overrides:
+  eff_duration:  {direction: lower}    # less interest-rate risk
+  credit_score:  {direction: lower}    # 1 = AAA: higher quality
+  below_ig_pct:  {direction: lower}    # less high-yield exposure
+display_metrics: [net_er, aum, sec_yield, yield_12m, eff_duration, avg_credit_quality, below_ig_pct, star_rating, history_years]

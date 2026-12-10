@@ -149,6 +149,47 @@ metrics:
      description: "Morningstar ranks downside capture ascending; direction ambiguous across categories, so shown neutral."}
   - {id: ir_rank_cat, label: IR %Rank Cat, kind: directional, direction: lower, format: int, horizons: true, patterns: ["information ratio {H} \\(% rank category\\)"]}
 
+  # ---- fixed income (Morningstar 'Bond Portfolio Analysis' data set) ----------------------
+  # Characteristics: neutral in the dictionary. The fixed_income profile sets which way is better.
+  - {id: sec_yield, label: SEC Yield, kind: directional, direction: higher, format: ratio, patterns: ["sec yield", "30-day sec yield", "sec yield 30 day"],
+     description: "Standardised 30-day SEC yield (%), net of expenses - comparable across funds."}
+  - {id: eff_duration, label: Eff Duration (Yrs), kind: characteristic, direction: none, format: ratio,
+     patterns: ["average effective duration", "effective duration", "avg eff duration"],
+     description: "Average effective duration: approx. % price change for a 1-pt change in rates (interest-rate risk)."}
+  - {id: avg_maturity, label: Avg Maturity (Yrs), kind: characteristic, direction: none, format: ratio, patterns: ["average maturity", "avg eff maturity", "average effective maturity"]}
+  - {id: avg_coupon, label: Avg Coupon, kind: characteristic, direction: none, format: ratio, patterns: ["average weighted coupon", "average coupon"]}
+  - {id: avg_bond_price, label: Avg Bond Price, kind: characteristic, direction: none, format: num, patterns: ["average weighted price"],
+     description: "Average price of the bonds held, per 100 of face value (below 100 = held at a discount)."}
+  - {id: avg_credit_quality, label: Avg Credit Quality, kind: text, format: text, patterns: ["average credit quality"],
+     description: "Morningstar average credit quality (letter). Converted to the numeric Credit Score for scoring."}
+  - {id: avg_credit_rating, label: Avg Credit Rating, kind: text, format: text, patterns: ["average credit rating"]}
+  - {id: surveyed_credit_rating, label: Surveyed Credit Rating, kind: text, format: text, patterns: ["average surveyed credit rating"],
+     description: "Fund-company-reported average rating. A different method from Average Credit Quality, so not mixed with it."}
+  - {id: credit_rating_cov, label: Credit Rating Coverage %, kind: characteristic, direction: none, format: ratio,
+     patterns: ["average credit rating - percentage calculated"]}
+  - {id: credit_date, label: Credit Analysis Date, kind: date, format: date, patterns: ["credit analysis date"]}
+  # credit-quality breakdown (% of bonds)
+  - {id: cq_aaa, label: AAA %, kind: characteristic, direction: none, format: ratio, patterns: ["aaa", "credit quality aaa %"]}
+  - {id: cq_aa, label: AA %, kind: characteristic, direction: none, format: ratio, patterns: ["aa", "credit quality aa %"]}
+  - {id: cq_a, label: A %, kind: characteristic, direction: none, format: ratio, patterns: ["a", "credit quality a %"]}
+  - {id: cq_bbb, label: BBB %, kind: characteristic, direction: none, format: ratio, patterns: ["bbb", "credit quality bbb %"]}
+  - {id: cq_bb, label: BB %, kind: characteristic, direction: none, format: ratio, patterns: ["bb", "credit quality bb %"]}
+  - {id: cq_b, label: B %, kind: characteristic, direction: none, format: ratio, patterns: ["b", "credit quality b %"]}
+  - {id: cq_below_b, label: Below B %, kind: characteristic, direction: none, format: ratio, patterns: ["below b", "credit quality below b %"]}
+  - {id: cq_nr, label: Not Rated %, kind: characteristic, direction: none, format: ratio, patterns: ["nr/na", "not rated", "credit quality not rated %"]}
+  # fixed-income sector exposure (% of net assets; can be negative / above 100 with derivatives and leverage)
+  - {id: fi_government, label: Government %, kind: characteristic, direction: none, format: ratio, patterns: ["government % net"]}
+  - {id: fi_corporate, label: Corporate %, kind: characteristic, direction: none, format: ratio, patterns: ["corporate % net"]}
+  - {id: fi_securitized, label: Securitized %, kind: characteristic, direction: none, format: ratio, patterns: ["securitized % net"]}
+  - {id: fi_municipal, label: Municipal %, kind: characteristic, direction: none, format: ratio, patterns: ["municipal % net"]}
+  - {id: fi_cash, label: Cash & Equiv %, kind: characteristic, direction: none, format: ratio, patterns: ["cash & equivalents % net"]}
+  - {id: fi_derivative, label: Derivative %, kind: characteristic, direction: none, format: ratio, patterns: ["derivative % net"]}
+  # derived from the fields above
+  - {id: credit_score, label: Credit Score (1=AAA), kind: characteristic, direction: none, format: ratio, derived: true,
+     description: "Average Credit Quality on a notch scale: AAA 1, AA 3, A 6, BBB 9, BB 12, B 15, below B 17 (+/- notches one step). Lower = higher quality."}
+  - {id: below_ig_pct, label: Below Inv. Grade %, kind: characteristic, direction: none, format: ratio, derived: true,
+     description: "BB + B + Below B (% of bonds): share below investment grade. Blank unless all three are reported."}
+
   # ---- derived by the engine (never read from files) ------------------------------
   - {id: capture_spread, label: Capture Spread, kind: directional, direction: higher, format: ratio, horizons: true, derived: true, benchmark_relative: true,
      description: "Upside capture minus downside capture. Rewards funds that participate in rallies and sidestep declines."}
