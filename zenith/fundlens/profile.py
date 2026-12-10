@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import yaml
@@ -73,6 +74,37 @@ def normalise(prof: dict) -> dict:
         p["weight"] = float(p.get("weight", 0) or 0)
         p["metrics"] = {m: float(w) for m, w in (p.get("metrics") or {}).items()}
     return prof
+
+
+DEFAULT_PROFILE = "us_equity_style"
+BOND_PROFILE = "fixed_income"
+# Morningstar fixed-income categories, e.g. 'US Fund Multisector Bond', 'Muni National Interm', 'Bank Loan',
+# 'Inflation-Protected Bond', 'Short Government', 'Miscellaneous Fixed Income', 'Ultrashort Bond'.
+BOND_CATEGORY_RX = re.compile(r"\b(bond|fixed income|muni|government|treasury|bank loan|inflation-protected"
+                              r"|securitized|target maturity)\b", re.I)
+
+
+def suggest_profile(df) -> tuple[str, str]:
+    """(profile id, reason) for an uploaded list: the bond profile when most funds are fixed income.
+
+    Uses the Morningstar Category; without categories, falls back to bond portfolio data (duration or
+    credit quality) being reported for most funds. (Equity Style Box is no evidence either way: Morningstar
+    fills it in for some bond funds too.)"""
+    n = len(df)
+    if not n:
+        return DEFAULT_PROFILE, ""
+    cats = df["category"].dropna().astype(str) if "category" in df else None
+    if cats is not None and len(cats):
+        k = int(cats.map(lambda c: bool(BOND_CATEGORY_RX.search(c))).sum())
+        if 2 * k > len(cats):
+            return BOND_PROFILE, f"{k} of {len(cats)} funds are in fixed-income Morningstar categories"
+        return DEFAULT_PROFILE, ""
+    fi = [c for c in ("eff_duration", "avg_credit_quality") if c in df]
+    if fi:
+        k = int(df[fi].notna().any(axis=1).sum())
+        if 2 * k > n:
+            return BOND_PROFILE, f"{k} of {n} funds report bond portfolio data (duration / credit quality)"
+    return DEFAULT_PROFILE, ""
 
 
 def profile_hash(prof: dict) -> str:
