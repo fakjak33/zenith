@@ -26,6 +26,8 @@ CANDIDATES = {
     "consistency": ["batting_avg", "top_half_pct"],
     "cost": ["net_er", "aum", "avg_daily_vol", "abs_prem_disc", "turnover", "index_te", "manager_tenure", "star_rating"],
     "fit": ["beta", "r_squared", "te_ratio", "corr_est"],
+    "income": ["sec_yield", "yield_12m"],
+    "rate_credit": ["eff_duration", "credit_score", "below_ig_pct", "avg_maturity"],
     "stewardship": ["med_mgr_ir_rk", "med_success_rk", "med_mgr_exp_rk", "med_brand_retention_rk", "med_brand_tenure_rk",
                     "med_parent_success", "med_obsolete", "med_fee_rank", "med_pas_te_rk", "med_ap_ir_rk",
                     "med_mgr_ownership", "med_brand_ir_rk", "med_proc_ir_rk", "med_fee_rk"],

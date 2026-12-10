@@ -83,6 +83,17 @@ def add_derived(df: pd.DataFrame, prof: dict, log: QualityLog, note: bool = True
     if "prem_disc_12m" in df:
         df["abs_prem_disc"] = _num(df, "prem_disc_12m").abs()
 
+    # Fixed income: numeric credit quality and the share below investment grade
+    if "avg_credit_quality" in df:
+        df["credit_score"] = df["avg_credit_quality"].map(credit_score).astype(float)
+        bad = df["avg_credit_quality"].notna() & df["credit_score"].isna()
+        if note and bad.any():
+            log.add("warning", "Data", "Average Credit Quality not recognised for " + ", ".join(df.index[bad])
+                    + f" ({', '.join(sorted(set(map(str, df.loc[bad, 'avg_credit_quality']))))}); Credit Score left blank")
+    if all(c in df for c in ("cq_bb", "cq_b", "cq_below_b")):
+        block = pd.concat([_num(df, c) for c in ("cq_bb", "cq_b", "cq_below_b")], axis=1)
+        df["below_ig_pct"] = block.sum(axis=1).where(block.notna().all(axis=1))
+
     years = annual_years(df)
     if years:
         last5 = [y for y in years[:5]]
@@ -138,6 +149,26 @@ def add_derived(df: pd.DataFrame, prof: dict, log: QualityLog, note: bool = True
 
     df["history_years"] = df.apply(hist, axis=1) if len(df) else pd.Series(dtype=float)
     return df
+
+
+_RATING_BASE = {"AAA": 1, "AA": 3, "A": 6, "BBB": 9, "BB": 12, "B": 15}
+_RATING_RX = re.compile(r"^(AAA|AA|A|BBB|BB|B)([+-]?)$")
+
+
+def credit_score(v) -> float:
+    """Letter rating -> notch scale (AAA 1 ... B 15, below B 17); +/- move one notch. NaN if unrecognised."""
+    if v is None or (isinstance(v, float) and math.isnan(v)):
+        return np.nan
+    s = re.sub(r"\s+", " ", str(v)).strip().upper()
+    if s in ("BELOW B", "CCC", "CCC+", "CCC-", "CC", "C", "D"):
+        return 17.0
+    m = _RATING_RX.match(s)
+    if not m:
+        return np.nan
+    base = _RATING_BASE[m.group(1)]
+    if base == 1:                                    # no AAA+ / AAA-
+        return 1.0 if not m.group(2) else np.nan
+    return float(base + {"+": -1, "-": 1, "": 0}[m.group(2)])
 
 
 def add_recency(df: pd.DataFrame, prof: dict) -> None:
