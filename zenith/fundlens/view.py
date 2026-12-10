@@ -27,7 +27,7 @@ from . import __version__
 from .demo import demo_files
 from .dictionary import SCORING_HORIZONS, add_user_metric, load_dictionary, norm_label
 from .engine import run
-from .ingest import load_dataset
+from .ingest import NoFundsFound, load_dataset
 from .profile import PROFILE_DIR, list_profiles, load_profile, to_yaml
 from .quality import QualityLog
 from .render_xlsx import (LAYOUTS, NEUTRAL, PALETTES, _interp, output_name, shortlist_output_name,
@@ -149,7 +149,11 @@ def render() -> None:
             set_lists(saved_lists)
     prof = st.session_state["fl_prof"]
     d = load_dictionary()
-    ds, ds_log = inspect(data_files)
+    try:
+        ds, ds_log = inspect(data_files)
+    except NoFundsFound as exc:
+        st.error(str(exc))
+        return
     present = set(ds.df.columns)
 
 

@@ -50,13 +50,25 @@ class Comparison:
         return self.scores.order
 
 
-def _vehicle(ds: Dataset) -> str:
-    v = (ds.mode("vehicle") or "").lower()
+def _vehicle_kind(v: str) -> str:
+    v = str(v).strip().lower()
     if "etf" in v or "exchange" in v:
         return "ETFs"
-    if v:
-        return "Mutual Funds" if ("open" in v or "mutual" in v or v in ("fe", "mf")) else v.upper()
-    return "Funds"
+    return "Mutual Funds" if ("open" in v or "mutual" in v or v in ("fe", "mf")) else v.upper()
+
+
+def _vehicle(ds: Dataset) -> str:
+    """'ETFs', 'Mutual Funds', 'ETFs & Mutual Funds' for a mixed universe, else the raw type or 'Funds'."""
+    if "vehicle" not in ds.df:
+        return "Funds"
+    kinds = {_vehicle_kind(v) for v in ds.df["vehicle"].dropna() if str(v).strip()}
+    if not kinds:
+        return "Funds"
+    if len(kinds) == 1:
+        return kinds.pop()
+    if kinds == {"ETFs", "Mutual Funds"}:
+        return "ETFs & Mutual Funds"
+    return _vehicle_kind(ds.mode("vehicle"))                 # unusual mixes: keep the dominant type
 
 
 def _category(ds: Dataset) -> str:

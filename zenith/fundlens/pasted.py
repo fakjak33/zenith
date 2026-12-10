@@ -25,7 +25,8 @@ from dataclasses import dataclass, field
 from .dictionary import Dictionary, Match, norm_label
 
 TICKER_RX = re.compile(r"^[A-Z][A-Z0-9.\-]{0,9}$")
-TICKER_LABELS = {"ticker", "symbol", "ticker symbol"}
+# 'Identifier' is how Morningstar heads the ticker column in "All Securities Universe" screens (ETFs, or ETFs + funds).
+TICKER_LABELS = {"ticker", "symbol", "ticker symbol", "identifier"}
 JUNK = re.compile(r"[ⓘℹ®™]")          # info icons, (R), (TM) pasted from the web UI
 
 

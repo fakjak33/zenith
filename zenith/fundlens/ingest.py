@@ -18,13 +18,16 @@ from pathlib import Path
 import pandas as pd
 
 from .dictionary import Dictionary, Match, load_dictionary, norm_label
-from .pasted import find_pages, resolve_names
+from .pasted import TICKER_LABELS, find_pages, resolve_names
 from .quality import QualityLog
 
 MISSING = {"", "-", "--", "—", "–", "n/a", "na", "nan", "none", "null", "not available"}
 TICKER_RX = re.compile(r"^[A-Z][A-Z0-9.\-]{0,9}$")
-TICKER_LABELS = {"ticker", "symbol", "ticker symbol"}
 EXCEL_EPOCH = dt.date(1899, 12, 30)
+
+
+class NoFundsFound(ValueError):
+    """None of the input files had a recognisable ticker column/row."""
 
 
 # --------------------------------------------------------------------------- reading
@@ -245,6 +248,16 @@ class Dataset:
         return sorted(c.items(), key=lambda kv: (-kv[1], str(kv[0])))[0][0]
 
 
+def _tickers_across(cells: list) -> int:
+    """Ticker-like cells to the right of a 'Ticker' label - counted only when they are most of that row.
+
+    A funds-across ticker row is (nearly) all tickers. A funds-in-rows header row is mostly metric labels, a few
+    of which can look like tickers (credit-quality columns 'AAA', 'AA', 'A', 'BBB', ...), so it scores 0."""
+    vals = [x for x in cells if not is_missing(x)]
+    n = sum(is_ticker(x) for x in vals)
+    return n if vals and 2 * n > len(vals) else 0
+
+
 def _find_ticker_anchor(rows: list[list]):
     """Return ('transposed', label_col) or ('rows', header_row, ticker_col) or None."""
     best = None
@@ -252,10 +265,10 @@ def _find_ticker_anchor(rows: list[list]):
         for c, v in enumerate(row[:60]):
             if norm_label(v) not in TICKER_LABELS:
                 continue
-            right = sum(is_ticker(x) for x in row[c + 1:])
+            right = _tickers_across(row[c + 1:])
             below = sum(is_ticker(rows[rr][c]) if c < len(rows[rr]) else 0
                         for rr in range(r + 1, min(len(rows), r + 2000)))
-            cand = ("transposed", c) if right >= below else ("rows", r, c)
+            cand = ("transposed", c) if right > below else ("rows", r, c)
             score = max(right, below)
             if score >= 1 and (best is None or score > best[0]):
                 best = (score, cand)
@@ -427,6 +440,11 @@ def load_dataset(paths: list[str | Path], log: QualityLog, d: Dictionary | None 
         log.add("warning", "Duplicates",
                 f"Ticker {t} appears more than once ('{recs[loser].get('name')}' vs '{recs[winner].get('name')}'); "
                 f"kept the record with more data ({max(na, nb)} vs {min(na, nb)} fields)", t)
+    if not keep:
+        raise NoFundsFound(
+            "No funds could be read from " + ", ".join(p.name for p in paths) + ". FUNDLENS looks for a column (or row) "
+            "headed Ticker, Symbol or Identifier with tickers next to it - check the file is a Morningstar export "
+            "with the ticker / identifier column included.")
     rows = []
     for t, key in keep.items():
         r = dict(recs[key])
