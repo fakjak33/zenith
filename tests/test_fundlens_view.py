@@ -189,3 +189,79 @@ def test_rolling_tab_upload_flow():
     at.radio(key="fl_roll_p").set_value("own").run()
     _ok(at)
     assert any("own full history" in c.value for c in at.caption)
+
+
+# --------------------------------------------------------------------------- automatic profile
+def test_suggest_profile_from_categories():
+    import pandas as pd
+    from zenith.fundlens.profile import suggest_profile
+    bond = pd.DataFrame({"category": ["US Fund Multisector Bond", "US Fund Miscellaneous Fixed Income",
+                                      "US Fund Muni National Interm", "US Fund Large Value"]})
+    assert suggest_profile(bond)[0] == "fixed_income" and "3 of 4" in suggest_profile(bond)[1]
+    eq = pd.DataFrame({"category": ["US Fund Large Value", "US Fund Mid-Cap Blend", "US Fund Intermediate Core Bond"]})
+    assert suggest_profile(eq)[0] == "us_equity_style"
+    no_cat = pd.DataFrame({"eff_duration": [4.1, 5.0, None], "equity_style_box": ["Large Cap Core", None, None]})
+    assert suggest_profile(no_cat)[0] == "fixed_income"          # style box is no evidence either way
+    assert suggest_profile(pd.DataFrame({"nav_ret_3y": [1.0]}))[0] == "us_equity_style"
+
+
+def _upload_app(tmp_path, groups: dict[str, list]) -> AppTest:
+    """Page with the export uploader returning the files in session_state['_files'] (AppTest cannot upload)."""
+    import pickle
+    store = tmp_path / "uploads.pkl"
+    store.write_bytes(pickle.dumps({k: [(p.name, p.read_bytes()) for p in v] for k, v in groups.items()}))
+    return AppTest.from_string(f"""
+import pickle
+import streamlit as st
+from streamlit.delta_generator import DeltaGenerator
+class F:
+    def __init__(s, n, b): s.name, s._b = n, b
+    def getvalue(s): return s._b
+groups = pickle.loads(open({str(store)!r}, "rb").read())
+cur = st.session_state.get("_files", "bond")
+def fake(self, label, *a, **k):
+    return [F(n, b) for n, b in groups[cur]] if label == "Morningstar export(s)" else None
+DeltaGenerator.file_uploader = fake
+from zenith.fundlens import view
+view.render()
+""", default_timeout=180)
+
+
+def test_bond_uploads_select_fixed_income_and_respect_manual_choice(tmp_path):
+    from zenith.fundlens.demo import write_transposed
+    from .test_fundlens_multifile import all_securities_files
+    bond = all_securities_files(tmp_path / "bond")
+    for p in bond:                                    # categories, as in the 'All Securities' exports
+        import openpyxl
+        wb = openpyxl.load_workbook(p)
+        ws = wb.active
+        ws.cell(4, ws.max_column + 1, "Morningstar Category")
+        for r in range(5, 9):
+            ws.cell(r, ws.max_column, "US Fund Multisector Bond")
+        wb.save(p)
+    equity = [write_transposed(tmp_path / "eq.xlsx", n=8)]
+    at = _upload_app(tmp_path, {"bond": bond, "equity": equity})
+    at.session_state["fl_tab"] = TABS[0]
+    at.run()
+    _ok(at)
+    assert at.session_state["fl_profile_id"] == "fixed_income"
+    assert any("Selected automatically: 4 of 4 funds" in c.value for c in at.caption)
+    # a manual change sticks while the same files are loaded
+    at.selectbox(key="fl_profile_id").set_value("us_equity_core").run()
+    _ok(at)
+    assert at.session_state["fl_profile_id"] == "us_equity_core"
+    at.selectbox(key="fl_profile_id").set_value("fixed_income").run()      # back to it by hand: no auto label
+    assert not any("Selected automatically" in c.value for c in at.caption)
+    # new bond upload re-applies; then an equity upload reverts the automatic pick
+    at.selectbox(key="fl_profile_id").set_value("us_equity_style").run()
+    at.session_state["_files"] = "equity"
+    at.run()
+    _ok(at)
+    assert at.session_state["fl_profile_id"] == "us_equity_style"
+    at.session_state["_files"] = "bond"
+    at.run()
+    assert at.session_state["fl_profile_id"] == "fixed_income"
+    at.session_state["_files"] = "equity"
+    at.run()
+    _ok(at)
+    assert at.session_state["fl_profile_id"] == "us_equity_style"

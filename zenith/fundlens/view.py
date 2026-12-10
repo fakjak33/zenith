@@ -28,7 +28,7 @@ from .demo import demo_files
 from .dictionary import SCORING_HORIZONS, add_user_metric, load_dictionary, norm_label
 from .engine import run
 from .ingest import NoFundsFound, load_dataset
-from .profile import PROFILE_DIR, list_profiles, load_profile, to_yaml
+from .profile import BOND_PROFILE, DEFAULT_PROFILE, PROFILE_DIR, list_profiles, load_profile, suggest_profile, to_yaml
 from .quality import QualityLog
 from .render_xlsx import (LAYOUTS, NEUTRAL, PALETTES, _interp, output_name, shortlist_output_name,
                           write_shortlist_workbook, write_workbook)
@@ -65,6 +65,34 @@ def inspect(data: tuple):
     with tempfile.TemporaryDirectory(prefix="fundlens_") as tmp:
         ds = load_dataset(_save_uploads(list(data), tmp), log, load_dictionary())
     return ds, log
+
+
+def _auto_profile(up_data, ids: list[str]) -> str | None:
+    """Pick the Fixed Income profile once per new set of uploads that is mostly bond funds.
+
+    Runs before the Profile selectbox is drawn, so it may set its value. A manual choice is kept until a
+    different set of files is uploaded; an automatic bond pick reverts to the default for non-bond uploads.
+    Returns the reason text while the automatic pick is in effect."""
+    if not up_data or BOND_PROFILE not in ids:
+        return None
+    files = tuple((f.name, f.getvalue()) for f in up_data)
+    key = hashlib.sha1(json.dumps([(n, hashlib.sha1(b).hexdigest()) for n, b in files]).encode()).hexdigest()
+    if st.session_state.get("fl_auto_key") != key:
+        st.session_state["fl_auto_key"] = key
+        try:
+            suggested, why = suggest_profile(inspect(files)[0].df)
+        except NoFundsFound:
+            suggested, why = DEFAULT_PROFILE, ""                    # the page reports the error further down
+        if suggested == BOND_PROFILE:
+            st.session_state["fl_profile_id"] = BOND_PROFILE
+            st.session_state["fl_auto_why"] = why
+        else:
+            if st.session_state.get("fl_auto_why") and st.session_state.get("fl_profile_id") == BOND_PROFILE:
+                st.session_state["fl_profile_id"] = DEFAULT_PROFILE if DEFAULT_PROFILE in ids else ids[0]
+            st.session_state["fl_auto_why"] = None
+    if st.session_state.get("fl_profile_id") != BOND_PROFILE:
+        st.session_state["fl_auto_why"] = None                       # user moved off the automatic pick
+    return st.session_state.get("fl_auto_why")
 
 
 # --------------------------------------------------------------------------- styling helpers
@@ -114,9 +142,12 @@ def render() -> None:
         profs = list_profiles()
         names = {p["id"]: p["name"] for p in profs}
         ids = list(names)
-        pid = i2.selectbox("Profile", ids, index=ids.index("us_equity_style") if "us_equity_style" in ids else 0,
-                           format_func=lambda k: names[k], key="fl_profile_id",
+        st.session_state.setdefault("fl_profile_id", DEFAULT_PROFILE if DEFAULT_PROFILE in ids else ids[0])
+        auto_why = _auto_profile(up_data, ids)           # may switch fl_profile_id before the selectbox is drawn
+        pid = i2.selectbox("Profile", ids, format_func=lambda k: names[k], key="fl_profile_id",
                            help="Preset weights and directions for the sleeve you are comparing. Adjust on the Priorities tab.")
+        if auto_why and pid == BOND_PROFILE:
+            i2.caption(f":blue[Selected automatically: {auto_why}. Change it here if needed.]")
         i2.caption(next(p["description"] for p in profs if p["id"] == pid))
         up_prof = i3.file_uploader("...or load a saved profile (.yaml)", type=["yaml", "yml"])
         palette = i3.radio("Colour palette", ["standard", "colorblind"], horizontal=True, key="fl_palette",
