@@ -94,6 +94,74 @@ def test_sector_active_weights_and_themes(tmp_path):
     assert c.df.at["AAAX", "sector_tilt"] == "Financial Services"
 
 
+MIXED = [("DIAL", "ETF"), ("ESIIX", "MF"), ("XAGG", "ETF"), ("HDBIX", "MF")]
+
+
+def write_all_securities(path, data_set, header, values, funds=MIXED):
+    """'All Securities Universe' export: the ticker column is headed 'Identifier', and a 'Type' column says ETF / MF."""
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.append(["BOND ETFS + MFS", "All Securities Universe", data_set, "  For advisor use only.  ", "Print Date 12-09-2026"])
+    ws.append(["", "", "Ranked by:", "ascending", "Name"])
+    ws.append([])
+    ws.append(["Name", "Identifier", "Type"] + header)
+    for i, (t, typ) in enumerate(funds):
+        ws.append([f"Fund {t}", t, typ] + values(i))
+    ws.append(["Aggregate:"])
+    ws.append(["-"] * (len(header) + 3))
+    ws.append(["Average:"])
+    ws.append(["-"] * (len(header) + 3))
+    wb.save(path)
+    return path
+
+
+def all_securities_files(d: Path, funds=MIXED):
+    d.mkdir(parents=True, exist_ok=True)
+    ret = write_all_securities(d / "returns.xlsx", "Annualized Returns Monthly",
+                               # this universe's names: 'NAV Tot Ret' not 'Tot Ret', 'NAV Standard Deviation', ...
+                               ["NAV Tot Ret 12 Mo (mo-end)", "NAV Tot Ret 3 Yr Annlzd (mo-end)", "Mkt Tot Ret 3 Yr Annlzd (mo-end)",
+                                "NAV %  Rank Cat/Industry 3 Yr (mo-end)", "NAV Standard Deviation 3 Yr ", "Sharpe Ratio 3 Yr"],
+                               lambda i: [1 + i, 5 + i * 0.5, 5.1 + i * 0.5, 80 - i * 20, 6 - i * 0.5, 0.2 + i * 0.1], funds)
+    # credit-quality columns look like tickers (AAA, AA, A, BBB, BB, B) and outnumber the 4 funds below
+    bond = write_all_securities(d / "bond.xlsx", "Bond Portfolio Analysis",
+                                ["Yield 12 Mo", "Average Effective Duration", "AAA", "AA", "A", "BBB", "BB", "B",
+                                 "Below B", "Government % Net", "Corporate % Net"],
+                                lambda i: [5 + i, 4 + i, 10, 20, 15, 25, 20, 5, 5, 30, 40], funds)
+    return [ret, bond]
+
+
+def test_identifier_column_with_mixed_etfs_and_mutual_funds(tmp_path):
+    log = QualityLog()
+    ds = load_dataset(all_securities_files(tmp_path / "in"), log)
+    assert sorted(ds.df.index) == sorted(t for t, _ in MIXED)            # no AAA/BBB ghost funds
+    assert all("funds in rows" in lay for lay in ds.layouts)
+    assert ds.df.at["DIAL", "vehicle"] == "ETF" and ds.df.at["ESIIX", "vehicle"] == "MF"
+    assert ds.df.at["XAGG", "name"] == "Fund XAGG"
+    assert "identifier" not in ds.unmapped
+    assert ds.df.at["XAGG", "nav_ret_3y"] == 6.0 and ds.df.at["XAGG", "mkt_ret_3y"] == 6.1
+    assert ds.df.at["XAGG", "nav_rank_cat_3y"] == 40 and ds.df.at["XAGG", "std_dev_3y"] == 5.0
+    c = run(all_securities_files(tmp_path / "in2"))[0]
+    assert c.vehicle == "ETFs & Mutual Funds"
+    assert len(c.ranked) == 4
+
+
+def test_identifier_column_etf_only(tmp_path):
+    etfs = [(t, "ETF") for t in ("DIAL", "XAGG", "BINC", "JIII")]
+    c = run(all_securities_files(tmp_path / "in", etfs))[0]
+    assert sorted(c.df.index) == sorted(t for t, _ in etfs)
+    assert c.vehicle == "ETFs" and len(c.ranked) == 4
+
+
+def test_no_ticker_column_gives_a_clear_error(tmp_path):
+    from zenith.fundlens.ingest import NoFundsFound
+    wb = openpyxl.Workbook()
+    wb.active.append(["Name", "Fund code", "Tot Ret 12 Mo"])
+    wb.active.append(["Fund A", "123", 4.0])
+    wb.save(tmp_path / "x.xlsx")
+    with pytest.raises(NoFundsFound, match="Ticker, Symbol or Identifier"):
+        load_dataset([tmp_path / "x.xlsx"], QualityLog())
+
+
 def test_unlabelled_name_column_in_paste(tmp_path):
     wb = openpyxl.Workbook()
     ws = wb.active

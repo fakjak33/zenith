@@ -26,7 +26,7 @@
 metrics:
   # ---- identity / descriptive ------------------------------------------------
   - {id: name, label: Fund, kind: id, format: text, patterns: ["name", "fund name", "fund"]}
-  - {id: ticker, label: Ticker, kind: id, format: text, patterns: ["ticker", "symbol", "ticker symbol"]}
+  - {id: ticker, label: Ticker, kind: id, format: text, patterns: ["ticker", "symbol", "ticker symbol", "identifier"]}
   - {id: vehicle, label: Type, kind: text, format: text, patterns: ["type", "fund type"]}
   - {id: category, label: Morningstar Category, kind: text, format: text, patterns: ["morningstar category"]}
   - {id: objective, label: Objective, kind: text, format: text, patterns: ["fund objective", "objective"]}
@@ -81,13 +81,14 @@ metrics:
 
   # ---- trailing returns -----------------------------------------------------------
   - {id: mkt_ret, label: Mkt Return, kind: directional, direction: higher, format: pct, horizons: true,
-     patterns: ["mkt tot return {H} {F}", "market return {H} {F}"],
+     patterns: ["mkt tot return {H} {F}", "mkt tot ret {H} {F}", "market return {H} {F}"],
      description: "Market-price total return (annualised beyond 1 yr). Display only - NAV returns are scored."}
   - {id: nav_ret, label: Return, kind: directional, direction: higher, format: pct, horizons: true,
-     patterns: ["nav tot return {H} {F}", "tot ret {H} {F}", "total return {H} {F}", "nav return {H} {F}"],
+     # 'NAV Tot Ret ...' is the All Securities Universe (ETF / ETF + fund) name for the fund universe's 'Tot Ret ...'
+     patterns: ["nav tot return {H} {F}", "nav tot ret {H} {F}", "tot ret {H} {F}", "total return {H} {F}", "nav return {H} {F}"],
      description: "NAV total return, annualised for 3/5/10/15 yr. Consistent across ETFs and mutual funds."}
   - {id: nav_rank_cat, label: "% Rank Cat", kind: directional, direction: lower, format: int, horizons: true,
-     patterns: ["nav % rank cat {H} {F}", "% rank cat {H} {F}", "tot ret % rank cat {H} {F}"],
+     patterns: ["nav % rank cat {H} {F}", "nav % rank cat/industry {H} {F}", "% rank cat {H} {F}", "tot ret % rank cat {H} {F}"],
      description: "Morningstar percentile rank vs the full category (1 = best)."}
 
   # ---- calendar-year returns ------------------------------------------------------
@@ -114,7 +115,7 @@ metrics:
   - {id: geo_mean, label: Geometric Mean, kind: directional, direction: higher, format: pct, horizons: true, patterns: ["geometric mean {H}"]}
   - {id: arith_mean, label: Arith Monthly Mean, kind: directional, direction: higher, format: ratio, horizons: true, patterns: ["arithmetic monthly mean {H}"]}
   - {id: std_dev, label: Std Dev, kind: directional, direction: lower, format: ratio, horizons: true,
-     patterns: ["standard deviation {H}"], description: "Annualised volatility of returns."}
+     patterns: ["standard deviation {H}", "nav standard deviation {H}"], description: "Annualised volatility of NAV returns."}
   - {id: skew, label: Skewness, kind: directional, direction: higher, format: ratio, horizons: true, patterns: ["skewness {H}"],
      description: "Return asymmetry; more negative = fatter left tail."}
   - {id: kurtosis, label: Kurtosis, kind: directional, direction: lower, format: ratio, horizons: true, patterns: ["kurtosis {H}"],

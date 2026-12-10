@@ -1465,7 +1465,7 @@ class Writer:
         scr = {k: v for k, v in (p.get("screens") or {}).items() if v not in (None, False, [], "")}
         b = p["overrides"].get("beta") or {}
         rows = [
-            ("Purpose", f"Systematic, reproducible comparison of {c.category} {c.vehicle.lower()} for shortlisting. "
+            ("Purpose", f"Systematic, reproducible comparison of {c.category} {c.vehicle.lower().replace('etfs', 'ETFs')} for shortlisting. "
                         "A starting point for due diligence, not a recommendation."),
             ("Universe", (f"{c.meta['n_input']} funds in the input; {int(s.rank.notna().sum())} ranked in this workbook"
                           + (" (approved list only, re-ranked among themselves)." if c.kind == "approved" else ".")
