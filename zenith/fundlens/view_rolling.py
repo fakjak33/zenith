@@ -33,6 +33,14 @@ def parse(files: tuple) -> Hypo:
         return load_hypo(paths)
 
 
+def _safe_parse(files: tuple) -> tuple[Hypo | None, str | None]:
+    """(parsed export, None) or (None, message) - a broken file must never take the whole page down."""
+    try:
+        return parse(files), None
+    except Exception as exc:                       # noqa: BLE001  (shown to the user, other tabs keep working)
+        return None, f"The monthly-return file(s) could not be read: {exc}"
+
+
 def _tickers(h: Hypo, c) -> dict[str, str | None]:
     """Saved assignments, else an exact name match against the comparison."""
     saved = st.session_state.setdefault(MAP, {})
@@ -45,8 +53,8 @@ def current(c) -> Rolling | None:
     files = st.session_state.get(FILES)
     if not files:
         return None
-    h = parse(files)
-    if not h.funds:
+    h, _ = _safe_parse(files)
+    if h is None or not h.funds:
         return None
     return analyse(h, _tickers(h, c), tuple(st.session_state.get(WINDOWS, DEFAULT_WINDOWS)),
                    st.session_state.get(PERIOD, "common"))
@@ -81,7 +89,10 @@ def render_rolling(c, palette: str, heat_css) -> None:
     l1.caption("Loaded: " + ", ".join(f"`{n}`" for n, _ in files))
     l2.button("Clear rolling data", key="fl_roll_clear", on_click=_cb_clear, type="tertiary")
 
-    h = parse(files)
+    h, err = _safe_parse(files)
+    if h is None:
+        st.error(err)
+        return
     errs = [e for e in h.log.sorted() if e.severity == "error"]
     for e in errs:
         st.error(e.message)

@@ -20,6 +20,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.worksheet import Worksheet
 
+from .datamode import FAMILY_BAND, data_columns, family_of
 from .derive import annual_years
 from .dictionary import HORIZON_LABEL, SCORING_HORIZONS
 from .engine import Comparison
@@ -164,7 +165,8 @@ _COMPOSITE_INDEX = {"composite": 0, "raw": 1, "coverage": 2, "breadth": 3, "rank
 # --------------------------------------------------------------------------- writer
 class Writer:
     def __init__(self, c: Comparison, palette: str = "standard", layout: str = "metrics_down",
-                 shortlists=None, combined: bool = False, rolling: Rolling | None = None):
+                 shortlists=None, combined: bool = False, rolling: Rolling | None = None,
+                 data_only: bool = False):
         if layout not in LAYOUTS:
             raise ValueError(f"layout must be one of {LAYOUTS}")
         self.c = c
@@ -174,11 +176,17 @@ class Writer:
                                                                 known=set(c.df.index))
         self.combined = combined and len(self.shortlists) > 1
         self.rolling = rolling
+        self.data_only = data_only            # 'Data only' mode: no scores, ranks or pillars anywhere
         self.st = Styles(palette)
         self.palette = palette
         self.codes = load_codes()
         self.wb = Workbook()
         self.wb.remove(self.wb.active)
+
+    @property
+    def order(self) -> list[str]:
+        """Fund order for tables: upload order in data-only mode, else rank order."""
+        return list(self.c.df.index) if self.data_only else list(self.c.ranked)
 
     # ---- value helpers -----------------------------------------------------------
     def v(self, t: str, col: str):
@@ -501,6 +509,112 @@ class Writer:
                 cols.append(self.metric_col(col, band=label, band_key=st.pillar))
         return cols
 
+    # ---- data-only mode ----------------------------------------------------------------
+    def data_cols(self) -> list[Col]:
+        """Ticker, Fund, then every column holding data, grouped by metric family (no scores or ranks)."""
+        cols = [Col("Ticker", lambda t: t, "text", 8, None, band="Fund", band_key="identity"),
+                Col("Fund", lambda t: self.v(t, "name"), "text", 36, None, band="Fund", band_key="identity")]
+        for fam, col in data_columns(self.c):
+            cols.append(self.metric_col(col, band=fam, band_key=FAMILY_BAND.get(fam, "display")))
+        return cols
+
+    def data_tab(self):
+        n = len(self.c.df)
+        ws = self._ws("Data", "0F4C5C")
+        self.note(ws, 1, f"Every metric in the upload for all {n} funds, in upload order - no priorities, weights, "
+                         "screens or ranks. Sort and filter with the arrows in the header row. Colours compare the funds "
+                         "in each column: green = better where the metric has a good direction, red = worse, neutral "
+                         "blue = no good/bad direction, grey '—' = no data.")
+        self.table(ws, self.data_cols(), self.order, top=2, freeze_cols=2, bench=True)
+
+    def data_metric_guide(self):
+        c, st = self.c, self.st
+        ws = self._ws("Metric Guide", "595959")
+        hdr = ["Group", "Metric", "Columns", "Colour direction", "What it means"]
+        for k, (h, w) in enumerate(zip(hdr, [18, 28, 40, 24, 80]), start=1):
+            cc = ws.cell(1, k, h)
+            cc.font, cc.fill, cc.alignment = st.font(bold=True, color="FFFFFF", size=9), st.fill(NAVY), HDR_ALIGN
+            ws.column_dimensions[get_column_letter(k)].width = w
+        by_metric: dict[str, list[str]] = {}
+        fam: dict[str, str] = {}
+        for f, col in data_columns(c):
+            m = c.d.column_meta(col)[0]
+            by_metric.setdefault(m.id, []).append(col)
+            fam[m.id] = f
+        r = 1
+        for mid, cols in by_metric.items():
+            m = c.d.by_id[mid]
+            r += 1
+            if m.kind in ("text", "date"):
+                direction = m.kind.title() + " (not coloured)"
+            else:
+                direction = {"higher": "Higher is better", "lower": "Lower is better"}.get(m.direction,
+                                                                                         "Neutral (no good/bad)")
+            vals = [fam[mid], m.label, ", ".join(self.label(x) for x in cols), direction, m.description or ""]
+            for k, v in enumerate(vals, start=1):
+                cc = ws.cell(r, k, v)
+                cc.font, cc.alignment = st.font(size=9, bold=(k == 2)), WRAP
+        ws.freeze_panes = "C2"
+        self._print_setup(ws)
+
+    def data_methodology(self):
+        c, st = self.c, self.st
+        ws = self._ws("Methodology", "595959")
+        ws.column_dimensions["A"].width = 26
+        ws.column_dimensions["B"].width = 130
+        rows = [
+            ("Mode", "Data only - no scoring. Nothing is weighted, screened, scored or ranked; funds are listed in the "
+                     "order they were read from the upload. This workbook is a formatted view of the export for "
+                     "manual review, not a recommendation."),
+            ("Universe", f"{len(c.df)} funds from the input; none excluded."),
+            ("Data", f"Files: {'; '.join(f'{n} [sha {h}]' for n, h in c.meta['files'].items())}. "
+                     f"Returns {c.meta['returns_basis']} as of {c.asof}. Portfolio data as of {c.meta.get('portfolio_date')}."),
+            ("Colours", "Static fills computed by FundLens per column, by percentile among the funds shown: green = better "
+                        "in the metric's usual good direction (e.g. higher Sharpe, lower expense ratio), red = worse. "
+                        "Neutral blue = characteristic with no good/bad (beta, R-squared, duration, sector weights...). "
+                        "Text is not coloured; grey '—' = no data. Directions are listed on the Metric Guide tab. "
+                        "Sorting or filtering in Excel keeps each cell's colour."),
+            ("Derived columns", "The 'Derived' group is calculated from the export: capture spread (up minus down "
+                                "capture), |premium/discount|, worst calendar year of the last five, worst 3-month return "
+                                f"for funds with a full {c.prof['scoring']['stress_year']} return, % of years in the top "
+                                "half of this list, history in years, and sqrt(R-squared) as a correlation estimate."),
+            ("Original data", "The Original Data / Src tabs hold the export exactly as uploaded."),
+            ("Data rights", "Underlying data (c) Morningstar, Inc., supplied under the user's licence. FundLens reformats "
+                            "it for internal research; Morningstar's terms on copying and redistribution continue to apply "
+                            "to this workbook and anything derived from it."),
+            ("Reproducibility", f"FundLens engine v{c.meta['engine_version']}. The same inputs always produce the same "
+                                "workbook."),
+        ]
+        if self.rolling is not None:
+            r = self.rolling
+            rows.insert(-2, ("Rolling returns", (
+                f"Monthly total returns for {len(r.labels)} fund(s) from a Morningstar Hypothetical export; windows "
+                f"{', '.join(f'{w} months' for w in r.windows)}, annualised over 12 months; period "
+                + ("common to all funds" if r.period == "common" else "each fund's own history")
+                + f" ({r.start} to {r.end}). Every calendar-year and quarterly return printed in the export is "
+                "re-compounded from the monthly figures as an accuracy check (tolerance 0.01 pts).")))
+        for k, h in enumerate(["Topic", "Explanation"], start=1):
+            cc = ws.cell(1, k, h)
+            cc.font, cc.fill = st.font(bold=True, color="FFFFFF"), st.fill(NAVY)
+        for i, (a, b_) in enumerate(rows, start=2):
+            ws.cell(i, 1, a).font = st.font(bold=True, size=9)
+            ws.cell(i, 1).alignment = WRAP
+            cc = ws.cell(i, 2, b_)
+            cc.font, cc.alignment = st.font(size=9), WRAP
+            ws.row_dimensions[i].height = max(15, 13 * math.ceil(len(b_) / 150))
+        self._print_setup(ws)
+
+    def build_data_only(self) -> Workbook:
+        """Data-only workbook: Data (funds down, filters), shortlists, rolling returns, then the reference tabs."""
+        self.data_tab()
+        self.shortlist_tabs()
+        self.rolling_tabs()
+        self.original()
+        self.data_metric_guide()
+        self.data_methodology()
+        self.quality()
+        return self.wb
+
     # ---- sheets --------------------------------------------------------------------------
     def build(self) -> Workbook:
         self.summary()
@@ -712,6 +826,11 @@ class Writer:
         """One shortlist focus key (see shortlists.py) -> column spec; None if not in this comparison."""
         c, s = self.c, self.c.scores
         kind, _, ref = key.partition(":")
+        if self.data_only:                         # data columns only - no scores, pillars or ranks
+            if kind == "col" and ref in c.df:
+                f = family_of(c.d.column_meta(ref)[0].id) if c.d.column_meta(ref)[0] else "Other"
+                return self.metric_col(ref, band=f, band_key=FAMILY_BAND.get(f, "display"))
+            return None
         if kind == "score" and ref in SCORE_FIELDS:
             if ref == "tier":
                 return Col("Tier", lambda t: s.tier[t], "text", 7, None, band="Composite", band_key="composite")
@@ -731,6 +850,16 @@ class Writer:
         return None
 
     def shortlist_cols(self, sl: Shortlist, tickers: list[str], members: dict | None = None) -> list[Col]:
+        if self.data_only:
+            ident = self.data_cols()[:2]
+            if members is not None:
+                ident.append(Col("In lists", lambda t: ", ".join(members.get(t, [])), "text", 20, None,
+                                 band="Fund", band_key="identity"))
+            if sl.metrics:
+                body = [col for col in (self.focus_col(k) for k in sl.metrics) if col is not None]
+            else:
+                body = self.data_cols()[2:]
+            return ident + body
         s = self.c.scores
         ranked_in = [t for t in tickers if pd.notna(s.rank[t])]
         pos = {t: i for i, t in enumerate(ranked_in, start=1)}
@@ -749,16 +878,21 @@ class Writer:
 
     def shortlist_tab(self, sl: Shortlist, members: dict | None = None):
         c = self.c
-        tick = [t for t in c.ranked if t in set(sl.tickers)]
+        tick = [t for t in self.order if t in set(sl.tickers)]
         if not tick:
             return
         ws = self._ws(sheet_title(sl.name), "C9A227")
         missing = [t for t in sl.tickers if t not in set(tick)]
-        n = int(c.scores.rank.notna().sum())
-        focus = f"{len(sl.metrics)} chosen metric(s)" if sl.metrics else "full Master Ranking columns"
-        self.note(ws, 1, f"Shortlist '{sl.name}': {len(tick)} fund(s), {focus}. Rank (all funds) and 0-100 scores are "
-                         f"vs all {n} funds compared; value colours compare the funds on this tab."
-                         + (f" Not in this comparison: {', '.join(missing)}." if missing else ""))
+        miss = f" Not in this comparison: {', '.join(missing)}." if missing else ""
+        if self.data_only:
+            focus = f"{len(sl.metrics)} chosen metric(s)" if sl.metrics else "every data column"
+            self.note(ws, 1, f"Shortlist '{sl.name}': {len(tick)} fund(s), {focus}. Data only - no scores or ranks; "
+                             f"value colours compare the funds on this tab.{miss}")
+        else:
+            n = int(c.scores.rank.notna().sum())
+            focus = f"{len(sl.metrics)} chosen metric(s)" if sl.metrics else "full Master Ranking columns"
+            self.note(ws, 1, f"Shortlist '{sl.name}': {len(tick)} fund(s), {focus}. Rank (all funds) and 0-100 scores "
+                             f"are vs all {n} funds compared; value colours compare the funds on this tab.{miss}")
         self.table(ws, self.shortlist_cols(sl, tick, members), tick, top=2, metrics_down=True)
 
     def shortlist_tabs(self):
@@ -1631,6 +1765,18 @@ def write_workbook(c: Comparison, out_dir: str | Path, palette: str = "standard"
     'SL - <name>' tab, always metrics-down; ``combined`` adds one tab with every listed fund."""
     w = Writer(c, palette, layout, shortlists, combined, rolling)
     return _save(w.build(), c, Path(out_dir) / output_name(c))
+
+
+def data_output_name(c: Comparison) -> str:
+    return output_name(c)[:-len(".xlsx")] + " - Data.xlsx"
+
+
+def write_data_workbook(c: Comparison, out_dir: str | Path, palette: str = "standard", shortlists=None,
+                        combined: bool = False, rolling: Rolling | None = None) -> Path:
+    """'Data only' workbook: every metric, funds down the side with Excel filters, no scores or ranks. ``c`` should
+    come from a run with ``datamode.neutral_profile`` so no fund is screened out and colours use dictionary directions."""
+    w = Writer(c, palette, "funds_down", shortlists or [], combined, rolling, data_only=True)
+    return _save(w.build_data_only(), c, Path(out_dir) / data_output_name(c))
 
 
 def shortlist_output_name(c: Comparison) -> str:

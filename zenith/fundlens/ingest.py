@@ -30,6 +30,15 @@ class NoFundsFound(ValueError):
     """None of the input files had a recognisable ticker column/row."""
 
 
+class UnreadableFile(ValueError):
+    """A file could not be read at all (e.g. broken XML that even the repair pass cannot parse)."""
+
+
+# '&' not starting an entity / character reference. Morningstar writes fund names such as 'S&P 500' unescaped
+# into its SpreadsheetML exports, which makes the whole file invalid XML.
+_BARE_AMP = re.compile(rb"&(?!(?:[A-Za-z][A-Za-z0-9]*|#\d+|#x[0-9A-Fa-f]+);)")
+
+
 # --------------------------------------------------------------------------- reading
 @dataclass
 class Grid:
@@ -64,7 +73,16 @@ def _read_xlsx(path: Path) -> list[Grid]:
 
 def _read_spreadsheetml(data: bytes, name: str) -> list[Grid]:
     ns = {"ss": "urn:schemas-microsoft-com:office:spreadsheet"}
-    root = ET.fromstring(data)
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError:
+        try:                                          # repair in memory only: escape bare '&' (e.g. 'S&P 500')
+            root = ET.fromstring(_BARE_AMP.sub(b"&amp;", data))
+        except ET.ParseError as exc:
+            line, col = getattr(exc, "position", (None, None))
+            raise UnreadableFile(
+                f"{name} could not be read: the spreadsheet XML is damaged near line {line}, column {col}. "
+                "Re-export it from Morningstar, or open it in Excel and save it as .xlsx, then upload again.") from exc
     grids = []
     for ws in root.findall("ss:Worksheet", ns):
         rows: list[list] = []
