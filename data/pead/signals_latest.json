@@ -1,7 +1,14 @@
 {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "disclaimer": "PEAD signals are auto-generated from free/best-effort data (Nasdaq earnings calendar consensus snapshots, yfinance, Vanguard VONE holdings). Revenue surprise is a time-series proxy, not analyst consensus. Backfilled picks use current Russell 1000 membership (survivorship bias). Drift has attenuated in large caps since ~2006 (Martineau 2021); short-side drift is weaker and borrow costs are not modeled. Announcement premium (Frazzini & Lamont 2007; Savor & Wilson 2016) is tracked from ~2024 only. Decision-support, not investment advice.",
   "recent_days": [
+    {
+      "day": "2026-12-10",
+      "n_reporters": 5,
+      "n_eligible": 4,
+      "n_long": 2,
+      "n_short": 2
+    },
     {
       "day": "2026-12-09",
       "n_reporters": 7,
@@ -64,16 +71,224 @@
       "n_eligible": 0,
       "n_long": 0,
       "n_short": 0
-    },
-    {
-      "day": "2026-11-25",
-      "n_reporters": 6,
-      "n_eligible": 2,
-      "n_long": 2,
-      "n_short": 0
     }
   ],
   "signals": [
+    {
+      "ticker": "CIEN",
+      "name": "Ciena Corporation",
+      "sector": "",
+      "report_date": "2026-12-10",
+      "time": "time-pre-market",
+      "reaction_day": "2026-12-10",
+      "side": "short",
+      "eps_actual": 1.6,
+      "eps_consensus": 1.77,
+      "n_estimates": 8,
+      "sue_source": "nasdaq",
+      "raw": {
+        "sue": -0.000643,
+        "ear": -0.086782,
+        "rue": null,
+        "avol": 0.806787,
+        "nearness": 0.414503
+      },
+      "context": {
+        "close_pre": 264.25,
+        "cap_tier": "large",
+        "mktcap": 37472903000.0,
+        "adv_usd": 953521584.2590332,
+        "next_earn_date": "2027-03-11",
+        "td_to_next_earn": 61
+      },
+      "flags": {
+        "gap_held": true,
+        "momentum_aligned": false,
+        "rue_missing": true
+      },
+      "excluded_reason": null,
+      "ranks": {
+        "sue": 88.7,
+        "ear": 90.9,
+        "rue": 50.0,
+        "avol": 44.9,
+        "anchor": 96.4
+      },
+      "composite": 80.1,
+      "rank_pool_n": 963
+    },
+    {
+      "ticker": "MTN",
+      "name": "Vail Resorts, Inc.",
+      "sector": "",
+      "report_date": "2026-12-09",
+      "time": "time-after-hours",
+      "reaction_day": "2026-12-10",
+      "side": "short",
+      "eps_actual": -5.83,
+      "eps_consensus": -5.42,
+      "n_estimates": 5,
+      "sue_source": "nasdaq",
+      "raw": {
+        "sue": -0.002989,
+        "ear": -0.008886,
+        "rue": null,
+        "avol": 0.960767,
+        "nearness": 0.836331
+      },
+      "context": {
+        "close_pre": 137.15,
+        "cap_tier": "small",
+        "mktcap": 4898661900.0,
+        "adv_usd": 101608792.97180176,
+        "next_earn_date": "2027-03-08",
+        "td_to_next_earn": 58
+      },
+      "flags": {
+        "gap_held": true,
+        "momentum_aligned": false,
+        "rue_missing": true
+      },
+      "excluded_reason": null,
+      "ranks": {
+        "sue": 95.9,
+        "ear": 64.7,
+        "rue": 50.0,
+        "avol": 61.3,
+        "anchor": 49.4
+      },
+      "composite": 69.8,
+      "rank_pool_n": 963
+    },
+    {
+      "ticker": "AVGO",
+      "name": "Broadcom Inc.",
+      "sector": "",
+      "report_date": "2026-12-09",
+      "time": "time-after-hours",
+      "reaction_day": "2026-12-10",
+      "side": "long",
+      "eps_actual": 3.6,
+      "eps_consensus": 3.45,
+      "n_estimates": 11,
+      "sue_source": "nasdaq",
+      "raw": {
+        "sue": 0.000474,
+        "ear": 0.049202,
+        "rue": null,
+        "avol": 0.844307,
+        "nearness": 0.641309
+      },
+      "context": {
+        "close_pre": 316.37,
+        "cap_tier": "large",
+        "mktcap": 1510233340000.0,
+        "adv_usd": 8449877891.192627,
+        "next_earn_date": "2027-03-03",
+        "td_to_next_earn": 55
+      },
+      "flags": {
+        "gap_held": false,
+        "momentum_aligned": false,
+        "rue_missing": true
+      },
+      "excluded_reason": null,
+      "ranks": {
+        "sue": 39.7,
+        "ear": 75.4,
+        "rue": 50.0,
+        "avol": 49.9,
+        "anchor": 18.3
+      },
+      "composite": 49.8,
+      "rank_pool_n": 963
+    },
+    {
+      "ticker": "BIRK",
+      "name": "Birkenstock Holding plc",
+      "sector": "",
+      "report_date": "2026-12-10",
+      "time": "time-pre-market",
+      "reaction_day": "2026-12-10",
+      "side": "mixed",
+      "eps_actual": 0.6,
+      "eps_consensus": 0.51,
+      "n_estimates": 9,
+      "sue_source": "nasdaq",
+      "raw": {
+        "sue": 0.002769,
+        "ear": -0.201141,
+        "rue": null,
+        "avol": 2.476153,
+        "nearness": 0.640647
+      },
+      "context": {
+        "close_pre": 32.5,
+        "cap_tier": "mid",
+        "mktcap": 5366601700.0,
+        "adv_usd": 57639921.54331207,
+        "next_earn_date": "2027-02-11",
+        "td_to_next_earn": 42
+      },
+      "flags": {
+        "gap_held": null,
+        "momentum_aligned": null,
+        "rue_missing": true
+      },
+      "excluded_reason": "mixed",
+      "ranks": {
+        "sue": 80.8,
+        "ear": 1.4,
+        "rue": 50.0,
+        "avol": 99.9,
+        "anchor": 18.3
+      },
+      "composite": 47.4,
+      "rank_pool_n": 963
+    },
+    {
+      "ticker": "ADBE",
+      "name": "Adobe Inc.",
+      "sector": "",
+      "report_date": "2026-12-09",
+      "time": "time-after-hours",
+      "reaction_day": "2026-12-10",
+      "side": "long",
+      "eps_actual": 5.14,
+      "eps_consensus": 5.11,
+      "n_estimates": 12,
+      "sue_source": "nasdaq",
+      "raw": {
+        "sue": 0.000144,
+        "ear": 0.009714,
+        "rue": null,
+        "avol": 1.388326,
+        "nearness": 0.573737
+      },
+      "context": {
+        "close_pre": 208.1,
+        "cap_tier": "large",
+        "mktcap": 80992518000.0,
+        "adv_usd": 930371940.6539917,
+        "next_earn_date": "2027-03-11",
+        "td_to_next_earn": 61
+      },
+      "flags": {
+        "gap_held": true,
+        "momentum_aligned": false,
+        "rue_missing": true
+      },
+      "excluded_reason": null,
+      "ranks": {
+        "sue": 25.6,
+        "ear": 49.5,
+        "rue": 50.0,
+        "avol": 88.9,
+        "anchor": 13.0
+      },
+      "composite": 42.8,
+      "rank_pool_n": 963
+    },
     {
       "ticker": "AVAV",
       "name": "AeroVironment, Inc.",
@@ -1091,439 +1306,10 @@
       "ranks": {},
       "composite": null,
       "rank_pool_n": 0
-    },
-    {
-      "ticker": "SAIC",
-      "name": "Science Applications International Corporation",
-      "sector": "",
-      "report_date": "2026-12-03",
-      "time": "time-pre-market",
-      "reaction_day": "2026-12-03",
-      "side": "long",
-      "eps_actual": 3.07,
-      "eps_consensus": 2.33,
-      "n_estimates": 5,
-      "sue_source": "nasdaq",
-      "raw": {
-        "sue": 0.004933,
-        "ear": 0.127358,
-        "rue": null,
-        "avol": 1.450204,
-        "nearness": 0.96712
-      },
-      "context": {
-        "close_pre": 150.01,
-        "cap_tier": "mid",
-        "mktcap": 6285064200.0,
-        "adv_usd": 57146371.030426025,
-        "next_earn_date": null,
-        "td_to_next_earn": null
-      },
-      "flags": {
-        "gap_held": true,
-        "momentum_aligned": true,
-        "rue_missing": true
-      },
-      "excluded_reason": null,
-      "ranks": {
-        "sue": 90.5,
-        "ear": 95.6,
-        "rue": 50.0,
-        "avol": 91.6,
-        "anchor": 90.9
-      },
-      "composite": 88.2,
-      "rank_pool_n": 950
-    },
-    {
-      "ticker": "HRL",
-      "name": "Hormel Foods Corporation",
-      "sector": "",
-      "report_date": "2026-12-03",
-      "time": "time-pre-market",
-      "reaction_day": "2026-12-03",
-      "side": "short",
-      "eps_actual": 0.34,
-      "eps_consensus": 0.38,
-      "n_estimates": 5,
-      "sue_source": "nasdaq",
-      "raw": {
-        "sue": -0.001812,
-        "ear": -0.116428,
-        "rue": null,
-        "avol": 1.493113,
-        "nearness": 0.847908
-      },
-      "context": {
-        "close_pre": 22.07,
-        "cap_tier": "mid",
-        "mktcap": 12146242600.0,
-        "adv_usd": 106630312.00113297,
-        "next_earn_date": null,
-        "td_to_next_earn": null
-      },
-      "flags": {
-        "gap_held": true,
-        "momentum_aligned": true,
-        "rue_missing": true
-      },
-      "excluded_reason": null,
-      "ranks": {
-        "sue": 94.0,
-        "ear": 93.5,
-        "rue": 50.0,
-        "avol": 92.6,
-        "anchor": 45.3
-      },
-      "composite": 81.9,
-      "rank_pool_n": 950
-    },
-    {
-      "ticker": "SNOW",
-      "name": "Snowflake Inc.",
-      "sector": "",
-      "report_date": "2026-12-02",
-      "time": "time-after-hours",
-      "reaction_day": "2026-12-03",
-      "side": "short",
-      "eps_actual": -0.7,
-      "eps_consensus": -0.32,
-      "n_estimates": 11,
-      "sue_source": "nasdaq",
-      "raw": {
-        "sue": -0.001272,
-        "ear": -0.051111,
-        "rue": null,
-        "avol": 1.41732,
-        "nearness": 0.776862
-      },
-      "context": {
-        "close_pre": 298.75,
-        "cap_tier": "large",
-        "mktcap": 105399001000.0,
-        "adv_usd": 1311319317.1966553,
-        "next_earn_date": "2027-02-24",
-        "td_to_next_earn": 55
-      },
-      "flags": {
-        "gap_held": true,
-        "momentum_aligned": false,
-        "rue_missing": true
-      },
-      "excluded_reason": null,
-      "ranks": {
-        "sue": 92.7,
-        "ear": 83.1,
-        "rue": 50.0,
-        "avol": 90.8,
-        "anchor": 62.6
-      },
-      "composite": 80.8,
-      "rank_pool_n": 950
-    },
-    {
-      "ticker": "PVH",
-      "name": "PVH Corp.",
-      "sector": "",
-      "report_date": "2026-12-03",
-      "time": "time-pre-market",
-      "reaction_day": "2026-12-03",
-      "side": "long",
-      "eps_actual": 2.87,
-      "eps_consensus": 2.6,
-      "n_estimates": 3,
-      "sue_source": "nasdaq",
-      "raw": {
-        "sue": 0.00286,
-        "ear": 0.060167,
-        "rue": null,
-        "avol": 0.470308,
-        "nearness": 0.937733
-      },
-      "context": {
-        "close_pre": 94.39,
-        "cap_tier": "small",
-        "mktcap": 4354950100.0,
-        "adv_usd": 65045076.10397339,
-        "next_earn_date": null,
-        "td_to_next_earn": null
-      },
-      "flags": {
-        "gap_held": true,
-        "momentum_aligned": true,
-        "rue_missing": true
-      },
-      "excluded_reason": null,
-      "ranks": {
-        "sue": 81.4,
-        "ear": 80.7,
-        "rue": 50.0,
-        "avol": 13.7,
-        "anchor": 82.5
-      },
-      "composite": 68.1,
-      "rank_pool_n": 950
-    },
-    {
-      "ticker": "FIVE",
-      "name": "Five Below, Inc.",
-      "sector": "",
-      "report_date": "2026-12-02",
-      "time": "time-after-hours",
-      "reaction_day": "2026-12-03",
-      "side": "long",
-      "eps_actual": 1.55,
-      "eps_consensus": 1.18,
-      "n_estimates": 8,
-      "sue_source": "nasdaq",
-      "raw": {
-        "sue": 0.001785,
-        "ear": 0.031942,
-        "rue": null,
-        "avol": 1.17036,
-        "nearness": 0.785433
-      },
-      "context": {
-        "close_pre": 207.26,
-        "cap_tier": "mid",
-        "mktcap": 11410499600.0,
-        "adv_usd": 214955440.11993408,
-        "next_earn_date": "2027-03-17",
-        "td_to_next_earn": 70
-      },
-      "flags": {
-        "gap_held": false,
-        "momentum_aligned": true,
-        "rue_missing": true
-      },
-      "excluded_reason": null,
-      "ranks": {
-        "sue": 69.4,
-        "ear": 64.6,
-        "rue": 50.0,
-        "avol": 80.3,
-        "anchor": 39.2
-      },
-      "composite": 63.1,
-      "rank_pool_n": 950
-    },
-    {
-      "ticker": "BF-B",
-      "name": "Brown Forman Corporation",
-      "sector": "",
-      "report_date": "2026-12-03",
-      "time": "time-pre-market",
-      "reaction_day": "2026-12-03",
-      "side": "long",
-      "eps_actual": 0.48,
-      "eps_consensus": 0.46,
-      "n_estimates": 4,
-      "sue_source": "nasdaq",
-      "raw": {
-        "sue": 0.000687,
-        "ear": 0.016743,
-        "rue": null,
-        "avol": 0.858988,
-        "nearness": 0.920038
-      },
-      "context": {
-        "close_pre": 29.11,
-        "cap_tier": "mid",
-        "mktcap": 13687920600.0,
-        "adv_usd": 62620709.90200043,
-        "next_earn_date": null,
-        "td_to_next_earn": null
-      },
-      "flags": {
-        "gap_held": true,
-        "momentum_aligned": true,
-        "rue_missing": true
-      },
-      "excluded_reason": null,
-      "ranks": {
-        "sue": 48.0,
-        "ear": 54.5,
-        "rue": 50.0,
-        "avol": 51.4,
-        "anchor": 76.5
-      },
-      "composite": 54.9,
-      "rank_pool_n": 950
-    },
-    {
-      "ticker": "CRM",
-      "name": "Salesforce, Inc.",
-      "sector": "",
-      "report_date": "2026-12-02",
-      "time": "time-after-hours",
-      "reaction_day": "2026-12-03",
-      "side": "mixed",
-      "eps_actual": 3.08,
-      "eps_consensus": 2.41,
-      "n_estimates": 13,
-      "sue_source": "nasdaq",
-      "raw": {
-        "sue": 0.003483,
-        "ear": -0.049765,
-        "rue": null,
-        "avol": 1.140061,
-        "nearness": 0.718338
-      },
-      "context": {
-        "close_pre": 192.37,
-        "cap_tier": "large",
-        "mktcap": 158320509000.0,
-        "adv_usd": 1814421724.256897,
-        "next_earn_date": "2027-02-24",
-        "td_to_next_earn": 55
-      },
-      "flags": {
-        "gap_held": null,
-        "momentum_aligned": null,
-        "rue_missing": true
-      },
-      "excluded_reason": "mixed",
-      "ranks": {
-        "sue": 84.7,
-        "ear": 17.6,
-        "rue": 50.0,
-        "avol": 78.0,
-        "anchor": 27.8
-      },
-      "composite": 51.6,
-      "rank_pool_n": 950
-    },
-    {
-      "ticker": "KR",
-      "name": "Kroger Company (The)",
-      "sector": "",
-      "report_date": "2026-12-03",
-      "time": "time-pre-market",
-      "reaction_day": "2026-12-03",
-      "side": "long",
-      "eps_actual": 1.23,
-      "eps_consensus": 1.16,
-      "n_estimates": 9,
-      "sue_source": "nasdaq",
-      "raw": {
-        "sue": 0.001046,
-        "ear": 0.011667,
-        "rue": null,
-        "avol": 0.413992,
-        "nearness": 0.889653
-      },
-      "context": {
-        "close_pre": 66.94,
-        "cap_tier": "large",
-        "mktcap": 39534006000.0,
-        "adv_usd": 447774740.15426636,
-        "next_earn_date": null,
-        "td_to_next_earn": null
-      },
-      "flags": {
-        "gap_held": true,
-        "momentum_aligned": true,
-        "rue_missing": true
-      },
-      "excluded_reason": null,
-      "ranks": {
-        "sue": 57.0,
-        "ear": 51.4,
-        "rue": 50.0,
-        "avol": 10.5,
-        "anchor": 66.5
-      },
-      "composite": 49.1,
-      "rank_pool_n": 950
-    },
-    {
-      "ticker": "DG",
-      "name": "Dollar General Corporation",
-      "sector": "",
-      "report_date": "2026-12-03",
-      "time": "time-pre-market",
-      "reaction_day": "2026-12-03",
-      "side": "long",
-      "eps_actual": 1.49,
-      "eps_consensus": 1.41,
-      "n_estimates": 13,
-      "sue_source": "nasdaq",
-      "raw": {
-        "sue": 0.0006,
-        "ear": 0.004817,
-        "rue": null,
-        "avol": 0.864747,
-        "nearness": 0.855112
-      },
-      "context": {
-        "close_pre": 133.32,
-        "cap_tier": "large",
-        "mktcap": 29412630500.0,
-        "adv_usd": 282437393.93348694,
-        "next_earn_date": null,
-        "td_to_next_earn": null
-      },
-      "flags": {
-        "gap_held": true,
-        "momentum_aligned": true,
-        "rue_missing": true
-      },
-      "excluded_reason": "weak_reaction",
-      "ranks": {
-        "sue": 45.1,
-        "ear": 45.7,
-        "rue": 50.0,
-        "avol": 51.7,
-        "anchor": 56.7
-      },
-      "composite": 48.5,
-      "rank_pool_n": 950
     }
   ],
   "active_book": {
     "long": [
-      {
-        "ticker": "COST",
-        "report_date": "2026-09-24",
-        "reaction_day": "2026-09-25",
-        "side": "long",
-        "composite": 48.7,
-        "score_tercile": "mid",
-        "sue_source": "nasdaq",
-        "cap_tier": "large",
-        "backfilled": false,
-        "entry_date": "2026-09-28",
-        "entry_open": 924.39,
-        "entry_proxy": false,
-        "delisted": false,
-        "next_earn_date": "2026-12-10",
-        "horizons": {
-          "h5": {
-            "evaluated": true,
-            "exit_date": "2026-10-02",
-            "ret": -0.004,
-            "excess_ret": -0.0093
-          },
-          "h20": {
-            "evaluated": true,
-            "exit_date": "2026-10-23",
-            "ret": 0.0854,
-            "excess_ret": 0.0928
-          },
-          "h60": {
-            "evaluated": false
-          },
-          "next_earn": {
-            "evaluated": false
-          }
-        },
-        "active": true,
-        "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1697,
-          "excess_ret": 0.2231
-        }
-      },
       {
         "ticker": "CCL",
         "report_date": "2026-09-29",
@@ -1561,9 +1347,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1737,
-          "excess_ret": 0.2234
+          "last_close_date": "2026-12-10",
+          "ret": 0.1465,
+          "excess_ret": 0.224
         }
       },
       {
@@ -1603,9 +1389,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1415,
-          "excess_ret": -0.0919
+          "last_close_date": "2026-12-10",
+          "ret": -0.1539,
+          "excess_ret": -0.0763
         }
       },
       {
@@ -1645,9 +1431,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1929,
-          "excess_ret": 0.2442
+          "last_close_date": "2026-12-10",
+          "ret": 0.1392,
+          "excess_ret": 0.2183
         }
       },
       {
@@ -1687,9 +1473,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.3326,
-          "excess_ret": -0.2742
+          "last_close_date": "2026-12-10",
+          "ret": -0.359,
+          "excess_ret": -0.2731
         }
       },
       {
@@ -1729,9 +1515,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1549,
-          "excess_ret": 0.2132
+          "last_close_date": "2026-12-10",
+          "ret": 0.1376,
+          "excess_ret": 0.2235
         }
       },
       {
@@ -1748,7 +1534,7 @@
         "entry_open": 48.94,
         "entry_proxy": false,
         "delisted": false,
-        "next_earn_date": "2026-12-17",
+        "next_earn_date": "2027-01-07",
         "horizons": {
           "h5": {
             "evaluated": true,
@@ -1771,9 +1557,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0603,
-          "excess_ret": 0.1278
+          "last_close_date": "2026-12-10",
+          "ret": 0.0419,
+          "excess_ret": 0.1367
         }
       },
       {
@@ -1813,9 +1599,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0866,
-          "excess_ret": 0.1542
+          "last_close_date": "2026-12-10",
+          "ret": 0.0527,
+          "excess_ret": 0.1476
         }
       },
       {
@@ -1832,7 +1618,7 @@
         "entry_open": 116.82,
         "entry_proxy": false,
         "delisted": false,
-        "next_earn_date": "2027-01-07",
+        "next_earn_date": "2027-01-06",
         "horizons": {
           "h5": {
             "evaluated": true,
@@ -1855,9 +1641,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.2425,
-          "excess_ret": 0.3061
+          "last_close_date": "2026-12-10",
+          "ret": 0.2211,
+          "excess_ret": 0.3121
         }
       },
       {
@@ -1897,9 +1683,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.077,
-          "excess_ret": 0.1462
+          "last_close_date": "2026-12-10",
+          "ret": 0.059,
+          "excess_ret": 0.1554
         }
       },
       {
@@ -1939,9 +1725,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0095,
-          "excess_ret": 0.0487
+          "last_close_date": "2026-12-10",
+          "ret": -0.0429,
+          "excess_ret": 0.043
         }
       },
       {
@@ -1981,9 +1767,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0365,
-          "excess_ret": 0.0974
+          "last_close_date": "2026-12-10",
+          "ret": -0.0076,
+          "excess_ret": 0.0809
         }
       },
       {
@@ -2023,9 +1809,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1268,
-          "excess_ret": -0.0724
+          "last_close_date": "2026-12-10",
+          "ret": -0.1634,
+          "excess_ret": -0.0813
         }
       },
       {
@@ -2065,9 +1851,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0057,
-          "excess_ret": 0.0448
+          "last_close_date": "2026-12-10",
+          "ret": -0.0237,
+          "excess_ret": 0.0546
         }
       },
       {
@@ -2107,9 +1893,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1363,
-          "excess_ret": 0.1867
+          "last_close_date": "2026-12-10",
+          "ret": 0.1127,
+          "excess_ret": 0.191
         }
       },
       {
@@ -2149,9 +1935,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0468,
-          "excess_ret": 0.0036
+          "last_close_date": "2026-12-10",
+          "ret": -0.0804,
+          "excess_ret": -0.0021
         }
       },
       {
@@ -2191,9 +1977,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0805,
-          "excess_ret": -0.0261
+          "last_close_date": "2026-12-10",
+          "ret": -0.1148,
+          "excess_ret": -0.0327
         }
       },
       {
@@ -2233,9 +2019,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0591,
-          "excess_ret": -0.0047
+          "last_close_date": "2026-12-10",
+          "ret": -0.0876,
+          "excess_ret": -0.0054
         }
       },
       {
@@ -2275,9 +2061,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0495,
-          "excess_ret": 0.104
+          "last_close_date": "2026-12-10",
+          "ret": 0.0098,
+          "excess_ret": 0.092
         }
       },
       {
@@ -2317,9 +2103,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1033,
-          "excess_ret": -0.0407
+          "last_close_date": "2026-12-10",
+          "ret": -0.1174,
+          "excess_ret": -0.0274
         }
       },
       {
@@ -2359,9 +2145,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1637,
-          "excess_ret": -0.1061
+          "last_close_date": "2026-12-10",
+          "ret": -0.2076,
+          "excess_ret": -0.1224
         }
       },
       {
@@ -2401,9 +2187,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0487,
-          "excess_ret": 0.1113
+          "last_close_date": "2026-12-10",
+          "ret": 0.0263,
+          "excess_ret": 0.1164
         }
       },
       {
@@ -2443,9 +2229,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1429,
-          "excess_ret": -0.0803
+          "last_close_date": "2026-12-10",
+          "ret": -0.1593,
+          "excess_ret": -0.0693
         }
       },
       {
@@ -2485,9 +2271,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0553,
-          "excess_ret": 0.0073
+          "last_close_date": "2026-12-10",
+          "ret": -0.0853,
+          "excess_ret": 0.0048
         }
       },
       {
@@ -2527,9 +2313,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.093,
-          "excess_ret": -0.0304
+          "last_close_date": "2026-12-10",
+          "ret": -0.1251,
+          "excess_ret": -0.0351
         }
       },
       {
@@ -2569,9 +2355,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0225,
-          "excess_ret": 0.04
+          "last_close_date": "2026-12-10",
+          "ret": -0.0595,
+          "excess_ret": 0.0305
         }
       },
       {
@@ -2611,9 +2397,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1354,
-          "excess_ret": -0.0729
+          "last_close_date": "2026-12-10",
+          "ret": -0.1502,
+          "excess_ret": -0.0602
         }
       },
       {
@@ -2653,9 +2439,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1567,
-          "excess_ret": -0.1054
+          "last_close_date": "2026-12-10",
+          "ret": -0.1745,
+          "excess_ret": -0.0954
         }
       },
       {
@@ -2695,9 +2481,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0255,
-          "excess_ret": 0.0881
+          "last_close_date": "2026-12-10",
+          "ret": -0.0089,
+          "excess_ret": 0.0811
         }
       },
       {
@@ -2737,9 +2523,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1032,
-          "excess_ret": -0.0519
+          "last_close_date": "2026-12-10",
+          "ret": -0.133,
+          "excess_ret": -0.0538
         }
       },
       {
@@ -2779,9 +2565,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0609,
-          "excess_ret": 0.0017
+          "last_close_date": "2026-12-10",
+          "ret": -0.0979,
+          "excess_ret": -0.0079
         }
       },
       {
@@ -2821,9 +2607,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0901,
-          "excess_ret": 0.1526
+          "last_close_date": "2026-12-10",
+          "ret": 0.064,
+          "excess_ret": 0.154
         }
       },
       {
@@ -2863,9 +2649,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0962,
-          "excess_ret": -0.0337
+          "last_close_date": "2026-12-10",
+          "ret": -0.1295,
+          "excess_ret": -0.0395
         }
       },
       {
@@ -2905,9 +2691,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1205,
-          "excess_ret": 0.1831
+          "last_close_date": "2026-12-10",
+          "ret": 0.0724,
+          "excess_ret": 0.1625
         }
       },
       {
@@ -2947,9 +2733,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1226,
-          "excess_ret": 0.1851
+          "last_close_date": "2026-12-10",
+          "ret": 0.0965,
+          "excess_ret": 0.1866
         }
       },
       {
@@ -2989,9 +2775,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.065,
-          "excess_ret": 0.1276
+          "last_close_date": "2026-12-10",
+          "ret": 0.0684,
+          "excess_ret": 0.1585
         }
       },
       {
@@ -3031,9 +2817,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0537,
-          "excess_ret": -0.0024
+          "last_close_date": "2026-12-10",
+          "ret": -0.0736,
+          "excess_ret": 0.0055
         }
       },
       {
@@ -3073,9 +2859,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1052,
-          "excess_ret": -0.0539
+          "last_close_date": "2026-12-10",
+          "ret": -0.0972,
+          "excess_ret": -0.0181
         }
       },
       {
@@ -3115,9 +2901,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0314,
-          "excess_ret": 0.0199
+          "last_close_date": "2026-12-10",
+          "ret": -0.0683,
+          "excess_ret": 0.0109
         }
       },
       {
@@ -3157,9 +2943,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1921,
-          "excess_ret": 0.2384
+          "last_close_date": "2026-12-10",
+          "ret": 0.1761,
+          "excess_ret": 0.2504
         }
       },
       {
@@ -3199,9 +2985,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0413,
-          "excess_ret": 0.005
+          "last_close_date": "2026-12-10",
+          "ret": -0.0532,
+          "excess_ret": 0.0211
         }
       },
       {
@@ -3241,9 +3027,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0361,
-          "excess_ret": 0.0103
+          "last_close_date": "2026-12-10",
+          "ret": -0.065,
+          "excess_ret": 0.0093
         }
       },
       {
@@ -3283,9 +3069,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0135,
-          "excess_ret": 0.0379
+          "last_close_date": "2026-12-10",
+          "ret": -0.0498,
+          "excess_ret": 0.0293
         }
       },
       {
@@ -3325,9 +3111,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0291,
-          "excess_ret": 0.0173
+          "last_close_date": "2026-12-10",
+          "ret": -0.049,
+          "excess_ret": 0.0253
         }
       },
       {
@@ -3367,9 +3153,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1356,
-          "excess_ret": 0.1819
+          "last_close_date": "2026-12-10",
+          "ret": 0.1147,
+          "excess_ret": 0.189
         }
       },
       {
@@ -3409,9 +3195,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0446,
-          "excess_ret": 0.091
+          "last_close_date": "2026-12-10",
+          "ret": -0.0017,
+          "excess_ret": 0.0726
         }
       },
       {
@@ -3451,9 +3237,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0322,
-          "excess_ret": 0.0785
+          "last_close_date": "2026-12-10",
+          "ret": -0.0074,
+          "excess_ret": 0.0669
         }
       },
       {
@@ -3493,9 +3279,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0078,
-          "excess_ret": 0.0385
+          "last_close_date": "2026-12-10",
+          "ret": -0.0346,
+          "excess_ret": 0.0397
         }
       },
       {
@@ -3535,9 +3321,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1221,
-          "excess_ret": -0.0758
+          "last_close_date": "2026-12-10",
+          "ret": -0.1511,
+          "excess_ret": -0.0768
         }
       },
       {
@@ -3577,9 +3363,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0692,
-          "excess_ret": 0.1155
+          "last_close_date": "2026-12-10",
+          "ret": -0.0403,
+          "excess_ret": 0.034
         }
       },
       {
@@ -3619,9 +3405,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0238,
-          "excess_ret": 0.0751
+          "last_close_date": "2026-12-10",
+          "ret": -0.016,
+          "excess_ret": 0.0632
         }
       },
       {
@@ -3661,9 +3447,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0547,
-          "excess_ret": 0.101
+          "last_close_date": "2026-12-10",
+          "ret": 0.0228,
+          "excess_ret": 0.0971
         }
       },
       {
@@ -3703,9 +3489,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0178,
-          "excess_ret": 0.0641
+          "last_close_date": "2026-12-10",
+          "ret": -0.0377,
+          "excess_ret": 0.0366
         }
       },
       {
@@ -3745,9 +3531,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.2092,
-          "excess_ret": 0.2555
+          "last_close_date": "2026-12-10",
+          "ret": 0.1696,
+          "excess_ret": 0.2439
         }
       },
       {
@@ -3787,9 +3573,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1248,
-          "excess_ret": -0.0717
+          "last_close_date": "2026-12-10",
+          "ret": -0.1494,
+          "excess_ret": -0.0686
         }
       },
       {
@@ -3829,9 +3615,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1264,
-          "excess_ret": 0.1727
+          "last_close_date": "2026-12-10",
+          "ret": 0.1098,
+          "excess_ret": 0.1841
         }
       },
       {
@@ -3871,9 +3657,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.119,
-          "excess_ret": -0.0726
+          "last_close_date": "2026-12-10",
+          "ret": -0.1565,
+          "excess_ret": -0.0822
         }
       },
       {
@@ -3913,9 +3699,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0925,
-          "excess_ret": 0.1388
+          "last_close_date": "2026-12-10",
+          "ret": 0.0523,
+          "excess_ret": 0.1266
         }
       },
       {
@@ -3955,9 +3741,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0644,
-          "excess_ret": 0.1107
+          "last_close_date": "2026-12-10",
+          "ret": 0.0585,
+          "excess_ret": 0.1328
         }
       },
       {
@@ -3997,9 +3783,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1291,
-          "excess_ret": 0.1755
+          "last_close_date": "2026-12-10",
+          "ret": 0.0922,
+          "excess_ret": 0.1665
         }
       },
       {
@@ -4039,9 +3825,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0192,
-          "excess_ret": 0.0271
+          "last_close_date": "2026-12-10",
+          "ret": -0.0444,
+          "excess_ret": 0.0299
         }
       },
       {
@@ -4081,9 +3867,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1579,
-          "excess_ret": 0.211
+          "last_close_date": "2026-12-10",
+          "ret": 0.1219,
+          "excess_ret": 0.2027
         }
       },
       {
@@ -4123,9 +3909,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0764,
-          "excess_ret": 0.1227
+          "last_close_date": "2026-12-10",
+          "ret": 0.0593,
+          "excess_ret": 0.1336
         }
       },
       {
@@ -4165,9 +3951,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1245,
-          "excess_ret": 0.1709
+          "last_close_date": "2026-12-10",
+          "ret": 0.1077,
+          "excess_ret": 0.182
         }
       },
       {
@@ -4207,9 +3993,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.085,
-          "excess_ret": 0.1313
+          "last_close_date": "2026-12-10",
+          "ret": 0.0213,
+          "excess_ret": 0.0956
         }
       },
       {
@@ -4249,9 +4035,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1916,
-          "excess_ret": -0.1385
+          "last_close_date": "2026-12-10",
+          "ret": -0.2257,
+          "excess_ret": -0.1449
         }
       },
       {
@@ -4291,9 +4077,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0963,
-          "excess_ret": -0.0432
+          "last_close_date": "2026-12-10",
+          "ret": -0.1377,
+          "excess_ret": -0.0569
         }
       },
       {
@@ -4333,9 +4119,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0994,
-          "excess_ret": 0.1457
+          "last_close_date": "2026-12-10",
+          "ret": 0.074,
+          "excess_ret": 0.1483
         }
       },
       {
@@ -4375,9 +4161,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0098,
-          "excess_ret": 0.0561
+          "last_close_date": "2026-12-10",
+          "ret": -0.004,
+          "excess_ret": 0.0703
         }
       },
       {
@@ -4417,9 +4203,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0125,
-          "excess_ret": 0.0339
+          "last_close_date": "2026-12-10",
+          "ret": -0.041,
+          "excess_ret": 0.0333
         }
       },
       {
@@ -4459,9 +4245,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1032,
-          "excess_ret": -0.0502
+          "last_close_date": "2026-12-10",
+          "ret": -0.1172,
+          "excess_ret": -0.0364
         }
       },
       {
@@ -4501,9 +4287,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0711,
-          "excess_ret": -0.018
+          "last_close_date": "2026-12-10",
+          "ret": -0.1097,
+          "excess_ret": -0.0289
         }
       },
       {
@@ -4543,9 +4329,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0657,
-          "excess_ret": 0.1273
+          "last_close_date": "2026-12-10",
+          "ret": 0.0499,
+          "excess_ret": 0.139
         }
       },
       {
@@ -4585,9 +4371,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0227,
-          "excess_ret": 0.0843
+          "last_close_date": "2026-12-10",
+          "ret": -0.0041,
+          "excess_ret": 0.085
         }
       },
       {
@@ -4627,9 +4413,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.014,
-          "excess_ret": 0.0476
+          "last_close_date": "2026-12-10",
+          "ret": -0.0632,
+          "excess_ret": 0.0259
         }
       },
       {
@@ -4669,9 +4455,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0747,
-          "excess_ret": 0.1363
+          "last_close_date": "2026-12-10",
+          "ret": 0.0574,
+          "excess_ret": 0.1465
         }
       },
       {
@@ -4711,9 +4497,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0144,
-          "excess_ret": 0.076
+          "last_close_date": "2026-12-10",
+          "ret": -0.0277,
+          "excess_ret": 0.0614
         }
       },
       {
@@ -4753,9 +4539,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0037,
-          "excess_ret": 0.0542
+          "last_close_date": "2026-12-10",
+          "ret": -0.0163,
+          "excess_ret": 0.0693
         }
       },
       {
@@ -4795,9 +4581,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0188,
-          "excess_ret": 0.0768
+          "last_close_date": "2026-12-10",
+          "ret": 0.0019,
+          "excess_ret": 0.0875
         }
       },
       {
@@ -4837,9 +4623,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0169,
-          "excess_ret": 0.0411
+          "last_close_date": "2026-12-10",
+          "ret": -0.0256,
+          "excess_ret": 0.06
         }
       },
       {
@@ -4879,9 +4665,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0057,
-          "excess_ret": 0.0559
+          "last_close_date": "2026-12-10",
+          "ret": -0.0195,
+          "excess_ret": 0.0696
         }
       },
       {
@@ -4921,9 +4707,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1263,
-          "excess_ret": 0.1843
+          "last_close_date": "2026-12-10",
+          "ret": 0.079,
+          "excess_ret": 0.1646
         }
       },
       {
@@ -4963,9 +4749,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0258,
-          "excess_ret": 0.0838
+          "last_close_date": "2026-12-10",
+          "ret": 0.0257,
+          "excess_ret": 0.1113
         }
       },
       {
@@ -5005,9 +4791,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1831,
-          "excess_ret": -0.1215
+          "last_close_date": "2026-12-10",
+          "ret": -0.2215,
+          "excess_ret": -0.1324
         }
       },
       {
@@ -5047,9 +4833,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.3876,
-          "excess_ret": -0.326
+          "last_close_date": "2026-12-10",
+          "ret": -0.4342,
+          "excess_ret": -0.3451
         }
       },
       {
@@ -5089,9 +4875,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1251,
-          "excess_ret": -0.0636
+          "last_close_date": "2026-12-10",
+          "ret": -0.1605,
+          "excess_ret": -0.0714
         }
       },
       {
@@ -5131,9 +4917,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0766,
-          "excess_ret": -0.015
+          "last_close_date": "2026-12-10",
+          "ret": -0.1237,
+          "excess_ret": -0.0347
         }
       },
       {
@@ -5173,9 +4959,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0909,
-          "excess_ret": 0.1488
+          "last_close_date": "2026-12-10",
+          "ret": 0.0561,
+          "excess_ret": 0.1417
         }
       },
       {
@@ -5215,9 +5001,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.124,
-          "excess_ret": 0.1856
+          "last_close_date": "2026-12-10",
+          "ret": 0.087,
+          "excess_ret": 0.1761
         }
       },
       {
@@ -5257,9 +5043,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0348,
-          "excess_ret": 0.0928
+          "last_close_date": "2026-12-10",
+          "ret": -0.0072,
+          "excess_ret": 0.0784
         }
       },
       {
@@ -5299,9 +5085,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.026,
-          "excess_ret": 0.0876
+          "last_close_date": "2026-12-10",
+          "ret": -0.0146,
+          "excess_ret": 0.0745
         }
       },
       {
@@ -5341,9 +5127,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1378,
-          "excess_ret": 0.1994
+          "last_close_date": "2026-12-10",
+          "ret": 0.1044,
+          "excess_ret": 0.1935
         }
       },
       {
@@ -5383,9 +5169,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.195,
-          "excess_ret": -0.1335
+          "last_close_date": "2026-12-10",
+          "ret": -0.2361,
+          "excess_ret": -0.147
         }
       },
       {
@@ -5425,9 +5211,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.2414,
-          "excess_ret": 0.3029
+          "last_close_date": "2026-12-10",
+          "ret": 0.222,
+          "excess_ret": 0.3111
         }
       },
       {
@@ -5467,9 +5253,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0798,
-          "excess_ret": 0.1414
+          "last_close_date": "2026-12-10",
+          "ret": 0.0364,
+          "excess_ret": 0.1255
         }
       },
       {
@@ -5509,9 +5295,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0005,
-          "excess_ret": 0.0405
+          "last_close_date": "2026-12-10",
+          "ret": -0.0224,
+          "excess_ret": 0.0467
         }
       },
       {
@@ -5551,9 +5337,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0484,
-          "excess_ret": 0.1064
+          "last_close_date": "2026-12-10",
+          "ret": 0.0123,
+          "excess_ret": 0.0979
         }
       },
       {
@@ -5593,9 +5379,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0512,
-          "excess_ret": 0.0068
+          "last_close_date": "2026-12-10",
+          "ret": -0.101,
+          "excess_ret": -0.0154
         }
       },
       {
@@ -5635,9 +5421,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0165,
-          "excess_ret": 0.0245
+          "last_close_date": "2026-12-10",
+          "ret": -0.0306,
+          "excess_ret": 0.0385
         }
       },
       {
@@ -5677,9 +5463,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1276,
-          "excess_ret": -0.0866
+          "last_close_date": "2026-12-10",
+          "ret": -0.1698,
+          "excess_ret": -0.1007
         }
       },
       {
@@ -5719,9 +5505,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0004,
-          "excess_ret": 0.0414
+          "last_close_date": "2026-12-10",
+          "ret": -0.0037,
+          "excess_ret": 0.0654
         }
       },
       {
@@ -5761,9 +5547,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0421,
-          "excess_ret": 0.0831
+          "last_close_date": "2026-12-10",
+          "ret": 0.0231,
+          "excess_ret": 0.0922
         }
       },
       {
@@ -5803,9 +5589,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0211,
-          "excess_ret": 0.0198
+          "last_close_date": "2026-12-10",
+          "ret": -0.057,
+          "excess_ret": 0.0121
         }
       },
       {
@@ -5845,9 +5631,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1077,
-          "excess_ret": -0.0497
+          "last_close_date": "2026-12-10",
+          "ret": -0.1862,
+          "excess_ret": -0.1006
         }
       },
       {
@@ -5887,9 +5673,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0412,
-          "excess_ret": 0.0168
+          "last_close_date": "2026-12-10",
+          "ret": -0.0806,
+          "excess_ret": 0.005
         }
       },
       {
@@ -5929,9 +5715,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0619,
-          "excess_ret": -0.0209
+          "last_close_date": "2026-12-10",
+          "ret": -0.0708,
+          "excess_ret": -0.0017
         }
       },
       {
@@ -5971,9 +5757,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0033,
-          "excess_ret": 0.0376
+          "last_close_date": "2026-12-10",
+          "ret": -0.0265,
+          "excess_ret": 0.0426
         }
       },
       {
@@ -6013,9 +5799,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.2121,
-          "excess_ret": -0.1541
+          "last_close_date": "2026-12-10",
+          "ret": -0.2674,
+          "excess_ret": -0.1818
         }
       },
       {
@@ -6055,9 +5841,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0858,
-          "excess_ret": 0.1267
+          "last_close_date": "2026-12-10",
+          "ret": 0.0247,
+          "excess_ret": 0.0938
         }
       },
       {
@@ -6097,9 +5883,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0335,
-          "excess_ret": 0.0915
+          "last_close_date": "2026-12-10",
+          "ret": -0.0124,
+          "excess_ret": 0.0732
         }
       },
       {
@@ -6139,9 +5925,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0568,
-          "excess_ret": 0.1148
+          "last_close_date": "2026-12-10",
+          "ret": 0.0215,
+          "excess_ret": 0.1071
         }
       },
       {
@@ -6181,9 +5967,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1412,
-          "excess_ret": 0.1821
+          "last_close_date": "2026-12-10",
+          "ret": 0.1122,
+          "excess_ret": 0.1813
         }
       },
       {
@@ -6223,9 +6009,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1454,
-          "excess_ret": 0.2034
+          "last_close_date": "2026-12-10",
+          "ret": 0.0913,
+          "excess_ret": 0.1769
         }
       },
       {
@@ -6265,9 +6051,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.022,
-          "excess_ret": 0.019
+          "last_close_date": "2026-12-10",
+          "ret": -0.0649,
+          "excess_ret": 0.0042
         }
       },
       {
@@ -6307,9 +6093,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0131,
-          "excess_ret": 0.0448
+          "last_close_date": "2026-12-10",
+          "ret": -0.059,
+          "excess_ret": 0.0266
         }
       },
       {
@@ -6349,9 +6135,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0829,
-          "excess_ret": -0.0249
+          "last_close_date": "2026-12-10",
+          "ret": -0.1325,
+          "excess_ret": -0.0469
         }
       },
       {
@@ -6391,9 +6177,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1219,
-          "excess_ret": 0.1799
+          "last_close_date": "2026-12-10",
+          "ret": 0.0596,
+          "excess_ret": 0.1452
         }
       },
       {
@@ -6433,9 +6219,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0917,
-          "excess_ret": -0.0337
+          "last_close_date": "2026-12-10",
+          "ret": -0.1312,
+          "excess_ret": -0.0456
         }
       },
       {
@@ -6475,9 +6261,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0999,
-          "excess_ret": -0.0589
+          "last_close_date": "2026-12-10",
+          "ret": -0.146,
+          "excess_ret": -0.0769
         }
       },
       {
@@ -6517,9 +6303,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0086,
-          "excess_ret": 0.0494
+          "last_close_date": "2026-12-10",
+          "ret": -0.0574,
+          "excess_ret": 0.0282
         }
       },
       {
@@ -6559,9 +6345,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0855,
-          "excess_ret": 0.1435
+          "last_close_date": "2026-12-10",
+          "ret": 0.0622,
+          "excess_ret": 0.1478
         }
       },
       {
@@ -6601,9 +6387,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0029,
-          "excess_ret": 0.0439
+          "last_close_date": "2026-12-10",
+          "ret": -0.0191,
+          "excess_ret": 0.05
         }
       },
       {
@@ -6643,9 +6429,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0747,
-          "excess_ret": 0.1157
+          "last_close_date": "2026-12-10",
+          "ret": 0.0485,
+          "excess_ret": 0.1176
         }
       },
       {
@@ -6685,9 +6471,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0827,
-          "excess_ret": -0.0418
+          "last_close_date": "2026-12-10",
+          "ret": -0.0778,
+          "excess_ret": -0.0087
         }
       },
       {
@@ -6727,9 +6513,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0704,
-          "excess_ret": -0.0125
+          "last_close_date": "2026-12-10",
+          "ret": -0.092,
+          "excess_ret": -0.0064
         }
       },
       {
@@ -6769,9 +6555,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.016,
-          "excess_ret": 0.0569
+          "last_close_date": "2026-12-10",
+          "ret": 0.0191,
+          "excess_ret": 0.0882
         }
       },
       {
@@ -6811,9 +6597,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1039,
-          "excess_ret": -0.046
+          "last_close_date": "2026-12-10",
+          "ret": -0.117,
+          "excess_ret": -0.0314
         }
       },
       {
@@ -6853,8 +6639,8 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0173,
+          "last_close_date": "2026-12-10",
+          "ret": -0.0454,
           "excess_ret": 0.0237
         }
       },
@@ -6895,9 +6681,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1305,
-          "excess_ret": 0.1885
+          "last_close_date": "2026-12-10",
+          "ret": 0.0978,
+          "excess_ret": 0.1834
         }
       },
       {
@@ -6937,9 +6723,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0031,
-          "excess_ret": 0.0441
+          "last_close_date": "2026-12-10",
+          "ret": -0.0136,
+          "excess_ret": 0.0555
         }
       },
       {
@@ -6979,9 +6765,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1049,
-          "excess_ret": 0.1459
+          "last_close_date": "2026-12-10",
+          "ret": 0.0951,
+          "excess_ret": 0.1642
         }
       },
       {
@@ -7021,9 +6807,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0666,
-          "excess_ret": 0.1246
+          "last_close_date": "2026-12-10",
+          "ret": 0.0147,
+          "excess_ret": 0.1003
         }
       },
       {
@@ -7063,9 +6849,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.2224,
-          "excess_ret": -0.1644
+          "last_close_date": "2026-12-10",
+          "ret": -0.2837,
+          "excess_ret": -0.1981
         }
       },
       {
@@ -7105,9 +6891,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1136,
-          "excess_ret": 0.1715
+          "last_close_date": "2026-12-10",
+          "ret": 0.0593,
+          "excess_ret": 0.1449
         }
       },
       {
@@ -7147,9 +6933,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0728,
-          "excess_ret": -0.0319
+          "last_close_date": "2026-12-10",
+          "ret": -0.1057,
+          "excess_ret": -0.0366
         }
       },
       {
@@ -7189,9 +6975,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0309,
-          "excess_ret": 0.0718
+          "last_close_date": "2026-12-10",
+          "ret": 0.0011,
+          "excess_ret": 0.0702
         }
       },
       {
@@ -7231,9 +7017,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0749,
-          "excess_ret": 0.1159
+          "last_close_date": "2026-12-10",
+          "ret": 0.0252,
+          "excess_ret": 0.0943
         }
       },
       {
@@ -7273,9 +7059,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.2433,
-          "excess_ret": 0.2843
+          "last_close_date": "2026-12-10",
+          "ret": 0.1806,
+          "excess_ret": 0.2497
         }
       },
       {
@@ -7315,9 +7101,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0277,
-          "excess_ret": 0.0641
+          "last_close_date": "2026-12-10",
+          "ret": 0.0092,
+          "excess_ret": 0.0738
         }
       },
       {
@@ -7357,9 +7143,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0144,
-          "excess_ret": 0.0554
+          "last_close_date": "2026-12-10",
+          "ret": -0.013,
+          "excess_ret": 0.0561
         }
       },
       {
@@ -7399,9 +7185,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1988,
-          "excess_ret": 0.2351
+          "last_close_date": "2026-12-10",
+          "ret": 0.187,
+          "excess_ret": 0.2517
         }
       },
       {
@@ -7441,9 +7227,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0007,
-          "excess_ret": 0.0403
+          "last_close_date": "2026-12-10",
+          "ret": -0.0505,
+          "excess_ret": 0.0186
         }
       },
       {
@@ -7483,9 +7269,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0945,
-          "excess_ret": -0.0536
+          "last_close_date": "2026-12-10",
+          "ret": -0.155,
+          "excess_ret": -0.0859
         }
       },
       {
@@ -7525,9 +7311,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0103,
-          "excess_ret": 0.0307
+          "last_close_date": "2026-12-10",
+          "ret": -0.0317,
+          "excess_ret": 0.0374
         }
       },
       {
@@ -7567,9 +7353,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
+          "last_close_date": "2026-12-10",
           "ret": 0.0039,
-          "excess_ret": 0.0449
+          "excess_ret": 0.073
         }
       },
       {
@@ -7609,9 +7395,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1696,
-          "excess_ret": -0.1286
+          "last_close_date": "2026-12-10",
+          "ret": -0.1912,
+          "excess_ret": -0.1221
         }
       },
       {
@@ -7651,9 +7437,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0622,
-          "excess_ret": 0.0986
+          "last_close_date": "2026-12-10",
+          "ret": 0.0341,
+          "excess_ret": 0.0987
         }
       },
       {
@@ -7693,9 +7479,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0318,
-          "excess_ret": 0.0728
+          "last_close_date": "2026-12-10",
+          "ret": 0.0128,
+          "excess_ret": 0.0819
         }
       },
       {
@@ -7735,9 +7521,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0384,
-          "excess_ret": 0.0748
+          "last_close_date": "2026-12-10",
+          "ret": 0.0237,
+          "excess_ret": 0.0883
         }
       },
       {
@@ -7777,9 +7563,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0061,
-          "excess_ret": 0.0425
+          "last_close_date": "2026-12-10",
+          "ret": -0.0152,
+          "excess_ret": 0.0494
         }
       },
       {
@@ -7819,9 +7605,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0524,
-          "excess_ret": -0.0161
+          "last_close_date": "2026-12-10",
+          "ret": -0.1011,
+          "excess_ret": -0.0365
         }
       },
       {
@@ -7861,9 +7647,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.078,
-          "excess_ret": -0.037
+          "last_close_date": "2026-12-10",
+          "ret": -0.066,
+          "excess_ret": 0.0031
         }
       },
       {
@@ -7903,9 +7689,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0354,
-          "excess_ret": 0.0055
+          "last_close_date": "2026-12-10",
+          "ret": -0.0577,
+          "excess_ret": 0.0114
         }
       },
       {
@@ -7945,9 +7731,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0612,
-          "excess_ret": -0.0249
+          "last_close_date": "2026-12-10",
+          "ret": -0.0827,
+          "excess_ret": -0.0181
         }
       },
       {
@@ -7987,9 +7773,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0842,
-          "excess_ret": 0.1206
+          "last_close_date": "2026-12-10",
+          "ret": 0.0645,
+          "excess_ret": 0.1291
         }
       },
       {
@@ -8029,9 +7815,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0062,
-          "excess_ret": 0.0471
+          "last_close_date": "2026-12-10",
+          "ret": -0.0479,
+          "excess_ret": 0.0212
         }
       },
       {
@@ -8071,9 +7857,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0338,
-          "excess_ret": 0.0072
+          "last_close_date": "2026-12-10",
+          "ret": -0.1175,
+          "excess_ret": -0.0484
         }
       },
       {
@@ -8113,9 +7899,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0062,
-          "excess_ret": 0.0302
+          "last_close_date": "2026-12-10",
+          "ret": -0.015,
+          "excess_ret": 0.0497
         }
       },
       {
@@ -8155,9 +7941,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1589,
-          "excess_ret": 0.1999
+          "last_close_date": "2026-12-10",
+          "ret": 0.1464,
+          "excess_ret": 0.2155
         }
       },
       {
@@ -8197,9 +7983,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0007,
-          "excess_ret": 0.0417
+          "last_close_date": "2026-12-10",
+          "ret": -0.0605,
+          "excess_ret": 0.0086
         }
       },
       {
@@ -8239,9 +8025,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1411,
-          "excess_ret": -0.1047
+          "last_close_date": "2026-12-10",
+          "ret": -0.163,
+          "excess_ret": -0.0983
         }
       },
       {
@@ -8281,9 +8067,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0101,
-          "excess_ret": 0.0465
+          "last_close_date": "2026-12-10",
+          "ret": -0.0027,
+          "excess_ret": 0.0619
         }
       },
       {
@@ -8323,9 +8109,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0814,
-          "excess_ret": 0.1224
+          "last_close_date": "2026-12-10",
+          "ret": 0.0524,
+          "excess_ret": 0.1215
         }
       },
       {
@@ -8365,9 +8151,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0285,
-          "excess_ret": 0.0125
+          "last_close_date": "2026-12-10",
+          "ret": -0.024,
+          "excess_ret": 0.0451
         }
       },
       {
@@ -8407,9 +8193,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1094,
-          "excess_ret": 0.1458
+          "last_close_date": "2026-12-10",
+          "ret": 0.1003,
+          "excess_ret": 0.1649
         }
       },
       {
@@ -8449,9 +8235,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1573,
-          "excess_ret": 0.1983
+          "last_close_date": "2026-12-10",
+          "ret": 0.102,
+          "excess_ret": 0.1711
         }
       },
       {
@@ -8491,9 +8277,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1045,
-          "excess_ret": 0.1454
+          "last_close_date": "2026-12-10",
+          "ret": 0.0865,
+          "excess_ret": 0.1556
         }
       },
       {
@@ -8533,9 +8319,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.03,
-          "excess_ret": 0.011
+          "last_close_date": "2026-12-10",
+          "ret": -0.0457,
+          "excess_ret": 0.0234
         }
       },
       {
@@ -8575,9 +8361,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0411,
-          "excess_ret": -0.0048
+          "last_close_date": "2026-12-10",
+          "ret": -0.1045,
+          "excess_ret": -0.0399
         }
       },
       {
@@ -8617,9 +8403,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0836,
-          "excess_ret": 0.12
+          "last_close_date": "2026-12-10",
+          "ret": 0.0223,
+          "excess_ret": 0.0869
         }
       },
       {
@@ -8659,9 +8445,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0626,
-          "excess_ret": -0.0217
+          "last_close_date": "2026-12-10",
+          "ret": -0.0571,
+          "excess_ret": 0.012
         }
       },
       {
@@ -8701,9 +8487,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0506,
-          "excess_ret": 0.0916
+          "last_close_date": "2026-12-10",
+          "ret": 0.0215,
+          "excess_ret": 0.0906
         }
       },
       {
@@ -8743,9 +8529,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0148,
-          "excess_ret": 0.0262
+          "last_close_date": "2026-12-10",
+          "ret": -0.0412,
+          "excess_ret": 0.0279
         }
       },
       {
@@ -8785,9 +8571,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0106,
-          "excess_ret": 0.047
+          "last_close_date": "2026-12-10",
+          "ret": -0.001,
+          "excess_ret": 0.0636
         }
       },
       {
@@ -8827,9 +8613,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0533,
-          "excess_ret": 0.0943
+          "last_close_date": "2026-12-10",
+          "ret": 0.0325,
+          "excess_ret": 0.1016
         }
       },
       {
@@ -8869,9 +8655,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0196,
-          "excess_ret": 0.056
+          "last_close_date": "2026-12-10",
+          "ret": 0.0018,
+          "excess_ret": 0.0665
         }
       },
       {
@@ -8911,9 +8697,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0201,
-          "excess_ret": 0.0565
+          "last_close_date": "2026-12-10",
+          "ret": -0.0232,
+          "excess_ret": 0.0414
         }
       },
       {
@@ -8953,9 +8739,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0054,
-          "excess_ret": 0.0464
+          "last_close_date": "2026-12-10",
+          "ret": -0.0105,
+          "excess_ret": 0.0586
         }
       },
       {
@@ -8995,9 +8781,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0511,
-          "excess_ret": -0.0101
+          "last_close_date": "2026-12-10",
+          "ret": -0.0673,
+          "excess_ret": 0.0018
         }
       },
       {
@@ -9037,9 +8823,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0648,
-          "excess_ret": 0.1057
+          "last_close_date": "2026-12-10",
+          "ret": 0.0463,
+          "excess_ret": 0.1154
         }
       },
       {
@@ -9079,9 +8865,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0651,
-          "excess_ret": -0.0288
+          "last_close_date": "2026-12-10",
+          "ret": -0.1611,
+          "excess_ret": -0.0965
         }
       },
       {
@@ -9121,9 +8907,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1113,
-          "excess_ret": -0.0703
+          "last_close_date": "2026-12-10",
+          "ret": -0.1504,
+          "excess_ret": -0.0813
         }
       },
       {
@@ -9163,9 +8949,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0531,
-          "excess_ret": 0.0941
+          "last_close_date": "2026-12-10",
+          "ret": -0.0155,
+          "excess_ret": 0.0536
         }
       },
       {
@@ -9205,9 +8991,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1522,
-          "excess_ret": -0.1158
+          "last_close_date": "2026-12-10",
+          "ret": -0.1365,
+          "excess_ret": -0.0719
         }
       },
       {
@@ -9247,9 +9033,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1824,
-          "excess_ret": 0.2187
+          "last_close_date": "2026-12-10",
+          "ret": 0.1395,
+          "excess_ret": 0.2041
         }
       },
       {
@@ -9289,9 +9075,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0199,
-          "excess_ret": 0.0563
+          "last_close_date": "2026-12-10",
+          "ret": 0.0082,
+          "excess_ret": 0.0728
         }
       },
       {
@@ -9331,9 +9117,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1201,
-          "excess_ret": 0.1565
+          "last_close_date": "2026-12-10",
+          "ret": 0.0846,
+          "excess_ret": 0.1492
         }
       },
       {
@@ -9373,9 +9159,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0343,
-          "excess_ret": 0.0066
+          "last_close_date": "2026-12-10",
+          "ret": -0.0848,
+          "excess_ret": -0.0157
         }
       },
       {
@@ -9415,9 +9201,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1347,
-          "excess_ret": 0.1757
+          "last_close_date": "2026-12-10",
+          "ret": 0.1316,
+          "excess_ret": 0.2007
         }
       },
       {
@@ -9457,9 +9243,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0025,
-          "excess_ret": 0.0385
+          "last_close_date": "2026-12-10",
+          "ret": -0.0257,
+          "excess_ret": 0.0434
         }
       },
       {
@@ -9499,9 +9285,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0428,
-          "excess_ret": 0.0838
+          "last_close_date": "2026-12-10",
+          "ret": 0.0449,
+          "excess_ret": 0.114
         }
       },
       {
@@ -9541,9 +9327,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0367,
-          "excess_ret": 0.0043
+          "last_close_date": "2026-12-10",
+          "ret": -0.0746,
+          "excess_ret": -0.0055
         }
       },
       {
@@ -9583,9 +9369,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.056,
-          "excess_ret": -0.015
+          "last_close_date": "2026-12-10",
+          "ret": -0.0728,
+          "excess_ret": -0.0037
         }
       },
       {
@@ -9625,9 +9411,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0492,
-          "excess_ret": 0.0856
+          "last_close_date": "2026-12-10",
+          "ret": 0.0245,
+          "excess_ret": 0.0891
         }
       },
       {
@@ -9667,9 +9453,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0868,
-          "excess_ret": -0.0459
+          "last_close_date": "2026-12-10",
+          "ret": -0.1521,
+          "excess_ret": -0.083
         }
       },
       {
@@ -9709,9 +9495,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0219,
-          "excess_ret": 0.0629
+          "last_close_date": "2026-12-10",
+          "ret": 0.0167,
+          "excess_ret": 0.0858
         }
       },
       {
@@ -9751,9 +9537,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.14,
-          "excess_ret": -0.099
+          "last_close_date": "2026-12-10",
+          "ret": -0.129,
+          "excess_ret": -0.0599
         }
       },
       {
@@ -9793,9 +9579,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0034,
-          "excess_ret": 0.0398
+          "last_close_date": "2026-12-10",
+          "ret": -0.0311,
+          "excess_ret": 0.0335
         }
       },
       {
@@ -9835,9 +9621,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0039,
-          "excess_ret": 0.0371
+          "last_close_date": "2026-12-10",
+          "ret": -0.0214,
+          "excess_ret": 0.0477
         }
       },
       {
@@ -9877,9 +9663,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1063,
-          "excess_ret": 0.1472
+          "last_close_date": "2026-12-10",
+          "ret": 0.0324,
+          "excess_ret": 0.1015
         }
       },
       {
@@ -9919,9 +9705,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.004,
-          "excess_ret": 0.0404
+          "last_close_date": "2026-12-10",
+          "ret": 0.0092,
+          "excess_ret": 0.0738
         }
       },
       {
@@ -9961,9 +9747,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1418,
-          "excess_ret": 0.1782
+          "last_close_date": "2026-12-10",
+          "ret": 0.1113,
+          "excess_ret": 0.176
         }
       },
       {
@@ -10003,9 +9789,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0392,
-          "excess_ret": 0.0756
+          "last_close_date": "2026-12-10",
+          "ret": 0.0358,
+          "excess_ret": 0.1004
         }
       },
       {
@@ -10045,9 +9831,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0328,
-          "excess_ret": 0.0692
+          "last_close_date": "2026-12-10",
+          "ret": 0.0194,
+          "excess_ret": 0.084
         }
       },
       {
@@ -10087,9 +9873,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0866,
-          "excess_ret": -0.0502
+          "last_close_date": "2026-12-10",
+          "ret": -0.0964,
+          "excess_ret": -0.0318
         }
       },
       {
@@ -10129,9 +9915,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0079,
-          "excess_ret": 0.0443
+          "last_close_date": "2026-12-10",
+          "ret": -0.0157,
+          "excess_ret": 0.0489
         }
       },
       {
@@ -10171,9 +9957,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0202,
-          "excess_ret": 0.0162
+          "last_close_date": "2026-12-10",
+          "ret": -0.0358,
+          "excess_ret": 0.0288
         }
       },
       {
@@ -10213,9 +9999,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0191,
-          "excess_ret": 0.0555
+          "last_close_date": "2026-12-10",
+          "ret": 0.0043,
+          "excess_ret": 0.0689
         }
       },
       {
@@ -10255,9 +10041,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0152,
-          "excess_ret": 0.0516
+          "last_close_date": "2026-12-10",
+          "ret": 0.0089,
+          "excess_ret": 0.0736
         }
       },
       {
@@ -10297,9 +10083,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1623,
-          "excess_ret": -0.1259
+          "last_close_date": "2026-12-10",
+          "ret": -0.1747,
+          "excess_ret": -0.1101
         }
       },
       {
@@ -10339,9 +10125,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1346,
-          "excess_ret": 0.1709
+          "last_close_date": "2026-12-10",
+          "ret": 0.1169,
+          "excess_ret": 0.1815
         }
       },
       {
@@ -10381,9 +10167,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1123,
-          "excess_ret": -0.076
+          "last_close_date": "2026-12-10",
+          "ret": -0.1249,
+          "excess_ret": -0.0602
         }
       },
       {
@@ -10423,9 +10209,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1028,
-          "excess_ret": -0.048
+          "last_close_date": "2026-12-10",
+          "ret": -0.1224,
+          "excess_ret": -0.0398
         }
       },
       {
@@ -10465,9 +10251,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0674,
-          "excess_ret": 0.1222
+          "last_close_date": "2026-12-10",
+          "ret": 0.0129,
+          "excess_ret": 0.0955
         }
       },
       {
@@ -10507,9 +10293,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0877,
-          "excess_ret": -0.0328
+          "last_close_date": "2026-12-10",
+          "ret": -0.1558,
+          "excess_ret": -0.0733
         }
       },
       {
@@ -10549,9 +10335,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0627,
-          "excess_ret": 0.1019
+          "last_close_date": "2026-12-10",
+          "ret": 0.0398,
+          "excess_ret": 0.1072
         }
       },
       {
@@ -10591,9 +10377,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.2093,
-          "excess_ret": 0.2641
+          "last_close_date": "2026-12-10",
+          "ret": 0.1822,
+          "excess_ret": 0.2648
         }
       },
       {
@@ -10633,9 +10419,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0723,
-          "excess_ret": -0.0174
+          "last_close_date": "2026-12-10",
+          "ret": -0.1488,
+          "excess_ret": -0.0662
         }
       },
       {
@@ -10675,9 +10461,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0864,
-          "excess_ret": 0.1256
+          "last_close_date": "2026-12-10",
+          "ret": 0.0684,
+          "excess_ret": 0.1359
         }
       },
       {
@@ -10717,9 +10503,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1604,
-          "excess_ret": 0.2153
+          "last_close_date": "2026-12-10",
+          "ret": 0.1428,
+          "excess_ret": 0.2254
         }
       },
       {
@@ -10759,9 +10545,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0948,
-          "excess_ret": 0.1496
+          "last_close_date": "2026-12-10",
+          "ret": 0.0619,
+          "excess_ret": 0.1445
         }
       },
       {
@@ -10801,9 +10587,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.3299,
-          "excess_ret": 0.3848
+          "last_close_date": "2026-12-10",
+          "ret": 0.3044,
+          "excess_ret": 0.3869
         }
       },
       {
@@ -10843,9 +10629,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0214,
-          "excess_ret": 0.0606
+          "last_close_date": "2026-12-10",
+          "ret": 0.0093,
+          "excess_ret": 0.0767
         }
       },
       {
@@ -10885,9 +10671,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0154,
-          "excess_ret": 0.0703
+          "last_close_date": "2026-12-10",
+          "ret": -0.0061,
+          "excess_ret": 0.0765
         }
       },
       {
@@ -10927,9 +10713,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1154,
-          "excess_ret": -0.0605
+          "last_close_date": "2026-12-10",
+          "ret": -0.154,
+          "excess_ret": -0.0715
         }
       },
       {
@@ -10969,9 +10755,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1266,
-          "excess_ret": 0.1814
+          "last_close_date": "2026-12-10",
+          "ret": 0.076,
+          "excess_ret": 0.1586
         }
       },
       {
@@ -11011,9 +10797,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.2291,
-          "excess_ret": -0.1899
+          "last_close_date": "2026-12-10",
+          "ret": -0.3245,
+          "excess_ret": -0.257
         }
       },
       {
@@ -11053,9 +10839,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0001,
-          "excess_ret": 0.0112
+          "last_close_date": "2026-12-10",
+          "ret": -0.0238,
+          "excess_ret": 0.0165
         }
       },
       {
@@ -11095,9 +10881,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0521,
-          "excess_ret": 0.0027
+          "last_close_date": "2026-12-10",
+          "ret": -0.1022,
+          "excess_ret": -0.0196
         }
       },
       {
@@ -11137,9 +10923,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0043,
-          "excess_ret": 0.007
+          "last_close_date": "2026-12-10",
+          "ret": -0.0255,
+          "excess_ret": 0.0148
         }
       },
       {
@@ -11179,9 +10965,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1652,
-          "excess_ret": 0.1765
+          "last_close_date": "2026-12-10",
+          "ret": 0.1238,
+          "excess_ret": 0.1641
         }
       },
       {
@@ -11221,9 +11007,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1501,
-          "excess_ret": -0.1389
+          "last_close_date": "2026-12-10",
+          "ret": -0.1716,
+          "excess_ret": -0.1313
         }
       },
       {
@@ -11263,9 +11049,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0962,
-          "excess_ret": -0.0849
+          "last_close_date": "2026-12-10",
+          "ret": -0.1185,
+          "excess_ret": -0.0783
         }
       },
       {
@@ -11305,9 +11091,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0318,
-          "excess_ret": 0.0431
+          "last_close_date": "2026-12-10",
+          "ret": 0.0112,
+          "excess_ret": 0.0514
         }
       },
       {
@@ -11347,9 +11133,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0267,
-          "excess_ret": 0.0816
+          "last_close_date": "2026-12-10",
+          "ret": -0.0205,
+          "excess_ret": 0.0621
         }
       },
       {
@@ -11389,9 +11175,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1049,
-          "excess_ret": -0.05
+          "last_close_date": "2026-12-10",
+          "ret": -0.1491,
+          "excess_ret": -0.0666
         }
       },
       {
@@ -11431,9 +11217,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0149,
-          "excess_ret": 0.04
+          "last_close_date": "2026-12-10",
+          "ret": -0.0309,
+          "excess_ret": 0.0517
         }
       },
       {
@@ -11473,9 +11259,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.141,
-          "excess_ret": -0.0862
+          "last_close_date": "2026-12-10",
+          "ret": -0.1877,
+          "excess_ret": -0.1051
         }
       },
       {
@@ -11515,9 +11301,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0223,
-          "excess_ret": 0.0335
+          "last_close_date": "2026-12-10",
+          "ret": -0.0151,
+          "excess_ret": 0.0252
         }
       },
       {
@@ -11557,9 +11343,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1286,
-          "excess_ret": -0.1174
+          "last_close_date": "2026-12-10",
+          "ret": -0.1909,
+          "excess_ret": -0.1507
         }
       },
       {
@@ -11599,9 +11385,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1007,
-          "excess_ret": -0.0458
+          "last_close_date": "2026-12-10",
+          "ret": -0.1564,
+          "excess_ret": -0.0739
         }
       },
       {
@@ -11641,9 +11427,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0857,
-          "excess_ret": -0.0308
+          "last_close_date": "2026-12-10",
+          "ret": -0.1038,
+          "excess_ret": -0.0212
         }
       },
       {
@@ -11683,9 +11469,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1015,
-          "excess_ret": -0.0902
+          "last_close_date": "2026-12-10",
+          "ret": -0.1024,
+          "excess_ret": -0.0622
         }
       },
       {
@@ -11725,9 +11511,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.3186,
-          "excess_ret": 0.3734
+          "last_close_date": "2026-12-10",
+          "ret": 0.2964,
+          "excess_ret": 0.3789
         }
       },
       {
@@ -11767,9 +11553,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0106,
-          "excess_ret": 0.0006
+          "last_close_date": "2026-12-10",
+          "ret": -0.0238,
+          "excess_ret": 0.0165
         }
       },
       {
@@ -11809,9 +11595,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0249,
-          "excess_ret": 0.0361
+          "last_close_date": "2026-12-10",
+          "ret": -0.0085,
+          "excess_ret": 0.0317
         }
       },
       {
@@ -11851,9 +11637,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0411,
-          "excess_ret": 0.0138
+          "last_close_date": "2026-12-10",
+          "ret": -0.0601,
+          "excess_ret": 0.0224
         }
       },
       {
@@ -11893,9 +11679,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0809,
-          "excess_ret": -0.0696
+          "last_close_date": "2026-12-10",
+          "ret": -0.1478,
+          "excess_ret": -0.1076
         }
       },
       {
@@ -11935,9 +11721,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0204,
-          "excess_ret": 0.0344
+          "last_close_date": "2026-12-10",
+          "ret": -0.08,
+          "excess_ret": 0.0025
         }
       },
       {
@@ -11977,9 +11763,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0963,
-          "excess_ret": -0.0415
+          "last_close_date": "2026-12-10",
+          "ret": -0.1203,
+          "excess_ret": -0.0377
         }
       },
       {
@@ -12019,9 +11805,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0132,
-          "excess_ret": -0.002
+          "last_close_date": "2026-12-10",
+          "ret": -0.0886,
+          "excess_ret": -0.0483
         }
       },
       {
@@ -12061,9 +11847,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0274,
-          "excess_ret": 0.0823
+          "last_close_date": "2026-12-10",
+          "ret": -0.0226,
+          "excess_ret": 0.06
         }
       },
       {
@@ -12103,9 +11889,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.011,
-          "excess_ret": 0.0659
+          "last_close_date": "2026-12-10",
+          "ret": -0.0296,
+          "excess_ret": 0.053
         }
       },
       {
@@ -12145,9 +11931,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0409,
-          "excess_ret": 0.0521
+          "last_close_date": "2026-12-10",
+          "ret": 0.0475,
+          "excess_ret": 0.0877
         }
       },
       {
@@ -12187,9 +11973,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.122,
-          "excess_ret": -0.1107
+          "last_close_date": "2026-12-10",
+          "ret": -0.1653,
+          "excess_ret": -0.125
         }
       },
       {
@@ -12229,9 +12015,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.013,
-          "excess_ret": 0.0243
+          "last_close_date": "2026-12-10",
+          "ret": 0.0059,
+          "excess_ret": 0.0462
         }
       },
       {
@@ -12271,9 +12057,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0049,
-          "excess_ret": 0.0193
+          "last_close_date": "2026-12-10",
+          "ret": -0.0335,
+          "excess_ret": 0.0097
         }
       },
       {
@@ -12313,9 +12099,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1733,
-          "excess_ret": -0.159
+          "last_close_date": "2026-12-10",
+          "ret": -0.2105,
+          "excess_ret": -0.1673
         }
       },
       {
@@ -12355,9 +12141,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0232,
-          "excess_ret": 0.0375
+          "last_close_date": "2026-12-10",
+          "ret": 0.0054,
+          "excess_ret": 0.0486
         }
       },
       {
@@ -12397,9 +12183,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0113,
-          "excess_ret": 0.0257
+          "last_close_date": "2026-12-10",
+          "ret": 0.0089,
+          "excess_ret": 0.0521
         }
       },
       {
@@ -12439,9 +12225,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0362,
-          "excess_ret": 0.0506
+          "last_close_date": "2026-12-10",
+          "ret": 0.006,
+          "excess_ret": 0.0492
         }
       },
       {
@@ -12481,9 +12267,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.2277,
-          "excess_ret": 0.242
+          "last_close_date": "2026-12-10",
+          "ret": 0.2315,
+          "excess_ret": 0.2748
         }
       },
       {
@@ -12523,9 +12309,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.073,
-          "excess_ret": 0.0842
+          "last_close_date": "2026-12-10",
+          "ret": 0.0513,
+          "excess_ret": 0.0916
         }
       },
       {
@@ -12565,9 +12351,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0097,
-          "excess_ret": 0.0241
+          "last_close_date": "2026-12-10",
+          "ret": -0.0369,
+          "excess_ret": 0.0063
         }
       },
       {
@@ -12607,9 +12393,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0786,
-          "excess_ret": -0.0674
+          "last_close_date": "2026-12-10",
+          "ret": -0.1183,
+          "excess_ret": -0.0781
         }
       },
       {
@@ -12649,9 +12435,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0754,
-          "excess_ret": 0.0867
+          "last_close_date": "2026-12-10",
+          "ret": 0.0047,
+          "excess_ret": 0.045
         }
       },
       {
@@ -12691,9 +12477,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.026,
-          "excess_ret": -0.0116
+          "last_close_date": "2026-12-10",
+          "ret": -0.0589,
+          "excess_ret": -0.0157
         }
       },
       {
@@ -12733,9 +12519,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.231,
-          "excess_ret": 0.2454
+          "last_close_date": "2026-12-10",
+          "ret": 0.1201,
+          "excess_ret": 0.1634
         }
       },
       {
@@ -12775,9 +12561,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0006,
-          "excess_ret": 0.0106
+          "last_close_date": "2026-12-10",
+          "ret": -0.0032,
+          "excess_ret": 0.037
         }
       },
       {
@@ -12817,9 +12603,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0529,
-          "excess_ret": 0.0672
+          "last_close_date": "2026-12-10",
+          "ret": 0.022,
+          "excess_ret": 0.0653
         }
       },
       {
@@ -12859,9 +12645,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1349,
-          "excess_ret": 0.1492
+          "last_close_date": "2026-12-10",
+          "ret": 0.0531,
+          "excess_ret": 0.0963
         }
       },
       {
@@ -12901,9 +12687,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0335,
-          "excess_ret": -0.0223
+          "last_close_date": "2026-12-10",
+          "ret": -0.0851,
+          "excess_ret": -0.0449
         }
       },
       {
@@ -12943,9 +12729,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0738,
-          "excess_ret": 0.0882
+          "last_close_date": "2026-12-10",
+          "ret": 0.0612,
+          "excess_ret": 0.1044
         }
       },
       {
@@ -12985,9 +12771,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0584,
-          "excess_ret": -0.044
+          "last_close_date": "2026-12-10",
+          "ret": -0.0863,
+          "excess_ret": -0.043
         }
       },
       {
@@ -13027,9 +12813,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.104,
-          "excess_ret": -0.0927
+          "last_close_date": "2026-12-10",
+          "ret": -0.1587,
+          "excess_ret": -0.1185
         }
       },
       {
@@ -13069,9 +12855,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0132,
-          "excess_ret": -0.0019
+          "last_close_date": "2026-12-10",
+          "ret": -0.0358,
+          "excess_ret": 0.0044
         }
       },
       {
@@ -13111,9 +12897,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1562,
-          "excess_ret": 0.1705
+          "last_close_date": "2026-12-10",
+          "ret": 0.1092,
+          "excess_ret": 0.1524
         }
       },
       {
@@ -13153,9 +12939,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0053,
-          "excess_ret": 0.006
+          "last_close_date": "2026-12-10",
+          "ret": -0.0335,
+          "excess_ret": 0.0067
         }
       },
       {
@@ -13195,9 +12981,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.039,
-          "excess_ret": -0.0278
+          "last_close_date": "2026-12-10",
+          "ret": -0.0246,
+          "excess_ret": 0.0157
         }
       },
       {
@@ -13237,9 +13023,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1436,
-          "excess_ret": 0.158
+          "last_close_date": "2026-12-10",
+          "ret": 0.0343,
+          "excess_ret": 0.0775
         }
       },
       {
@@ -13279,9 +13065,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0046,
-          "excess_ret": 0.0159
+          "last_close_date": "2026-12-10",
+          "ret": 0.0083,
+          "excess_ret": 0.0485
         }
       },
       {
@@ -13321,9 +13107,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0207,
-          "excess_ret": 0.035
+          "last_close_date": "2026-12-10",
+          "ret": 0.0285,
+          "excess_ret": 0.0717
         }
       },
       {
@@ -13363,9 +13149,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0072,
-          "excess_ret": 0.0216
+          "last_close_date": "2026-12-10",
+          "ret": -0.0689,
+          "excess_ret": -0.0257
         }
       },
       {
@@ -13405,9 +13191,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0146,
-          "excess_ret": -0.0033
+          "last_close_date": "2026-12-10",
+          "ret": -0.0346,
+          "excess_ret": 0.0056
         }
       },
       {
@@ -13447,9 +13233,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0722,
-          "excess_ret": 0.0865
+          "last_close_date": "2026-12-10",
+          "ret": 0.0608,
+          "excess_ret": 0.104
         }
       },
       {
@@ -13489,9 +13275,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0788,
-          "excess_ret": -0.0645
+          "last_close_date": "2026-12-10",
+          "ret": -0.0975,
+          "excess_ret": -0.0543
         }
       },
       {
@@ -13531,9 +13317,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0074,
-          "excess_ret": 0.0069
+          "last_close_date": "2026-12-10",
+          "ret": -0.0265,
+          "excess_ret": 0.0168
         }
       },
       {
@@ -13573,9 +13359,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0155,
-          "excess_ret": 0.0267
+          "last_close_date": "2026-12-10",
+          "ret": 0.0068,
+          "excess_ret": 0.0471
         }
       },
       {
@@ -13615,9 +13401,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1798,
-          "excess_ret": -0.1686
+          "last_close_date": "2026-12-10",
+          "ret": -0.1998,
+          "excess_ret": -0.1596
         }
       },
       {
@@ -13657,9 +13443,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0038,
-          "excess_ret": 0.0106
+          "last_close_date": "2026-12-10",
+          "ret": -0.0656,
+          "excess_ret": -0.0224
         }
       },
       {
@@ -13699,9 +13485,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.023,
-          "excess_ret": -0.0087
+          "last_close_date": "2026-12-10",
+          "ret": -0.0375,
+          "excess_ret": 0.0057
         }
       },
       {
@@ -13741,9 +13527,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0008,
-          "excess_ret": 0.012
+          "last_close_date": "2026-12-10",
+          "ret": -0.0355,
+          "excess_ret": 0.0047
         }
       },
       {
@@ -13783,9 +13569,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0394,
-          "excess_ret": -0.025
+          "last_close_date": "2026-12-10",
+          "ret": -0.076,
+          "excess_ret": -0.0327
         }
       },
       {
@@ -13825,9 +13611,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1263,
-          "excess_ret": -0.1151
+          "last_close_date": "2026-12-10",
+          "ret": -0.168,
+          "excess_ret": -0.1278
         }
       },
       {
@@ -13867,9 +13653,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1231,
-          "excess_ret": 0.1343
+          "last_close_date": "2026-12-10",
+          "ret": 0.1136,
+          "excess_ret": 0.1538
         }
       },
       {
@@ -13909,9 +13695,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0363,
-          "excess_ret": 0.0507
+          "last_close_date": "2026-12-10",
+          "ret": 0.0045,
+          "excess_ret": 0.0478
         }
       },
       {
@@ -13951,9 +13737,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.094,
-          "excess_ret": -0.0827
+          "last_close_date": "2026-12-10",
+          "ret": -0.1518,
+          "excess_ret": -0.1115
         }
       },
       {
@@ -13993,9 +13779,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1603,
-          "excess_ret": 0.1747
+          "last_close_date": "2026-12-10",
+          "ret": 0.1336,
+          "excess_ret": 0.1768
         }
       },
       {
@@ -14035,9 +13821,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.095,
-          "excess_ret": -0.0837
+          "last_close_date": "2026-12-10",
+          "ret": -0.1289,
+          "excess_ret": -0.0886
         }
       },
       {
@@ -14077,9 +13863,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.2264,
-          "excess_ret": -0.2151
+          "last_close_date": "2026-12-10",
+          "ret": -0.2591,
+          "excess_ret": -0.2189
         }
       },
       {
@@ -14119,9 +13905,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0427,
-          "excess_ret": 0.057
+          "last_close_date": "2026-12-10",
+          "ret": -0.0045,
+          "excess_ret": 0.0387
         }
       },
       {
@@ -14161,9 +13947,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0753,
-          "excess_ret": -0.061
+          "last_close_date": "2026-12-10",
+          "ret": -0.0975,
+          "excess_ret": -0.0543
         }
       },
       {
@@ -14203,9 +13989,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.035,
-          "excess_ret": -0.0238
+          "last_close_date": "2026-12-10",
+          "ret": -0.0579,
+          "excess_ret": -0.0177
         }
       },
       {
@@ -14245,9 +14031,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.2698,
-          "excess_ret": -0.2327
+          "last_close_date": "2026-12-10",
+          "ret": -0.3203,
+          "excess_ret": -0.255
         }
       },
       {
@@ -14287,9 +14073,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0163,
-          "excess_ret": 0.0208
+          "last_close_date": "2026-12-10",
+          "ret": -0.0449,
+          "excess_ret": 0.0205
         }
       },
       {
@@ -14371,9 +14157,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0471,
-          "excess_ret": 0.0842
+          "last_close_date": "2026-12-10",
+          "ret": 0.0507,
+          "excess_ret": 0.1161
         }
       },
       {
@@ -14413,9 +14199,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.4454,
-          "excess_ret": 0.4826
+          "last_close_date": "2026-12-10",
+          "ret": 0.371,
+          "excess_ret": 0.4364
         }
       },
       {
@@ -14455,9 +14241,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.022,
-          "excess_ret": 0.0364
+          "last_close_date": "2026-12-10",
+          "ret": -0.015,
+          "excess_ret": 0.0283
         }
       },
       {
@@ -14497,9 +14283,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0106,
-          "excess_ret": 0.0249
+          "last_close_date": "2026-12-10",
+          "ret": -0.0191,
+          "excess_ret": 0.0242
         }
       },
       {
@@ -14539,9 +14325,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1556,
-          "excess_ret": -0.1185
+          "last_close_date": "2026-12-10",
+          "ret": -0.2557,
+          "excess_ret": -0.1903
         }
       },
       {
@@ -14581,9 +14367,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1823,
-          "excess_ret": 0.2194
+          "last_close_date": "2026-12-10",
+          "ret": 0.1775,
+          "excess_ret": 0.2428
         }
       },
       {
@@ -14623,9 +14409,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0674,
-          "excess_ret": -0.053
+          "last_close_date": "2026-12-10",
+          "ret": -0.0884,
+          "excess_ret": -0.0452
         }
       },
       {
@@ -14665,9 +14451,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0071,
-          "excess_ret": 0.0214
+          "last_close_date": "2026-12-10",
+          "ret": 0.0085,
+          "excess_ret": 0.0517
         }
       },
       {
@@ -14707,9 +14493,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.2404,
-          "excess_ret": 0.2548
+          "last_close_date": "2026-12-10",
+          "ret": 0.1998,
+          "excess_ret": 0.243
         }
       },
       {
@@ -14749,9 +14535,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0861,
-          "excess_ret": -0.0718
+          "last_close_date": "2026-12-10",
+          "ret": -0.096,
+          "excess_ret": -0.0528
         }
       },
       {
@@ -14791,9 +14577,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0277,
-          "excess_ret": 0.0421
+          "last_close_date": "2026-12-10",
+          "ret": -0.0058,
+          "excess_ret": 0.0374
         }
       },
       {
@@ -14833,9 +14619,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0073,
-          "excess_ret": 0.0217
+          "last_close_date": "2026-12-10",
+          "ret": 0.0005,
+          "excess_ret": 0.0438
         }
       },
       {
@@ -14875,9 +14661,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0365,
-          "excess_ret": 0.0508
+          "last_close_date": "2026-12-10",
+          "ret": 0.0269,
+          "excess_ret": 0.0701
         }
       },
       {
@@ -14917,9 +14703,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0202,
-          "excess_ret": 0.0345
+          "last_close_date": "2026-12-10",
+          "ret": 0.0148,
+          "excess_ret": 0.058
         }
       },
       {
@@ -14959,9 +14745,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.034,
-          "excess_ret": 0.0711
+          "last_close_date": "2026-12-10",
+          "ret": 0.019,
+          "excess_ret": 0.0844
         }
       },
       {
@@ -15001,9 +14787,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0021,
-          "excess_ret": 0.0122
+          "last_close_date": "2026-12-10",
+          "ret": -0.0149,
+          "excess_ret": 0.0284
         }
       },
       {
@@ -15043,9 +14829,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.01,
-          "excess_ret": 0.0044
+          "last_close_date": "2026-12-10",
+          "ret": -0.032,
+          "excess_ret": 0.0113
         }
       },
       {
@@ -15085,9 +14871,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.017,
-          "excess_ret": -0.0027
+          "last_close_date": "2026-12-10",
+          "ret": -0.0803,
+          "excess_ret": -0.0371
         }
       },
       {
@@ -15127,9 +14913,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0358,
-          "excess_ret": 0.0501
+          "last_close_date": "2026-12-10",
+          "ret": 0.033,
+          "excess_ret": 0.0763
         }
       },
       {
@@ -15169,9 +14955,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0107,
-          "excess_ret": 0.0036
+          "last_close_date": "2026-12-10",
+          "ret": -0.0401,
+          "excess_ret": 0.0032
         }
       },
       {
@@ -15211,9 +14997,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.2545,
-          "excess_ret": -0.2174
+          "last_close_date": "2026-12-10",
+          "ret": -0.2269,
+          "excess_ret": -0.1616
         }
       },
       {
@@ -15253,9 +15039,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0806,
-          "excess_ret": -0.0434
+          "last_close_date": "2026-12-10",
+          "ret": -0.0758,
+          "excess_ret": -0.0104
         }
       },
       {
@@ -15295,9 +15081,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0322,
-          "excess_ret": 0.0465
+          "last_close_date": "2026-12-10",
+          "ret": 0.0162,
+          "excess_ret": 0.0594
         }
       },
       {
@@ -15337,9 +15123,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0431,
-          "excess_ret": -0.006
+          "last_close_date": "2026-12-10",
+          "ret": -0.0646,
+          "excess_ret": 0.0007
         }
       },
       {
@@ -15379,9 +15165,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0007,
-          "excess_ret": 0.0136
+          "last_close_date": "2026-12-10",
+          "ret": -0.0321,
+          "excess_ret": 0.0112
         }
       },
       {
@@ -15421,9 +15207,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.072,
-          "excess_ret": 0.1091
+          "last_close_date": "2026-12-10",
+          "ret": 0.0044,
+          "excess_ret": 0.0698
         }
       },
       {
@@ -15463,9 +15249,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0178,
-          "excess_ret": 0.0193
+          "last_close_date": "2026-12-10",
+          "ret": -0.045,
+          "excess_ret": 0.0204
         }
       },
       {
@@ -15505,9 +15291,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.119,
-          "excess_ret": 0.1333
+          "last_close_date": "2026-12-10",
+          "ret": 0.1374,
+          "excess_ret": 0.1806
         }
       },
       {
@@ -15547,9 +15333,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0637,
-          "excess_ret": 0.078
+          "last_close_date": "2026-12-10",
+          "ret": 0.0178,
+          "excess_ret": 0.061
         }
       },
       {
@@ -15589,9 +15375,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0487,
-          "excess_ret": -0.0344
+          "last_close_date": "2026-12-10",
+          "ret": -0.0731,
+          "excess_ret": -0.0299
         }
       },
       {
@@ -15631,9 +15417,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0925,
-          "excess_ret": 0.1068
+          "last_close_date": "2026-12-10",
+          "ret": 0.0373,
+          "excess_ret": 0.0805
         }
       },
       {
@@ -15673,9 +15459,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0297,
-          "excess_ret": 0.0441
+          "last_close_date": "2026-12-10",
+          "ret": 0.0231,
+          "excess_ret": 0.0663
         }
       },
       {
@@ -15715,9 +15501,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0459,
-          "excess_ret": -0.0088
+          "last_close_date": "2026-12-10",
+          "ret": -0.0748,
+          "excess_ret": -0.0095
         }
       },
       {
@@ -15757,9 +15543,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0037,
-          "excess_ret": 0.0408
+          "last_close_date": "2026-12-10",
+          "ret": -0.021,
+          "excess_ret": 0.0444
         }
       },
       {
@@ -15799,9 +15585,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0463,
-          "excess_ret": 0.0607
+          "last_close_date": "2026-12-10",
+          "ret": 0.0045,
+          "excess_ret": 0.0477
         }
       },
       {
@@ -15841,9 +15627,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1312,
-          "excess_ret": 0.1455
+          "last_close_date": "2026-12-10",
+          "ret": 0.1016,
+          "excess_ret": 0.1448
         }
       },
       {
@@ -15883,9 +15669,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0379,
-          "excess_ret": -0.0236
+          "last_close_date": "2026-12-10",
+          "ret": -0.0866,
+          "excess_ret": -0.0434
         }
       },
       {
@@ -15925,9 +15711,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0591,
-          "excess_ret": 0.0734
+          "last_close_date": "2026-12-10",
+          "ret": 0.0266,
+          "excess_ret": 0.0698
         }
       },
       {
@@ -15967,9 +15753,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0694,
-          "excess_ret": 0.0837
+          "last_close_date": "2026-12-10",
+          "ret": 0.0588,
+          "excess_ret": 0.102
         }
       },
       {
@@ -16009,9 +15795,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1395,
-          "excess_ret": 0.1538
+          "last_close_date": "2026-12-10",
+          "ret": 0.0761,
+          "excess_ret": 0.1193
         }
       },
       {
@@ -16051,9 +15837,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1349,
-          "excess_ret": 0.1493
+          "last_close_date": "2026-12-10",
+          "ret": 0.085,
+          "excess_ret": 0.1282
         }
       },
       {
@@ -16093,9 +15879,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0227,
-          "excess_ret": 0.037
+          "last_close_date": "2026-12-10",
+          "ret": 0.0361,
+          "excess_ret": 0.0793
         }
       },
       {
@@ -16135,9 +15921,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0745,
-          "excess_ret": 0.0888
+          "last_close_date": "2026-12-10",
+          "ret": 0.0277,
+          "excess_ret": 0.0709
         }
       },
       {
@@ -16177,9 +15963,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0227,
-          "excess_ret": 0.0144
+          "last_close_date": "2026-12-10",
+          "ret": -0.1224,
+          "excess_ret": -0.057
         }
       },
       {
@@ -16219,9 +16005,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0067,
-          "excess_ret": 0.0304
+          "last_close_date": "2026-12-10",
+          "ret": -0.0522,
+          "excess_ret": 0.0131
         }
       },
       {
@@ -16261,9 +16047,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0279,
-          "excess_ret": 0.0092
+          "last_close_date": "2026-12-10",
+          "ret": -0.0707,
+          "excess_ret": -0.0053
         }
       },
       {
@@ -16303,9 +16089,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0924,
-          "excess_ret": 0.1295
+          "last_close_date": "2026-12-10",
+          "ret": 0.0703,
+          "excess_ret": 0.1356
         }
       },
       {
@@ -16345,9 +16131,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0332,
-          "excess_ret": 0.0039
+          "last_close_date": "2026-12-10",
+          "ret": -0.0304,
+          "excess_ret": 0.035
         }
       },
       {
@@ -16387,9 +16173,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0291,
-          "excess_ret": 0.0081
+          "last_close_date": "2026-12-10",
+          "ret": -0.0743,
+          "excess_ret": -0.0089
         }
       },
       {
@@ -16429,9 +16215,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1702,
-          "excess_ret": -0.1331
+          "last_close_date": "2026-12-10",
+          "ret": -0.2249,
+          "excess_ret": -0.1596
         }
       },
       {
@@ -16471,9 +16257,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.2262,
-          "excess_ret": 0.2633
+          "last_close_date": "2026-12-10",
+          "ret": 0.1836,
+          "excess_ret": 0.249
         }
       },
       {
@@ -16513,9 +16299,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0295,
-          "excess_ret": 0.0076
+          "last_close_date": "2026-12-10",
+          "ret": -0.1154,
+          "excess_ret": -0.05
         }
       },
       {
@@ -16555,9 +16341,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1689,
-          "excess_ret": 0.2151
+          "last_close_date": "2026-12-10",
+          "ret": 0.0746,
+          "excess_ret": 0.1487
         }
       },
       {
@@ -16597,9 +16383,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0694,
-          "excess_ret": 0.103
+          "last_close_date": "2026-12-10",
+          "ret": 0.0291,
+          "excess_ret": 0.091
         }
       },
       {
@@ -16639,9 +16425,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1107,
-          "excess_ret": -0.0772
+          "last_close_date": "2026-12-10",
+          "ret": -0.1443,
+          "excess_ret": -0.0824
         }
       },
       {
@@ -16681,9 +16467,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0459,
-          "excess_ret": -0.0123
+          "last_close_date": "2026-12-10",
+          "ret": -0.0965,
+          "excess_ret": -0.0346
         }
       },
       {
@@ -16723,9 +16509,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0691,
-          "excess_ret": 0.1027
+          "last_close_date": "2026-12-10",
+          "ret": 0.0352,
+          "excess_ret": 0.0971
         }
       },
       {
@@ -16765,9 +16551,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0499,
-          "excess_ret": -0.0038
+          "last_close_date": "2026-12-10",
+          "ret": -0.0817,
+          "excess_ret": -0.0076
         }
       },
       {
@@ -16807,9 +16593,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1281,
-          "excess_ret": 0.1616
+          "last_close_date": "2026-12-10",
+          "ret": 0.0653,
+          "excess_ret": 0.1272
         }
       },
       {
@@ -16849,9 +16635,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0251,
-          "excess_ret": 0.021
+          "last_close_date": "2026-12-10",
+          "ret": -0.0418,
+          "excess_ret": 0.0323
         }
       },
       {
@@ -16891,9 +16677,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.021,
-          "excess_ret": 0.0672
+          "last_close_date": "2026-12-10",
+          "ret": -0.0453,
+          "excess_ret": 0.0288
         }
       },
       {
@@ -16933,9 +16719,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0572,
-          "excess_ret": 0.1034
+          "last_close_date": "2026-12-10",
+          "ret": -0.0074,
+          "excess_ret": 0.0667
         }
       },
       {
@@ -16961,7 +16747,10 @@
             "excess_ret": -0.0949
           },
           "h20": {
-            "evaluated": false
+            "evaluated": true,
+            "exit_date": "2026-12-10",
+            "ret": -0.3451,
+            "excess_ret": -0.2743
           },
           "h60": {
             "evaluated": false
@@ -16972,9 +16761,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.2974,
-          "excess_ret": -0.2546
+          "last_close_date": "2026-12-10",
+          "ret": -0.3451,
+          "excess_ret": -0.2743
         }
       },
       {
@@ -17000,7 +16789,10 @@
             "excess_ret": -0.0249
           },
           "h20": {
-            "evaluated": false
+            "evaluated": true,
+            "exit_date": "2026-12-10",
+            "ret": -0.137,
+            "excess_ret": -0.0662
           },
           "h60": {
             "evaluated": false
@@ -17011,9 +16803,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0779,
-          "excess_ret": -0.0351
+          "last_close_date": "2026-12-10",
+          "ret": -0.137,
+          "excess_ret": -0.0662
         }
       },
       {
@@ -17053,9 +16845,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0401,
-          "excess_ret": 0.0863
+          "last_close_date": "2026-12-10",
+          "ret": 0.0269,
+          "excess_ret": 0.101
         }
       },
       {
@@ -17092,9 +16884,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0338,
-          "excess_ret": 0.0544
+          "last_close_date": "2026-12-10",
+          "ret": -0.0181,
+          "excess_ret": 0.0311
         }
       },
       {
@@ -17131,9 +16923,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0684,
-          "excess_ret": 0.0758
+          "last_close_date": "2026-12-10",
+          "ret": 0.0211,
+          "excess_ret": 0.0576
         }
       },
       {
@@ -17170,9 +16962,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1057,
-          "excess_ret": 0.1132
+          "last_close_date": "2026-12-10",
+          "ret": -0.0268,
+          "excess_ret": 0.0098
         }
       },
       {
@@ -17209,9 +17001,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0266,
-          "excess_ret": 0.0341
+          "last_close_date": "2026-12-10",
+          "ret": -0.0176,
+          "excess_ret": 0.0189
         }
       },
       {
@@ -17248,9 +17040,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0566,
-          "excess_ret": 0.0442
+          "last_close_date": "2026-12-10",
+          "ret": -0.0015,
+          "excess_ret": 0.0158
         }
       },
       {
@@ -17287,9 +17079,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0668,
-          "excess_ret": 0.0544
+          "last_close_date": "2026-12-10",
+          "ret": 0.0362,
+          "excess_ret": 0.0534
         }
       },
       {
@@ -17326,9 +17118,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0287,
-          "excess_ret": 0.0163
+          "last_close_date": "2026-12-10",
+          "ret": -0.0119,
+          "excess_ret": 0.0054
         }
       },
       {
@@ -17365,9 +17157,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0071,
-          "excess_ret": -0.0195
+          "last_close_date": "2026-12-10",
+          "ret": -0.0403,
+          "excess_ret": -0.023
         }
       },
       {
@@ -17404,9 +17196,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1149,
-          "excess_ret": 0.0643
+          "last_close_date": "2026-12-10",
+          "ret": 0.064,
+          "excess_ret": 0.0441
         }
       },
       {
@@ -17443,9 +17235,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0894,
-          "excess_ret": -0.1401
+          "last_close_date": "2026-12-10",
+          "ret": -0.1422,
+          "excess_ret": -0.1621
         }
       },
       {
@@ -17482,9 +17274,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0757,
-          "excess_ret": 0.0723
+          "last_close_date": "2026-12-10",
+          "ret": 0.014,
+          "excess_ret": 0.04
         }
       },
       {
@@ -17521,9 +17313,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0399,
-          "excess_ret": -0.0433
+          "last_close_date": "2026-12-10",
+          "ret": -0.0667,
+          "excess_ret": -0.0407
         }
       },
       {
@@ -17560,9 +17352,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0127,
-          "excess_ret": 0.0093
+          "last_close_date": "2026-12-10",
+          "ret": 0.0059,
+          "excess_ret": 0.0319
         }
       },
       {
@@ -17599,9 +17391,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1028,
-          "excess_ret": -0.1062
+          "last_close_date": "2026-12-10",
+          "ret": -0.126,
+          "excess_ret": -0.1
         }
       },
       {
@@ -17638,9 +17430,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0082,
-          "excess_ret": -0.0588
+          "last_close_date": "2026-12-10",
+          "ret": -0.0207,
+          "excess_ret": -0.0406
         }
       },
       {
@@ -17677,9 +17469,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0181,
-          "excess_ret": 0.0068
+          "last_close_date": "2026-12-10",
+          "ret": -0.016,
+          "excess_ret": 0.0024
         }
       },
       {
@@ -17716,9 +17508,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0033,
-          "excess_ret": -0.008
+          "last_close_date": "2026-12-10",
+          "ret": 0.0147,
+          "excess_ret": 0.0331
         }
       },
       {
@@ -17755,9 +17547,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0413,
-          "excess_ret": 0.03
+          "last_close_date": "2026-12-10",
+          "ret": 0.0234,
+          "excess_ret": 0.0418
         }
       },
       {
@@ -17794,9 +17586,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0133,
-          "excess_ret": 0.002
+          "last_close_date": "2026-12-10",
+          "ret": -0.0037,
+          "excess_ret": 0.0147
         }
       },
       {
@@ -17833,9 +17625,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1028,
-          "excess_ret": -0.114
+          "last_close_date": "2026-12-10",
+          "ret": -0.1348,
+          "excess_ret": -0.1164
         }
       },
       {
@@ -17872,9 +17664,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.153,
-          "excess_ret": 0.1579
+          "last_close_date": "2026-12-10",
+          "ret": 0.0748,
+          "excess_ret": 0.1089
         }
       },
       {
@@ -17911,9 +17703,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0931,
-          "excess_ret": -0.1043
+          "last_close_date": "2026-12-10",
+          "ret": -0.1554,
+          "excess_ret": -0.137
         }
       },
       {
@@ -17950,9 +17742,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0603,
-          "excess_ret": -0.0715
+          "last_close_date": "2026-12-10",
+          "ret": -0.0684,
+          "excess_ret": -0.0499
         }
       },
       {
@@ -17989,9 +17781,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0019,
-          "excess_ret": 0.0068
+          "last_close_date": "2026-12-10",
+          "ret": -0.0548,
+          "excess_ret": -0.0207
         }
       },
       {
@@ -18028,9 +17820,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0915,
-          "excess_ret": -0.072
+          "last_close_date": "2026-12-10",
+          "ret": -0.145,
+          "excess_ret": -0.0967
         }
       },
       {
@@ -18067,9 +17859,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.007,
-          "excess_ret": 0.0125
+          "last_close_date": "2026-12-10",
+          "ret": -0.0498,
+          "excess_ret": -0.0015
         }
       },
       {
@@ -18089,7 +17881,10 @@
         "next_earn_date": "2027-03-17",
         "horizons": {
           "h5": {
-            "evaluated": false
+            "evaluated": true,
+            "exit_date": "2026-12-10",
+            "ret": -0.1059,
+            "excess_ret": -0.0721
           },
           "h20": {
             "evaluated": false
@@ -18103,9 +17898,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0854,
-          "excess_ret": -0.0809
+          "last_close_date": "2026-12-10",
+          "ret": -0.1059,
+          "excess_ret": -0.0721
         }
       },
       {
@@ -18125,7 +17920,10 @@
         "next_earn_date": "2027-03-03",
         "horizons": {
           "h5": {
-            "evaluated": false
+            "evaluated": true,
+            "exit_date": "2026-12-10",
+            "ret": -0.0268,
+            "excess_ret": 0.007
           },
           "h20": {
             "evaluated": false
@@ -18139,9 +17937,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0275,
-          "excess_ret": -0.0229
+          "last_close_date": "2026-12-10",
+          "ret": -0.0268,
+          "excess_ret": 0.007
         }
       },
       {
@@ -18175,9 +17973,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0037,
-          "excess_ret": -0.0088
+          "last_close_date": "2026-12-10",
+          "ret": -0.0137,
+          "excess_ret": 0.0108
         }
       },
       {
@@ -18211,9 +18009,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0604,
-          "excess_ret": -0.0654
+          "last_close_date": "2026-12-10",
+          "ret": -0.0721,
+          "excess_ret": -0.0476
         }
       },
       {
@@ -18247,9 +18045,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0234,
-          "excess_ret": -0.0284
+          "last_close_date": "2026-12-10",
+          "ret": -0.0442,
+          "excess_ret": -0.0198
         }
       },
       {
@@ -18269,7 +18067,10 @@
         "next_earn_date": "2027-03-04",
         "horizons": {
           "h5": {
-            "evaluated": false
+            "evaluated": true,
+            "exit_date": "2026-12-10",
+            "ret": -0.0254,
+            "excess_ret": 0.0084
           },
           "h20": {
             "evaluated": false
@@ -18283,9 +18084,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0183,
-          "excess_ret": -0.0137
+          "last_close_date": "2026-12-10",
+          "ret": -0.0254,
+          "excess_ret": 0.0084
         }
       },
       {
@@ -18305,7 +18106,10 @@
         "next_earn_date": "2027-03-30",
         "horizons": {
           "h5": {
-            "evaluated": false
+            "evaluated": true,
+            "exit_date": "2026-12-10",
+            "ret": -0.0351,
+            "excess_ret": -0.0013
           },
           "h20": {
             "evaluated": false
@@ -18319,9 +18123,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0204,
-          "excess_ret": -0.0158
+          "last_close_date": "2026-12-10",
+          "ret": -0.0351,
+          "excess_ret": -0.0013
         }
       },
       {
@@ -18355,9 +18159,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0034,
-          "excess_ret": -0.0016
+          "last_close_date": "2026-12-10",
+          "ret": -0.0025,
+          "excess_ret": 0.022
         }
       },
       {
@@ -18377,7 +18181,10 @@
         "next_earn_date": "2027-03-15",
         "horizons": {
           "h5": {
-            "evaluated": false
+            "evaluated": true,
+            "exit_date": "2026-12-10",
+            "ret": -0.0339,
+            "excess_ret": -0.0001
           },
           "h20": {
             "evaluated": false
@@ -18391,9 +18198,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0461,
-          "excess_ret": -0.0415
+          "last_close_date": "2026-12-10",
+          "ret": -0.0339,
+          "excess_ret": -0.0001
         }
       },
       {
@@ -18427,9 +18234,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0252,
-          "excess_ret": -0.0303
+          "last_close_date": "2026-12-10",
+          "ret": -0.057,
+          "excess_ret": -0.0325
         }
       },
       {
@@ -18463,9 +18270,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0004,
-          "excess_ret": -0.0054
+          "last_close_date": "2026-12-10",
+          "ret": -0.0215,
+          "excess_ret": 0.003
         }
       },
       {
@@ -18478,8 +18285,8 @@
         "sue_source": "nasdaq",
         "cap_tier": "mid",
         "backfilled": false,
-        "entry_date": null,
-        "entry_open": null,
+        "entry_date": "2026-12-10",
+        "entry_open": 140.01,
         "entry_proxy": false,
         "delisted": false,
         "next_earn_date": "2027-03-02",
@@ -18497,7 +18304,12 @@
             "evaluated": false
           }
         },
-        "active": true
+        "active": true,
+        "running": {
+          "last_close_date": "2026-12-10",
+          "ret": -0.0012,
+          "excess_ret": -0.0012
+        }
       },
       {
         "ticker": "CASY",
@@ -18509,8 +18321,8 @@
         "sue_source": "nasdaq",
         "cap_tier": "large",
         "backfilled": false,
-        "entry_date": null,
-        "entry_open": null,
+        "entry_date": "2026-12-10",
+        "entry_open": 739.71,
         "entry_proxy": false,
         "delisted": false,
         "next_earn_date": "2027-03-08",
@@ -18528,7 +18340,12 @@
             "evaluated": false
           }
         },
-        "active": true
+        "active": true,
+        "running": {
+          "last_close_date": "2026-12-10",
+          "ret": 0.0022,
+          "excess_ret": 0.0022
+        }
       },
       {
         "ticker": "CNM",
@@ -18561,9 +18378,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.006,
-          "excess_ret": 0.006
+          "last_close_date": "2026-12-10",
+          "ret": -0.0403,
+          "excess_ret": -0.0109
         }
       },
       {
@@ -18576,8 +18393,8 @@
         "sue_source": "nasdaq",
         "cap_tier": "mid",
         "backfilled": false,
-        "entry_date": null,
-        "entry_open": null,
+        "entry_date": "2026-12-10",
+        "entry_open": 97.52,
         "entry_proxy": false,
         "delisted": false,
         "next_earn_date": "2027-03-16",
@@ -18595,7 +18412,12 @@
             "evaluated": false
           }
         },
-        "active": true
+        "active": true,
+        "running": {
+          "last_close_date": "2026-12-10",
+          "ret": -0.0342,
+          "excess_ret": -0.0342
+        }
       },
       {
         "ticker": "SNPS",
@@ -18607,8 +18429,8 @@
         "sue_source": "nasdaq",
         "cap_tier": "large",
         "backfilled": false,
-        "entry_date": null,
-        "entry_open": null,
+        "entry_date": "2026-12-10",
+        "entry_open": 454.0,
         "entry_proxy": false,
         "delisted": false,
         "next_earn_date": "2027-02-24",
@@ -18626,7 +18448,12 @@
             "evaluated": false
           }
         },
-        "active": true
+        "active": true,
+        "running": {
+          "last_close_date": "2026-12-10",
+          "ret": -0.0256,
+          "excess_ret": -0.0256
+        }
       },
       {
         "ticker": "SUNB",
@@ -18659,10 +18486,72 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0235,
-          "excess_ret": 0.0235
+          "last_close_date": "2026-12-10",
+          "ret": -0.0591,
+          "excess_ret": -0.0298
         }
+      },
+      {
+        "ticker": "ADBE",
+        "report_date": "2026-12-09",
+        "reaction_day": "2026-12-10",
+        "side": "long",
+        "composite": 42.8,
+        "score_tercile": "low",
+        "sue_source": "nasdaq",
+        "cap_tier": "large",
+        "backfilled": false,
+        "entry_date": null,
+        "entry_open": null,
+        "entry_proxy": false,
+        "delisted": false,
+        "next_earn_date": "2027-03-11",
+        "horizons": {
+          "h5": {
+            "evaluated": false
+          },
+          "h20": {
+            "evaluated": false
+          },
+          "h60": {
+            "evaluated": false
+          },
+          "next_earn": {
+            "evaluated": false
+          }
+        },
+        "active": true
+      },
+      {
+        "ticker": "AVGO",
+        "report_date": "2026-12-09",
+        "reaction_day": "2026-12-10",
+        "side": "long",
+        "composite": 49.8,
+        "score_tercile": "mid",
+        "sue_source": "nasdaq",
+        "cap_tier": "large",
+        "backfilled": false,
+        "entry_date": null,
+        "entry_open": null,
+        "entry_proxy": false,
+        "delisted": false,
+        "next_earn_date": "2027-03-03",
+        "horizons": {
+          "h5": {
+            "evaluated": false
+          },
+          "h20": {
+            "evaluated": false
+          },
+          "h60": {
+            "evaluated": false
+          },
+          "next_earn": {
+            "evaluated": false
+          }
+        },
+        "active": true
       }
     ],
     "short": [
@@ -18703,9 +18592,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0134,
-          "excess_ret": -0.082
+          "last_close_date": "2026-12-10",
+          "ret": -0.011,
+          "excess_ret": -0.0849
         }
       },
       {
@@ -18745,9 +18634,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0443,
-          "excess_ret": -0.014
+          "last_close_date": "2026-12-10",
+          "ret": -0.0733,
+          "excess_ret": -0.0126
         }
       },
       {
@@ -18787,9 +18676,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0976,
-          "excess_ret": 0.0366
+          "last_close_date": "2026-12-10",
+          "ret": -0.1193,
+          "excess_ret": 0.0308
         }
       },
       {
@@ -18829,9 +18718,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.006,
-          "excess_ret": -0.0444
+          "last_close_date": "2026-12-10",
+          "ret": -0.0276,
+          "excess_ret": -0.0507
         }
       },
       {
@@ -18871,9 +18760,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0792,
-          "excess_ret": 0.0167
+          "last_close_date": "2026-12-10",
+          "ret": -0.1292,
+          "excess_ret": 0.0392
         }
       },
       {
@@ -18913,9 +18802,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0501,
-          "excess_ret": -0.1126
+          "last_close_date": "2026-12-10",
+          "ret": 0.0235,
+          "excess_ret": -0.1135
         }
       },
       {
@@ -18955,9 +18844,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1937,
-          "excess_ret": 0.1423
+          "last_close_date": "2026-12-10",
+          "ret": -0.1794,
+          "excess_ret": 0.1002
         }
       },
       {
@@ -18997,9 +18886,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0353,
-          "excess_ret": -0.0866
+          "last_close_date": "2026-12-10",
+          "ret": 0.0166,
+          "excess_ret": -0.0957
         }
       },
       {
@@ -19039,9 +18928,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0613,
-          "excess_ret": 0.015
+          "last_close_date": "2026-12-10",
+          "ret": -0.0718,
+          "excess_ret": -0.0025
         }
       },
       {
@@ -19081,9 +18970,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0051,
-          "excess_ret": -0.0515
+          "last_close_date": "2026-12-10",
+          "ret": -0.0178,
+          "excess_ret": -0.0565
         }
       },
       {
@@ -19123,9 +19012,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0498,
-          "excess_ret": -0.0962
+          "last_close_date": "2026-12-10",
+          "ret": 0.0188,
+          "excess_ret": -0.0931
         }
       },
       {
@@ -19165,9 +19054,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.022,
-          "excess_ret": -0.0684
+          "last_close_date": "2026-12-10",
+          "ret": 0.0171,
+          "excess_ret": -0.0914
         }
       },
       {
@@ -19207,9 +19096,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0648,
-          "excess_ret": 0.0184
+          "last_close_date": "2026-12-10",
+          "ret": -0.0679,
+          "excess_ret": -0.0064
         }
       },
       {
@@ -19249,9 +19138,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1904,
-          "excess_ret": 0.1373
+          "last_close_date": "2026-12-10",
+          "ret": -0.2394,
+          "excess_ret": 0.1586
         }
       },
       {
@@ -19291,9 +19180,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0079,
-          "excess_ret": -0.0542
+          "last_close_date": "2026-12-10",
+          "ret": -0.0199,
+          "excess_ret": -0.0544
         }
       },
       {
@@ -19333,9 +19222,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0641,
-          "excess_ret": 0.0111
+          "last_close_date": "2026-12-10",
+          "ret": -0.0749,
+          "excess_ret": -0.006
         }
       },
       {
@@ -19375,9 +19264,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0897,
-          "excess_ret": -0.1427
+          "last_close_date": "2026-12-10",
+          "ret": 0.0721,
+          "excess_ret": -0.1529
         }
       },
       {
@@ -19417,9 +19306,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1256,
-          "excess_ret": 0.0726
+          "last_close_date": "2026-12-10",
+          "ret": -0.1351,
+          "excess_ret": 0.0543
         }
       },
       {
@@ -19459,9 +19348,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0411,
-          "excess_ret": -0.012
+          "last_close_date": "2026-12-10",
+          "ret": -0.0517,
+          "excess_ret": -0.0291
         }
       },
       {
@@ -19501,9 +19390,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1213,
-          "excess_ret": -0.1829
+          "last_close_date": "2026-12-10",
+          "ret": 0.1055,
+          "excess_ret": -0.1946
         }
       },
       {
@@ -19543,9 +19432,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0475,
-          "excess_ret": -0.1091
+          "last_close_date": "2026-12-10",
+          "ret": 0.0331,
+          "excess_ret": -0.1222
         }
       },
       {
@@ -19585,9 +19474,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1701,
-          "excess_ret": -0.2317
+          "last_close_date": "2026-12-10",
+          "ret": 0.1407,
+          "excess_ret": -0.2298
         }
       },
       {
@@ -19627,9 +19516,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0333,
-          "excess_ret": -0.0283
+          "last_close_date": "2026-12-10",
+          "ret": -0.0592,
+          "excess_ret": -0.0299
         }
       },
       {
@@ -19669,9 +19558,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0293,
-          "excess_ret": -0.0873
+          "last_close_date": "2026-12-10",
+          "ret": 0.0258,
+          "excess_ret": -0.1114
         }
       },
       {
@@ -19711,9 +19600,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0192,
-          "excess_ret": -0.0772
+          "last_close_date": "2026-12-10",
+          "ret": 0.0176,
+          "excess_ret": -0.1032
         }
       },
       {
@@ -19753,9 +19642,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0042,
-          "excess_ret": -0.0657
+          "last_close_date": "2026-12-10",
+          "ret": -0.0329,
+          "excess_ret": -0.0562
         }
       },
       {
@@ -19795,9 +19684,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1094,
-          "excess_ret": -0.171
+          "last_close_date": "2026-12-10",
+          "ret": 0.0648,
+          "excess_ret": -0.1539
         }
       },
       {
@@ -19837,9 +19726,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0084,
-          "excess_ret": -0.0664
+          "last_close_date": "2026-12-10",
+          "ret": 0.0235,
+          "excess_ret": -0.1091
         }
       },
       {
@@ -19879,9 +19768,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0699,
-          "excess_ret": -0.1279
+          "last_close_date": "2026-12-10",
+          "ret": 0.0624,
+          "excess_ret": -0.148
         }
       },
       {
@@ -19921,9 +19810,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0468,
-          "excess_ret": -0.1083
+          "last_close_date": "2026-12-10",
+          "ret": 0.0189,
+          "excess_ret": -0.108
         }
       },
       {
@@ -19963,9 +19852,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0898,
-          "excess_ret": -0.1514
+          "last_close_date": "2026-12-10",
+          "ret": 0.0559,
+          "excess_ret": -0.145
         }
       },
       {
@@ -20005,9 +19894,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1171,
-          "excess_ret": 0.0761
+          "last_close_date": "2026-12-10",
+          "ret": -0.1275,
+          "excess_ret": 0.0584
         }
       },
       {
@@ -20047,9 +19936,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0039,
-          "excess_ret": -0.037
+          "last_close_date": "2026-12-10",
+          "ret": -0.0406,
+          "excess_ret": -0.0285
         }
       },
       {
@@ -20089,9 +19978,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0051,
-          "excess_ret": -0.046
+          "last_close_date": "2026-12-10",
+          "ret": -0.0325,
+          "excess_ret": -0.0366
         }
       },
       {
@@ -20131,9 +20020,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.2305,
-          "excess_ret": 0.1895
+          "last_close_date": "2026-12-10",
+          "ret": -0.2674,
+          "excess_ret": 0.1983
         }
       },
       {
@@ -20173,9 +20062,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0043,
-          "excess_ret": -0.0367
+          "last_close_date": "2026-12-10",
+          "ret": -0.0035,
+          "excess_ret": -0.0656
         }
       },
       {
@@ -20215,9 +20104,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0586,
-          "excess_ret": -0.0996
+          "last_close_date": "2026-12-10",
+          "ret": 0.0297,
+          "excess_ret": -0.0988
         }
       },
       {
@@ -20257,9 +20146,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.016,
-          "excess_ret": -0.074
+          "last_close_date": "2026-12-10",
+          "ret": -0.061,
+          "excess_ret": -0.0246
         }
       },
       {
@@ -20299,9 +20188,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0088,
-          "excess_ret": -0.0498
+          "last_close_date": "2026-12-10",
+          "ret": -0.044,
+          "excess_ret": -0.0251
         }
       },
       {
@@ -20341,9 +20230,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1507,
-          "excess_ret": -0.1917
+          "last_close_date": "2026-12-10",
+          "ret": 0.0938,
+          "excess_ret": -0.1629
         }
       },
       {
@@ -20383,9 +20272,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0204,
-          "excess_ret": -0.0614
+          "last_close_date": "2026-12-10",
+          "ret": -0.0031,
+          "excess_ret": -0.066
         }
       },
       {
@@ -20425,9 +20314,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0388,
-          "excess_ret": -0.0798
+          "last_close_date": "2026-12-10",
+          "ret": -0.0162,
+          "excess_ret": -0.0529
         }
       },
       {
@@ -20467,9 +20356,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0344,
-          "excess_ret": -0.0707
+          "last_close_date": "2026-12-10",
+          "ret": 0.0462,
+          "excess_ret": -0.1108
         }
       },
       {
@@ -20509,9 +20398,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0392,
-          "excess_ret": -0.0756
+          "last_close_date": "2026-12-10",
+          "ret": 0.0022,
+          "excess_ret": -0.0669
         }
       },
       {
@@ -20551,9 +20440,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0275,
-          "excess_ret": -0.0088
+          "last_close_date": "2026-12-10",
+          "ret": -0.0683,
+          "excess_ret": 0.0037
         }
       },
       {
@@ -20593,9 +20482,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0071,
-          "excess_ret": -0.0321
+          "last_close_date": "2026-12-10",
+          "ret": -0.0226,
+          "excess_ret": -0.0449
         }
       },
       {
@@ -20635,9 +20524,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0611,
-          "excess_ret": -0.116
+          "last_close_date": "2026-12-10",
+          "ret": 0.0216,
+          "excess_ret": -0.1042
         }
       },
       {
@@ -20677,9 +20566,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.1,
-          "excess_ret": -0.1549
+          "last_close_date": "2026-12-10",
+          "ret": 0.093,
+          "excess_ret": -0.1756
         }
       },
       {
@@ -20719,9 +20608,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0102,
-          "excess_ret": -0.065
+          "last_close_date": "2026-12-10",
+          "ret": -0.0206,
+          "excess_ret": -0.0619
         }
       },
       {
@@ -20761,9 +20650,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 1.6793,
-          "excess_ret": -1.6906
+          "last_close_date": "2026-12-10",
+          "ret": 1.7007,
+          "excess_ret": -1.7409
         }
       },
       {
@@ -20803,9 +20692,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0319,
-          "excess_ret": 0.0206
+          "last_close_date": "2026-12-10",
+          "ret": -0.0515,
+          "excess_ret": 0.0112
         }
       },
       {
@@ -20845,9 +20734,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0201,
-          "excess_ret": 0.0058
+          "last_close_date": "2026-12-10",
+          "ret": -0.0485,
+          "excess_ret": 0.0052
         }
       },
       {
@@ -20887,9 +20776,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0289,
-          "excess_ret": -0.0432
+          "last_close_date": "2026-12-10",
+          "ret": -0.0439,
+          "excess_ret": 0.0006
         }
       },
       {
@@ -20929,9 +20818,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0401,
-          "excess_ret": 0.0288
+          "last_close_date": "2026-12-10",
+          "ret": -0.0441,
+          "excess_ret": 0.0039
         }
       },
       {
@@ -20971,9 +20860,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0019,
-          "excess_ret": -0.0124
+          "last_close_date": "2026-12-10",
+          "ret": -0.0578,
+          "excess_ret": 0.0146
         }
       },
       {
@@ -21013,9 +20902,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1033,
-          "excess_ret": 0.0921
+          "last_close_date": "2026-12-10",
+          "ret": -0.1708,
+          "excess_ret": 0.1305
         }
       },
       {
@@ -21055,9 +20944,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0097,
-          "excess_ret": -0.0047
+          "last_close_date": "2026-12-10",
+          "ret": -0.0514,
+          "excess_ret": 0.0081
         }
       },
       {
@@ -21097,9 +20986,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0121,
-          "excess_ret": -0.0022
+          "last_close_date": "2026-12-10",
+          "ret": -0.0576,
+          "excess_ret": 0.0143
         }
       },
       {
@@ -21139,9 +21028,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.2838,
-          "excess_ret": -0.3209
+          "last_close_date": "2026-12-10",
+          "ret": 0.2068,
+          "excess_ret": -0.2722
         }
       },
       {
@@ -21181,9 +21070,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0205,
-          "excess_ret": 0.0062
+          "last_close_date": "2026-12-10",
+          "ret": -0.0634,
+          "excess_ret": 0.0201
         }
       },
       {
@@ -21223,9 +21112,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0008,
-          "excess_ret": -0.038
+          "last_close_date": "2026-12-10",
+          "ret": -0.07,
+          "excess_ret": 0.0047
         }
       },
       {
@@ -21265,9 +21154,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0036,
-          "excess_ret": -0.0335
+          "last_close_date": "2026-12-10",
+          "ret": -0.0046,
+          "excess_ret": -0.0607
         }
       },
       {
@@ -21307,9 +21196,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.078,
-          "excess_ret": -0.1151
+          "last_close_date": "2026-12-10",
+          "ret": 0.0236,
+          "excess_ret": -0.089
         }
       },
       {
@@ -21349,9 +21238,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0063,
-          "excess_ret": -0.0207
+          "last_close_date": "2026-12-10",
+          "ret": -0.0365,
+          "excess_ret": -0.0067
         }
       },
       {
@@ -21391,9 +21280,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0021,
-          "excess_ret": -0.0123
+          "last_close_date": "2026-12-10",
+          "ret": -0.0779,
+          "excess_ret": 0.0347
         }
       },
       {
@@ -21433,9 +21322,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0268,
-          "excess_ret": -0.0411
+          "last_close_date": "2026-12-10",
+          "ret": -0.0153,
+          "excess_ret": -0.0279
         }
       },
       {
@@ -21475,9 +21364,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0418,
-          "excess_ret": 0.0046
+          "last_close_date": "2026-12-10",
+          "ret": -0.0892,
+          "excess_ret": 0.0239
         }
       },
       {
@@ -21517,9 +21406,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.012,
-          "excess_ret": -0.0491
+          "last_close_date": "2026-12-10",
+          "ret": 0.0019,
+          "excess_ret": -0.0673
         }
       },
       {
@@ -21559,9 +21448,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0101,
-          "excess_ret": -0.0244
+          "last_close_date": "2026-12-10",
+          "ret": -0.0412,
+          "excess_ret": -0.0021
         }
       },
       {
@@ -21578,7 +21467,7 @@
         "entry_open": 12.385,
         "entry_proxy": false,
         "delisted": false,
-        "next_earn_date": "2027-03-25",
+        "next_earn_date": "2027-03-01",
         "horizons": {
           "h5": {
             "evaluated": true,
@@ -21601,9 +21490,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0117,
-          "excess_ret": -0.0579
+          "last_close_date": "2026-12-10",
+          "ret": 0.0238,
+          "excess_ret": -0.0979
         }
       },
       {
@@ -21640,9 +21529,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1131,
-          "excess_ret": 0.0738
+          "last_close_date": "2026-12-10",
+          "ret": -0.1427,
+          "excess_ret": 0.0753
         }
       },
       {
@@ -21679,9 +21568,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.063,
-          "excess_ret": -0.0705
+          "last_close_date": "2026-12-10",
+          "ret": 0.0034,
+          "excess_ret": -0.04
         }
       },
       {
@@ -21718,9 +21607,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.2913,
-          "excess_ret": -0.28
+          "last_close_date": "2026-12-10",
+          "ret": 0.2333,
+          "excess_ret": -0.2517
         }
       },
       {
@@ -21757,9 +21646,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0096,
-          "excess_ret": -0.0287
+          "last_close_date": "2026-12-10",
+          "ret": 0.0548,
+          "excess_ret": -0.1027
         }
       },
       {
@@ -21796,9 +21685,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.1719,
-          "excess_ret": 0.1524
+          "last_close_date": "2026-12-10",
+          "ret": -0.2374,
+          "excess_ret": 0.1892
         }
       },
       {
@@ -21818,7 +21707,10 @@
         "next_earn_date": "2027-02-24",
         "horizons": {
           "h5": {
-            "evaluated": false
+            "evaluated": true,
+            "exit_date": "2026-12-10",
+            "ret": -0.0056,
+            "excess_ret": -0.0281
           },
           "h20": {
             "evaluated": false
@@ -21832,9 +21724,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0401,
-          "excess_ret": -0.0447
+          "last_close_date": "2026-12-10",
+          "ret": -0.0056,
+          "excess_ret": -0.0281
         }
       },
       {
@@ -21854,7 +21746,10 @@
         "next_earn_date": "2027-02-25",
         "horizons": {
           "h5": {
-            "evaluated": false
+            "evaluated": true,
+            "exit_date": "2026-12-10",
+            "ret": -0.0335,
+            "excess_ret": -0.0003
           },
           "h20": {
             "evaluated": false
@@ -21868,9 +21763,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": -0.0157,
-          "excess_ret": 0.0111
+          "last_close_date": "2026-12-10",
+          "ret": -0.0335,
+          "excess_ret": -0.0003
         }
       },
       {
@@ -21904,9 +21799,9 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.034,
-          "excess_ret": -0.034
+          "last_close_date": "2026-12-10",
+          "ret": 0.0037,
+          "excess_ret": -0.033
         }
       },
       {
@@ -21940,36 +21835,98 @@
         },
         "active": true,
         "running": {
-          "last_close_date": "2026-12-09",
-          "ret": 0.0466,
-          "excess_ret": -0.0466
+          "last_close_date": "2026-12-10",
+          "ret": 0.0071,
+          "excess_ret": -0.0364
         }
+      },
+      {
+        "ticker": "MTN",
+        "report_date": "2026-12-09",
+        "reaction_day": "2026-12-10",
+        "side": "short",
+        "composite": 69.8,
+        "score_tercile": "high",
+        "sue_source": "nasdaq",
+        "cap_tier": "small",
+        "backfilled": false,
+        "entry_date": null,
+        "entry_open": null,
+        "entry_proxy": false,
+        "delisted": false,
+        "next_earn_date": "2027-03-08",
+        "horizons": {
+          "h5": {
+            "evaluated": false
+          },
+          "h20": {
+            "evaluated": false
+          },
+          "h60": {
+            "evaluated": false
+          },
+          "next_earn": {
+            "evaluated": false
+          }
+        },
+        "active": true
+      },
+      {
+        "ticker": "CIEN",
+        "report_date": "2026-12-10",
+        "reaction_day": "2026-12-10",
+        "side": "short",
+        "composite": 80.1,
+        "score_tercile": "high",
+        "sue_source": "nasdaq",
+        "cap_tier": "large",
+        "backfilled": false,
+        "entry_date": null,
+        "entry_open": null,
+        "entry_proxy": false,
+        "delisted": false,
+        "next_earn_date": "2027-03-11",
+        "horizons": {
+          "h5": {
+            "evaluated": false
+          },
+          "h20": {
+            "evaluated": false
+          },
+          "h60": {
+            "evaluated": false
+          },
+          "next_earn": {
+            "evaluated": false
+          }
+        },
+        "active": true
       }
     ]
   },
   "summary": {
     "cells": {
       "h5|long|all": {
-        "n": 3832,
-        "win_rate": 0.476,
+        "n": 3837,
+        "win_rate": 0.4759,
         "avg": -0.0025,
-        "median": -0.0026,
+        "median": -0.0025,
         "std": 0.053,
         "min": -0.354,
         "max": 0.547
       },
       "h5|long|high": {
-        "n": 2271,
-        "win_rate": 0.4593,
+        "n": 2274,
+        "win_rate": 0.4587,
         "avg": -0.0039,
-        "median": -0.005,
+        "median": -0.0049,
         "std": 0.0543,
         "min": -0.354,
         "max": 0.2967
       },
       "h5|long|mid": {
-        "n": 1384,
-        "win_rate": 0.5043,
+        "n": 1386,
+        "win_rate": 0.5051,
         "avg": 0.0004,
         "median": 0.0006,
         "std": 0.0514,
@@ -21986,17 +21943,17 @@
         "max": 0.1309
       },
       "h5|short|all": {
-        "n": 1200,
-        "win_rate": 0.5208,
-        "avg": -0.0006,
-        "median": 0.0021,
+        "n": 1202,
+        "win_rate": 0.52,
+        "avg": -0.0007,
+        "median": 0.002,
         "std": 0.0618,
         "min": -0.49,
         "max": 0.296
       },
       "h5|short|high": {
-        "n": 1066,
-        "win_rate": 0.5206,
+        "n": 1068,
+        "win_rate": 0.5197,
         "avg": -0.0004,
         "median": 0.0021,
         "std": 0.0638,
@@ -22013,17 +21970,17 @@
         "max": 0.1083
       },
       "h20|long|all": {
-        "n": 3802,
-        "win_rate": 0.4871,
-        "avg": 0.0001,
-        "median": -0.0026,
-        "std": 0.0937,
+        "n": 3804,
+        "win_rate": 0.4869,
+        "avg": -0.0,
+        "median": -0.0027,
+        "std": 0.0938,
         "min": -0.6076,
         "max": 0.7706
       },
       "h20|long|high": {
-        "n": 2256,
-        "win_rate": 0.4934,
+        "n": 2257,
+        "win_rate": 0.4931,
         "avg": 0.0012,
         "median": -0.0015,
         "std": 0.0996,
@@ -22031,11 +21988,11 @@
         "max": 0.7706
       },
       "h20|long|mid": {
-        "n": 1370,
-        "win_rate": 0.4861,
-        "avg": -0.0,
-        "median": -0.0035,
-        "std": 0.0853,
+        "n": 1371,
+        "win_rate": 0.4858,
+        "avg": -0.0002,
+        "median": -0.0036,
+        "std": 0.0856,
         "min": -0.3746,
         "max": 0.4165
       },
@@ -22139,8 +22096,8 @@
         "max": 0.4017
       },
       "next_earn|long|all": {
-        "n": 3425,
-        "win_rate": 0.4572,
+        "n": 3426,
+        "win_rate": 0.4574,
         "avg": -0.0051,
         "median": -0.0162,
         "std": 0.1864,
@@ -22157,9 +22114,9 @@
         "max": 1.3821
       },
       "next_earn|long|mid": {
-        "n": 1243,
-        "win_rate": 0.4586,
-        "avg": -0.0078,
+        "n": 1244,
+        "win_rate": 0.459,
+        "avg": -0.0076,
         "median": -0.0161,
         "std": 0.1747,
         "min": -0.6201,
@@ -22202,9 +22159,9 @@
         "max": 0.4356
       }
     },
-    "n_rows": 5054,
-    "n_live": 905,
-    "n_active": 493
+    "n_rows": 5058,
+    "n_live": 909,
+    "n_active": 496
   },
   "drift_curve": [
     {
@@ -22631,33 +22588,6 @@
   "drift_curve_as_of": "2026-08-24",
   "rank_pool": {
     "days": {
-      "2026-09-11": {
-        "sue": [
-          -0.001301,
-          0.000702,
-          0.001569,
-          -0.000442
-        ],
-        "ear": [
-          -0.034541,
-          0.018517,
-          -0.025917,
-          0.00514
-        ],
-        "rue": [],
-        "avol": [
-          0.74982,
-          0.606308,
-          0.967279,
-          0.78231
-        ],
-        "nearness": [
-          0.630511,
-          0.752714,
-          0.469448,
-          0.670954
-        ]
-      },
       "2026-09-14": {
         "sue": [],
         "ear": [],
@@ -27171,14 +27101,41 @@
           0.797207,
           0.777855
         ]
+      },
+      "2026-12-10": {
+        "sue": [
+          -0.000643,
+          -0.002989,
+          0.000474,
+          0.002769,
+          0.000144
+        ],
+        "ear": [
+          -0.086782,
+          -0.008886,
+          0.049202,
+          -0.201141,
+          0.009714
+        ],
+        "rue": [],
+        "avol": [
+          0.806787,
+          0.960767,
+          0.844307,
+          2.476153,
+          1.388326
+        ],
+        "nearness": [
+          0.414503,
+          0.836331,
+          0.641309,
+          0.640647,
+          0.573737
+        ]
       }
     },
-    "window_start": "2026-09-11",
+    "window_start": "2026-09-14",
     "sue": [
-      -0.001301,
-      0.000702,
-      0.001569,
-      -0.000442,
       -0.000766,
       0.000539,
       -0.002145,
@@ -28137,13 +28094,14 @@
       0.003935,
       -0.002431,
       0.014467,
-      0.000236
+      0.000236,
+      -0.000643,
+      -0.002989,
+      0.000474,
+      0.002769,
+      0.000144
     ],
     "ear": [
-      -0.034541,
-      0.018517,
-      -0.025917,
-      0.00514,
       0.02389,
       0.049233,
       0.135988,
@@ -29115,14 +29073,15 @@
       -0.003687,
       0.281912,
       -0.043502,
-      0.023625
+      0.023625,
+      -0.086782,
+      -0.008886,
+      0.049202,
+      -0.201141,
+      0.009714
     ],
     "rue": [],
     "avol": [
-      0.74982,
-      0.606308,
-      0.967279,
-      0.78231,
       0.796894,
       1.791473,
       1.41758,
@@ -30094,13 +30053,14 @@
       0.273246,
       1.861568,
       0.553627,
-      0.596234
+      0.596234,
+      0.806787,
+      0.960767,
+      0.844307,
+      2.476153,
+      1.388326
     ],
     "nearness": [
-      0.630511,
-      0.752714,
-      0.469448,
-      0.670954,
       0.595087,
       0.613352,
       0.647001,
@@ -31084,7 +31044,12 @@
       0.89788,
       0.550884,
       0.797207,
-      0.777855
+      0.777855,
+      0.414503,
+      0.836331,
+      0.641309,
+      0.640647,
+      0.573737
     ]
   }
 }
