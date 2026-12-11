@@ -133,49 +133,63 @@ def show_metrics_down(disp: pd.DataFrame, css: pd.DataFrame, max_height: int = 5
                                 "Metric": st.column_config.TextColumn(width="medium", pinned=True)})
 
 
-def preview_table(c, x: dict, palette: str, heat_css) -> tuple[pd.DataFrame, pd.DataFrame] | None:
+def preview_table(c, x: dict, palette: str, heat_css,
+                  data_only: bool = False) -> tuple[pd.DataFrame, pd.DataFrame] | None:
     """Same columns, values and colours as the workbook's SL tab."""
-    w = Writer(c, palette, shortlists=[x])
+    w = Writer(c, palette, shortlists=[x], data_only=data_only)
     if not w.shortlists:
         return None
     sl = w.shortlists[0]
-    tick = [t for t in c.ranked if t in set(sl.tickers)]
+    tick = [t for t in w.order if t in set(sl.tickers)]
     return metrics_down_frame(w.shortlist_cols(sl, tick), tick, palette, heat_css)
 
 
 # --------------------------------------------------------------------------- manager
 @st.fragment
-def shortlist_manager(c, palette: str, heat_css) -> None:
+def shortlist_manager(c, palette: str, heat_css, data_only: bool = False) -> None:
     st.markdown("##### Shortlists")
-    st.caption("Build as many named lists as you like (e.g. a requested comparison and the composite standouts). Each "
-               "becomes an 'SL - name' tab, metrics down the side, in the export. Pick focus metrics to show only "
-               "what you want to discuss; leave empty for every column. Lists never change scores.")
-    opts = focus_options(c)
-    ranked = list(c.ranked)
-    label = {t: f"{t} · #{int(c.scores.rank[t]) if pd.notna(c.scores.rank[t]) else '—'} "
-                f"{c.df.at[t, 'name'] if pd.notna(c.df.at[t, 'name']) else ''}".strip() for t in ranked}
+    if data_only:
+        st.caption("Build as many named lists as you like from the data above. Each becomes an 'SL - name' tab, "
+                   "metrics down the side, in the export. Pick focus metrics to show only what you want to compare; "
+                   "leave empty for every column.")
+    else:
+        st.caption("Build as many named lists as you like (e.g. a requested comparison and the composite standouts). "
+                   "Each becomes an 'SL - name' tab, metrics down the side, in the export. Pick focus metrics to show "
+                   "only what you want to discuss; leave empty for every column. Lists never change scores.")
+    opts = focus_options(c, data_only)
+    ranked = list(c.df.index) if data_only else list(c.ranked)
+    nm = lambda t: c.df.at[t, "name"] if pd.notna(c.df.at[t, "name"]) else ""
+    if data_only:
+        label = {t: f"{t} · {nm(t)}".strip(" ·") for t in ranked}
+    else:
+        label = {t: f"{t} · #{int(c.scores.rank[t]) if pd.notna(c.scores.rank[t]) else '—'} {nm(t)}".strip()
+                 for t in ranked}
 
     g1, g2, g3 = st.columns([1, 1.6, 2.4])
     g1.button("+ New shortlist", key="fl_sl_new", width="stretch", on_click=_cb_new,
               args=(f"Shortlist {len(lists()) + 1}",))
-    with g2:
-        n1, n2 = st.columns([1, 2])
-        top_n = int(n1.number_input("N", 1, max(1, len(ranked)), min(10, max(1, len(ranked))), key="fl_sl_topn",
-                                    label_visibility="collapsed"))
-        n2.button(f"+ Top {top_n} by composite", key="fl_sl_top", width="stretch", on_click=_cb_new,
-                  args=(f"Top {top_n} composite", [t for t in ranked if pd.notna(c.scores.rank[t])][:top_n]))
+    if data_only:
+        g2.empty()
+    else:
+        with g2:
+            n1, n2 = st.columns([1, 2])
+            top_n = int(n1.number_input("N", 1, max(1, len(ranked)), min(10, max(1, len(ranked))), key="fl_sl_topn",
+                                        label_visibility="collapsed"))
+            n2.button(f"+ Top {top_n} by composite", key="fl_sl_top", width="stretch", on_click=_cb_new,
+                      args=(f"Top {top_n} composite", [t for t in ranked if pd.notna(c.scores.rank[t])][:top_n]))
     g3.caption(f"{len(lists())} list(s) · {sum(1 for x in lists() if x['tickers'])} with funds")
 
     for x in list(lists()):
         lid = x["id"]
         for f in ("name", "tickers", "metrics"):
             k = _key(lid, f)
-            if k not in st.session_state:
-                v = x[f]
-                if f == "tickers":
-                    v = [t for t in v if t in label]
-                if f == "metrics":
-                    v = [m for m in v if m in opts]
+            v = st.session_state[k] if k in st.session_state else x[f]
+            # keep only what this view offers (e.g. no score columns in data-only mode, funds still uploaded)
+            if f == "tickers":
+                v = [t for t in v if t in label]
+            if f == "metrics":
+                v = [m for m in v if m in opts]
+            if k not in st.session_state or st.session_state[k] != v:
                 st.session_state[k] = v
         with st.container(border=True):
             a, b = st.columns([1, 3])
@@ -184,12 +198,14 @@ def shortlist_manager(c, palette: str, heat_css) -> None:
                           args=(lid, "tickers"), placeholder="Type a ticker or fund name…", filter_mode="contains")
             st.multiselect("Focus metrics (leave empty for every column)", list(opts), key=_key(lid, "metrics"),
                            format_func=opts.get, on_change=_sync, args=(lid, "metrics"), filter_mode="contains",
-                           placeholder="All Master Ranking columns - or type to pick e.g. Sharpe, Composite, Expense…")
+                           placeholder=("Every data column - or type to pick e.g. Sharpe, Expense, Return 5Y…"
+                                        if data_only else
+                                        "All Master Ranking columns - or type to pick e.g. Sharpe, Composite, Expense…"))
             b1, b2, b3, _ = st.columns([1, 1.4, 1, 2.6])
             b1.button("Duplicate", key=f"fl_sl:{lid}:dup", type="tertiary", on_click=_cb_duplicate, args=(lid,))
             b2.button("Use these metrics for all lists", key=f"fl_sl:{lid}:all", type="tertiary",
                       on_click=_cb_metrics_to_all, args=(lid,), disabled=len(lists()) < 2)
             b3.button("Delete", key=f"fl_sl:{lid}:del", type="tertiary", on_click=_cb_delete, args=(lid,))
-            pv = preview_table(c, x, palette, heat_css) if x["tickers"] else None
+            pv = preview_table(c, x, palette, heat_css, data_only) if x["tickers"] else None
             if pv is not None:
                 show_metrics_down(*pv)

@@ -81,9 +81,14 @@ def parse_cli(values: list[str] | None) -> list[dict]:
     return out
 
 
-def focus_options(c) -> dict[str, str]:
-    """Every focus key available for this comparison -> display label (grouped by prefix, in a useful order)."""
+def focus_options(c, data_only: bool = False) -> dict[str, str]:
+    """Every focus key available for this comparison -> display label (grouped by prefix, in a useful order).
+
+    ``data_only``: only data columns (``col:`` keys), labelled with their metric family - no scores or pillars."""
     s, d = c.scores, c.d
+    if data_only:
+        from .datamode import data_columns
+        return {f"col:{col}": f"{d.column_label(col)} · {fam}" for fam, col in data_columns(c)}
     # labels lead with the metric name (what chips show first); the group follows after " · "
     opts: dict[str, str] = {f"score:{k}": f"{v} · score" for k, v in SCORE_FIELDS.items()}
     opts.update({f"pillar:{p}": f"{s.pillar_labels[p]} · pillar score" for p in s.pillar_weights})

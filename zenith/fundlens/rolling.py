@@ -253,8 +253,14 @@ def match_tickers(funds: list[FundSeries], names: pd.Series) -> dict[str, str | 
     return out
 
 
+# Hypothetical exports label each series with its return basis, e.g. 'Fund X ETF (Market Return)' or
+# 'Fund Y Fund (NAV Return)'; the comparison export names the same fund without it.
+_BASIS_SUFFIX = re.compile(r"\s*\((?:market|nav|total|price|load[- ]adjusted)\s+returns?\)\s*$", re.I)
+
+
 def _norm_name(s) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", str(s).lower()).strip()
+    s = _BASIS_SUFFIX.sub("", str(s))
+    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
 
 
 # --------------------------------------------------------------------------- analytics

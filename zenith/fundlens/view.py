@@ -24,16 +24,18 @@ import yaml
 from ..config import THEME as T
 from ..ui_kit import rgba
 from . import __version__
+from .datamode import DATA_ONLY, DATA_ONLY_DESC, DATA_ONLY_NAME, neutral_profile
 from .demo import demo_files
 from .dictionary import SCORING_HORIZONS, add_user_metric, load_dictionary, norm_label
 from .engine import run
-from .ingest import NoFundsFound, load_dataset
+from .ingest import NoFundsFound, UnreadableFile, load_dataset
 from .profile import BOND_PROFILE, DEFAULT_PROFILE, PROFILE_DIR, list_profiles, load_profile, suggest_profile, to_yaml
 from .quality import QualityLog
-from .render_xlsx import (LAYOUTS, NEUTRAL, PALETTES, _interp, output_name, shortlist_output_name,
-                          write_shortlist_workbook, write_workbook)
+from .render_xlsx import (LAYOUTS, NEUTRAL, PALETTES, _interp, data_output_name, output_name, shortlist_output_name,
+                          write_data_workbook, write_shortlist_workbook, write_workbook)
 from .results import results_dict  # noqa: F401  (kept for parity with the CLI / skill)
 from .view_priorities import CANDIDATES, render_priorities  # noqa: F401  (CANDIDATES re-exported)
+from .view_data import render_data
 from .view_rolling import current as rolling_current, render_rolling
 from .view_shortlists import for_export, lists, set_lists, shortlist_manager
 
@@ -79,9 +81,12 @@ def _auto_profile(up_data, ids: list[str]) -> str | None:
     key = hashlib.sha1(json.dumps([(n, hashlib.sha1(b).hexdigest()) for n, b in files]).encode()).hexdigest()
     if st.session_state.get("fl_auto_key") != key:
         st.session_state["fl_auto_key"] = key
+        if st.session_state.get("fl_profile_id") == DATA_ONLY:      # a manual 'Data only' choice is kept
+            st.session_state["fl_auto_why"] = None
+            return None
         try:
             suggested, why = suggest_profile(inspect(files)[0].df)
-        except NoFundsFound:
+        except (NoFundsFound, UnreadableFile):
             suggested, why = DEFAULT_PROFILE, ""                    # the page reports the error further down
         if suggested == BOND_PROFILE:
             st.session_state["fl_profile_id"] = BOND_PROFILE
@@ -139,13 +144,14 @@ def render() -> None:
         if not up_data:
             use_sample = i2.toggle("Try it with synthetic demo data", value=True, key="fl_demo",
                                    help="A seeded, made-up Mid-Cap Value ETF export and approved list — no real funds.")
-        profs = list_profiles()
+        profs = [{"id": DATA_ONLY, "name": DATA_ONLY_NAME, "description": DATA_ONLY_DESC}] + list_profiles()
         names = {p["id"]: p["name"] for p in profs}
         ids = list(names)
         st.session_state.setdefault("fl_profile_id", DEFAULT_PROFILE if DEFAULT_PROFILE in ids else ids[0])
         auto_why = _auto_profile(up_data, ids)           # may switch fl_profile_id before the selectbox is drawn
         pid = i2.selectbox("Profile", ids, format_func=lambda k: names[k], key="fl_profile_id",
-                           help="Preset weights and directions for the sleeve you are comparing. Adjust on the Priorities tab.")
+                           help="Preset weights and directions for the sleeve you are comparing. Adjust on the Priorities "
+                                "tab. 'Data only' shows the upload as it is, with no scoring.")
         if auto_why and pid == BOND_PROFILE:
             i2.caption(f":blue[Selected automatically: {auto_why}. Change it here if needed.]")
         i2.caption(next(p["description"] for p in profs if p["id"] == pid))
@@ -171,7 +177,8 @@ def render() -> None:
     # --------------------------------------------------------------------------- profile state
     raw_prof = yaml.safe_load(up_prof.getvalue()) if up_prof else None
     saved_lists = raw_prof.pop("shortlists", None) if isinstance(raw_prof, dict) else None
-    base = load_profile(raw_prof if up_prof else pid)
+    data_only = (pid == DATA_ONLY and not up_prof) or (isinstance(raw_prof, dict) and raw_prof.get("mode") == "data_only")
+    base = load_profile(raw_prof if up_prof else DEFAULT_PROFILE if pid == DATA_ONLY else pid)
     base_key = f"{base['id']}:{hashlib.sha1(json.dumps(base, sort_keys=True).encode()).hexdigest()[:8]}"
     if st.session_state.get("fl_base_key") != base_key:
         st.session_state["fl_base_key"] = base_key
@@ -182,7 +189,7 @@ def render() -> None:
     d = load_dictionary()
     try:
         ds, ds_log = inspect(data_files)
-    except NoFundsFound as exc:
+    except (NoFundsFound, UnreadableFile) as exc:
         st.error(str(exc))
         return
     present = set(ds.df.columns)
@@ -203,7 +210,14 @@ def render() -> None:
 
     # =========================================================================== 1. Priorities
     with tab_pri:     # always drawn (cheap) so its widgets keep their values on every tab
-        prof_for_run = render_priorities("fl_" + base_key, base, prof, d, ds, metric_available)
+        if data_only:
+            prof_for_run = neutral_profile(base)
+            st.subheader("Data only — no scoring")
+            st.info("Nothing is weighted, screened, scored or ranked in this mode. Open **Results** to sort, filter and "
+                    "colour-code every metric in your upload, build shortlists there, and download a filterable "
+                    "workbook from **Export**. Pick a profile in the Profile list above to rank the funds instead.")
+        else:
+            prof_for_run = render_priorities("fl_" + base_key, base, prof, d, ds, metric_available)
 
     if not (tab_res.open or tab_data.open or tab_exp.open or tab_roll.open):
         return        # scoring runs only when a tab that shows it is open
@@ -215,13 +229,19 @@ def render() -> None:
 
     if tab_res.open:
         with tab_res:
-            _results_tab(by_kind, d, palette)
+            if data_only:
+                _data_results_tab(by_kind, palette)
+            else:
+                _results_tab(by_kind, d, palette)
     if tab_data.open:
         with tab_data:
             _data_check_tab(by_kind["full"], ds)
     if tab_exp.open:
         with tab_exp:
-            _export_tab(comps, prof_for_run, palette)
+            if data_only:
+                _export_data_tab(comps, prof_for_run, palette)
+            else:
+                _export_tab(comps, prof_for_run, palette)
     if tab_roll.open:
         with tab_roll:
             render_rolling(by_kind["full"], palette, heat_css)
@@ -347,6 +367,14 @@ def _results_tab(by_kind: dict, d, palette: str) -> None:
                                              "ticker": "Ticker"}), hide_index=True, width="stretch")
 
 
+def _data_results_tab(by_kind: dict, palette: str) -> None:
+    kinds = list(by_kind)
+    kind = st.radio("Universe", kinds, horizontal=True, key="fl_dv_kind",
+                    format_func={"full": "All funds", "approved": "Approved only"}.get) if len(kinds) > 1 else kinds[0]
+    render_data(by_kind[kind], palette, heat_css)
+    shortlist_manager(by_kind["full"], palette, heat_css, data_only=True)
+
+
 # =========================================================================== 3. Data check
 def _data_check_tab(c, ds) -> None:
     st.subheader("What was read")
@@ -400,6 +428,36 @@ def _data_check_tab(c, ds) -> None:
 
 
 # =========================================================================== 4. Export
+def _export_data_tab(comps: list, prof_for_run: dict, palette: str) -> None:
+    st.subheader("Generate the data workbook")
+    st.caption("Data only - no scores or ranks. One 'Data' tab with every metric, funds down the side, colour-coded and "
+               "sortable with Excel filters; plus your shortlist tabs, rolling returns (if loaded), the original export, "
+               "Metric Guide, Methodology and Data Quality. Colours are baked in, so it looks the same in Google Sheets, "
+               "Excel and LibreOffice.")
+    full = next(c for c in comps if c.kind == "full")
+    sls = for_export(set(full.df.index))
+    combined = st.toggle("Add a combined tab (every shortlisted fund together)", key="fl_combined",
+                         disabled=len(sls) < 2)
+    roll = rolling_current(full)
+    if roll is not None:
+        st.caption(f"Rolling returns: {len(roll.labels)} fund(s) will be added as Rolling Returns / Rolling Series / "
+                   "Monthly Returns tabs.")
+    st.caption(("Shortlists: " + " · ".join(f"**{x['name']}** ({len(x['tickers'])} funds)" for x in sls)) if sls else
+               "No shortlists yet - add them on the Results tab.")
+    st.caption("Files: " + ", ".join(f"`{data_output_name(c)}`" for c in comps))
+    if st.button("Build data workbook", type="primary", key="fl_build_data"):
+        with st.spinner("Writing workbook..."):
+            tmp = Path(tempfile.mkdtemp(prefix="fundlens_out_"))
+            paths = [write_data_workbook(c, tmp, palette, shortlists=sls, combined=combined, rolling=roll)
+                     for c in comps]
+            st.session_state["fl_export_data"] = [(p.name, p.read_bytes()) for p in paths]
+    for n, b in st.session_state.get("fl_export_data") or []:
+        st.download_button(f"Download {n}", b, n, key=f"fl_dl_data:{n}", type="primary")
+    yaml_txt = to_yaml(dict(prof_for_run, mode="data_only", shortlists=sls))
+    st.download_button("Download shortlists (.yaml)", yaml_txt, "data_only.yaml", key="fl_dl_yaml_data",
+                       help="Load it later with '...or load a saved profile' to reopen Data only mode with every shortlist.")
+
+
 def _zip(paths: list[Path], extra: dict[str, str]) -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
