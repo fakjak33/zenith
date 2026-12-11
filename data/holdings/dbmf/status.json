@@ -1,14 +1,19 @@
 {
-  "date": "2026-12-10",
-  "ran_at": "2026-12-10T16:12:14Z",
+  "date": "2026-12-11",
+  "ran_at": "2026-12-11T17:26:18Z",
   "action": "auto",
   "fund": "dbmf",
-  "state": "unavailable",
-  "as_of": "2026-12-10",
-  "n_snapshots": 105,
+  "state": "updated",
+  "as_of": "2026-12-11",
+  "n_snapshots": 106,
   "n_positions": 11,
-  "gaps": [],
-  "error": "gross exposure 41.58x outside 0.2-8.0x band; implausible weight on EC",
+  "gaps": [
+    "2026-11-20",
+    "2026-11-30",
+    "2026-12-07",
+    "2026-12-10"
+  ],
+  "error": "",
   "segments": [
     {
       "segment": "fetch(dbmf)",
@@ -19,8 +24,15 @@
     },
     {
       "segment": "validate(dbmf)",
-      "ok": false,
-      "error": "gross exposure 41.58x outside 0.2-8.0x band; implausible weight on EC"
+      "ok": true,
+      "n": 11,
+      "warnings": []
+    },
+    {
+      "segment": "publish(dbmf)",
+      "ok": true,
+      "as_of": "2026-12-11",
+      "n": 11
     }
   ]
 }
