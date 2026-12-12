@@ -8,13 +8,18 @@ import pytest
 
 from zenith.fundlens.demo import write_approved, write_transposed
 from zenith.fundlens.engine import run
-from zenith.fundlens.render_xlsx import write_workbook
+from zenith.fundlens.render_xlsx import CALC_MARK, write_workbook
 
 from .test_fundlens_multifile import TICK, make_files
 
 SWAPPABLE = ["Master Ranking", "Pillar Scorecard", "Calendar Years", "Risk & Fit", "Sensitivity", "Recency Check",
              "Portfolio", "Medalist Inputs"]
 GROUP_BAND = "00EEF2F8"          # funds-down lens rows are banded by group; metrics-down uses a group header row
+
+
+def _bare(h):
+    """Header without the calculated-value mark (the mark itself is checked in test_calculated_marks)."""
+    return h[:-len(CALC_MARK) - 1] if isinstance(h, str) and h.endswith(" " + CALC_MARK) else h
 
 
 def _cell(c):
@@ -34,7 +39,7 @@ def funds_down(ws):
         r += 1
     keep = [k for k in range(1, len(heads) + 1) if k != tcol and heads[k - 1]]
     cells = {(i, j): _cell(ws.cell(row, k)) for i, row in enumerate(items) for j, k in enumerate(keep)}
-    return cells, [ws.cell(row, tcol).value for row in items], [heads[k - 1].replace("\n", " ") for k in keep]
+    return cells, [ws.cell(row, tcol).value for row in items], [_bare(heads[k - 1].replace("\n", " ")) for k in keep]
 
 
 def metrics_down(ws):
@@ -45,7 +50,7 @@ def metrics_down(ws):
         k += 1
     rows = list(range(hdr + 1, ws.max_row + 1))
     cells = {(i, j): _cell(ws.cell(r, 3 + i)) for j, r in enumerate(rows) for i in range(len(tick))}
-    return cells, tick, [ws.cell(r, 2).value for r in rows]
+    return cells, tick, [_bare(ws.cell(r, 2).value) for r in rows]
 
 
 @pytest.fixture(scope="module", params=["demo", "multifile"])
@@ -129,3 +134,20 @@ def test_shortlist_tab_matches_master_ranking(books):
             for sj, mj in pairs:
                 if mj is not None:
                     assert cells[(i, sj)][:2] == master[(mi, mj)][:2], (t, s_heads[sj])
+
+
+def test_calculated_marks(books):
+    """Values FundLens works out are marked; Morningstar's own figures are not - in both layouts alike."""
+    a, b, _ = books
+    _, _, fd = funds_down_raw(a["Master Ranking"])
+    marked = {h for h in fd if h.endswith(CALC_MARK)}
+    assert {"Rank " + CALC_MARK, "Composite (Adjusted) " + CALC_MARK, "Tier " + CALC_MARK} <= marked
+    assert "Ticker" in fd and "Fund" in fd and not any(h.startswith("Ticker ") for h in marked)
+    md = {b["Master Ranking"].cell(r, 2).value for r in range(1, b["Master Ranking"].max_row + 1)}
+    assert marked - {"Rank " + CALC_MARK} <= md
+
+
+def funds_down_raw(ws):
+    hdr = next(r for r in range(1, 5) if any(ws.cell(r, k).value == "Ticker" for k in range(1, ws.max_column + 1)))
+    heads = [" ".join(str(ws.cell(hdr, k).value).split()) for k in range(1, ws.max_column + 1) if ws.cell(hdr, k).value]
+    return None, None, heads

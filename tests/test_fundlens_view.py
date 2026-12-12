@@ -115,8 +115,8 @@ def test_shortlists_create_focus_preview_and_export():
     req = next(x for x in at.session_state["fl_lists"] if x["id"] == second)
     assert req == {"id": second, "name": "Requested", "tickers": ["CCC", "AAA", "HHH"], "metrics": focus}
     preview = [df.value for df in at.dataframe if set(df.value.columns) == {"Group", "Metric", "CCC", "AAA", "HHH"}]
-    assert preview and list(preview[0]["Metric"])[3:] == ["Composite (Adjusted)", "Tier", "Risk-Adjusted",
-                                                          "Net Expense Ratio", "Sharpe 3Y"]
+    assert preview and list(preview[0]["Metric"])[3:] == ["Composite (Adjusted) ƒ", "Tier ƒ", "Risk-Adjusted ƒ",
+                                                          "Net Expense Ratio", "Sharpe 3Y"]   # ƒ = FundLens-calculated
 
     # lists survive a trip to another tab (and back)
     at.session_state["fl_tab"] = TABS[0]
@@ -181,7 +181,7 @@ def test_rolling_tab_upload_flow():
     _ok(at)
     assert any("Accuracy check passed" in s.value for s in at.success)
     stats = next(df.value for df in at.dataframe if "Metric" in df.value.columns and "Weight" not in df.value.columns)
-    assert "Average" in list(stats["Metric"]) and len(stats.columns) == 2 + 3
+    assert "Average ƒ" in list(stats["Metric"]) and len(stats.columns) == 2 + 3
     assert list(stats["Group"])[1] == "12-month rolling return"
     at.multiselect(key="fl_roll_w").set_value([12]).run()
     _ok(at)
