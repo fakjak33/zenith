@@ -123,6 +123,37 @@ def hypo_funds(seed: int = 11) -> list[tuple[str, str, list[float]]]:
     return [(n, start, [round(rng.gauss(mu, sd), 5) for _ in range(k)]) for n, start, k, mu, sd in spec]
 
 
+def _factor_funds(spec, seed: int, start: str = "2014-01", months: int = 155) -> list[tuple[str, str, list[float]]]:
+    """Made-up funds driven by one shared market factor so correlations, betas and captures are realistic.
+    ``spec``: (name, alpha % a month, beta, idiosyncratic sd %, months of history ending with the others)."""
+    mrng = random.Random(4242)                         # one market for every synthetic set, so ETFs and funds co-move
+    mkt = [mrng.gauss(0.75, 4.2) for _ in range(months)]
+    rng = random.Random(seed)
+    y0, m0 = map(int, start.split("-"))
+    out = []
+    for name, alpha, beta, sd, k in spec:
+        rets = [round(alpha + beta * m + rng.gauss(0, sd), 5) for m in mkt[months - k:]]
+        first = months - k
+        y, m = y0 + (m0 - 1 + first) // 12, (m0 - 1 + first) % 12 + 1
+        out.append((name, f"{y}-{m:02d}", rets))
+    return out
+
+
+def hypo_etf_funds(seed: int = 21) -> list[tuple[str, str, list[float]]]:
+    """Synthetic ETFs as an All Securities Hypothetical labels them, with an index ETF to use as the benchmark."""
+    return _factor_funds([("Synthetic Total Market Index ETF (Market Return)", 0.0, 1.0, 0.15, 155),
+                          ("Synthetic Quality Factor ETF (Market Return)", 0.10, 0.88, 1.3, 155),
+                          ("Synthetic Low Volatility ETF (Market Return)", 0.08, 0.62, 1.5, 120),
+                          ("Synthetic Momentum ETF (Market Return)", 0.05, 1.12, 2.2, 98)], seed)
+
+
+def hypo_mf_funds(seed: int = 31) -> list[tuple[str, str, list[float]]]:
+    """Synthetic mutual funds (NAV returns), one with a short record."""
+    return _factor_funds([("Synthetic Growth Fund Inst (NAV Return)", 0.06, 1.08, 1.9, 155),
+                          ("Synthetic Value Fund I (NAV Return)", 0.02, 0.95, 1.6, 140),
+                          ("Synthetic Dividend Income Fund Y (NAV Return)", 0.04, 0.78, 1.2, 70)], seed)
+
+
 def _hypo_rows(name: str, start: str, rets: list[float]) -> list[list]:
     import datetime as _dt
     y0, m0 = map(int, start.split("-"))

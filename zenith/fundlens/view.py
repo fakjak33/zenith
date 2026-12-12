@@ -31,8 +31,8 @@ from .engine import run
 from .ingest import NoFundsFound, UnreadableFile, load_dataset
 from .profile import BOND_PROFILE, DEFAULT_PROFILE, PROFILE_DIR, list_profiles, load_profile, suggest_profile, to_yaml
 from .quality import QualityLog
-from .render_xlsx import (LAYOUTS, NEUTRAL, PALETTES, _interp, data_output_name, output_name, shortlist_output_name,
-                          write_data_workbook, write_shortlist_workbook, write_workbook)
+from .render_xlsx import (CALC_MARK, CALC_NOTE, LAYOUTS, NEUTRAL, PALETTES, _interp, data_output_name, output_name,
+                          shortlist_output_name, write_data_workbook, write_shortlist_workbook, write_workbook)
 from .results import results_dict  # noqa: F401  (kept for parity with the CLI / skill)
 from .view_priorities import CANDIDATES, render_priorities  # noqa: F401  (CANDIDATES re-exported)
 from .view_data import render_data
@@ -40,6 +40,7 @@ from .view_rolling import current as rolling_current, render_rolling
 from .view_shortlists import for_export, lists, set_lists, shortlist_manager
 
 TABS = ["1 · Priorities", "2 · Results", "3 · Data check", "4 · Export", "5 · Rolling returns"]
+RAW_RESULT_COLS = {"Ticker", "Fund", "Approved", "Objective"}      # Results-table columns that are not calculated
 
 
 # --------------------------------------------------------------------------- computation
@@ -169,7 +170,10 @@ def render() -> None:
     appr_file = (up_appr.name, up_appr.getvalue()) if up_appr else (demo_appr if use_sample else None)
 
     if not data_files:
-        st.info("Upload one or more Morningstar Advisor Workstation exports above to begin, or switch on the demo data.")
+        st.info("Upload one or more Morningstar Advisor Workstation exports above to begin, or switch on the demo data. "
+                "Rolling returns work on their own: upload a Hypothetical export below.")
+        with st.container(border=True):
+            render_rolling(None, palette, heat_css)
         return
     if use_sample:
         st.caption(":orange[DEMO DATA — synthetic funds, for exploring the tool only.]")
@@ -313,8 +317,12 @@ def _results_tab(by_kind: dict, d, palette: str) -> None:
         view = view[view["Tier"].isin(tiers)]
     if q:
         view = view[view["Ticker"].str.contains(q, case=False) | view["Fund"].astype(str).str.contains(q, case=False)]
+    calc = [h for h in view.columns if h not in RAW_RESULT_COLS]
     st.dataframe(style_ranking(view, ["Composite", "Raw"] + pl, palette), width="stretch", hide_index=True,
-                 height=min(38 * (len(view) + 1), 620))
+                 height=min(38 * (len(view) + 1), 620),
+                 column_config={h: st.column_config.Column(label=f"{h} {CALC_MARK}", help="Calculated by FundLens")
+                                for h in calc})
+    st.caption(f":violet[{CALC_NOTE}]")
 
     shortlist_manager(by_kind["full"], palette, heat_css)
     sl = next((x["tickers"] for x in lists() if x["tickers"]), [])

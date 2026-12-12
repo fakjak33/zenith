@@ -30,6 +30,7 @@ from .ingest import to_date
 from .quality import QualityLog
 from .scoring import effective_direction, pct_rank
 from .rolling import Rolling, stat_rows
+from .rolling_stats import METHOD as ROLLING_METHOD
 from .shortlists import SCORE_FIELDS, Shortlist, normalise as normalise_shortlists, sheet_title
 
 # --------------------------------------------------------------------------- palette
@@ -47,6 +48,18 @@ BAND_COLORS = {"identity": "1F2A44", "composite": "0F4C5C", "returns": "2E5E8C",
 FORMATS = {"pct": '0.00"%"', "ratio": "0.00", "int": "0", "money_mm": "#,##0", "score": "0.0",
            "cov": "0%", "num": "#,##0.00", "date": "yyyy-mm-dd", "text": "@", "rank": "0"}
 FONT = "Calibri"
+CALC_MARK = "ƒ"
+CALC_COLOR = "6B3FA0"           # label colour of calculated metrics (workbook)
+CALC_HEADERS = {                # columns FundLens works out itself (headers with line breaks collapsed to spaces)
+    "Tier", "Coverage", "Rank Range", "Robust Leader", "Robust", "Weakest Pillar", "Recency Flag", "Rank in this list",
+    "Group Size", "Within Rank", "Overall Rank", "Composite (Adjusted)", "Composite", "Raw Score", "Best", "Worst",
+    "Range", "Rank with recency OFF", "Rank change (+ = up)", "Hot-Theme Exposure", "Momentum Strategy",
+    "Recency Skew (pct pts)", "Flag", "Funds", "Median 1Y Return", "1Y Excess (pts)", "YTD Excess (pts)",
+    "Prior 2Y Excess (pts)", "Median Recency Skew (pts)", "Top-quintile funds (recency off)",
+    "Top-quintile funds (now)", "Avg rank change (+ = up)", "Note", "Sector Overweights (5+ pts vs bench)",
+    "Sector Underweights (5+ pts vs bench)"}
+CALC_NOTE = (f"{CALC_MARK} = calculated by FundLens from your uploaded data (not a figure printed by Morningstar). "
+             "Unmarked values are Morningstar's, reformatted only.")
 LAYOUTS = ("metrics_down", "funds_down")   # metrics down the side + tickers across (default) | funds down the side
 NAME_MISSING = "(name not captured)"
 DATA_NOTICE = ("Source data: Morningstar, Inc. All rights reserved. Data reformatted and analysed by FundLens for "
@@ -111,6 +124,19 @@ class Col:
     band: str = ""                    # band label (merged header above)
     band_key: str = "display"
     key: str | None = None            # canonical column (used for the benchmark reference row)
+    calc: bool | None = None          # calculated by FundLens (not printed by Morningstar): marked CALC_MARK.
+                                      # None = decide from the column: scores, ranks and CALC_HEADERS are calculated
+
+    def __post_init__(self):
+        if self.calc is None:
+            h = " ".join(self.header.split())
+            self.calc = (self.color in ("score", "rank") or self.fmt in ("score", "cov") or h in CALC_HEADERS
+                         or h.startswith("Breadth"))
+
+    @property
+    def title(self) -> str:
+        """Header as displayed: the calculated-value mark appended where it applies."""
+        return f"{self.header} {CALC_MARK}" if self.calc else self.header
 
 
 def _clean(v):
@@ -157,6 +183,22 @@ def _scope_scores(col: Col, values: list, groups: list | None, min_group: int = 
     return [None if pd.isna(x) else float(x) for x in out]
 
 
+def rolling_cols(r: Rolling) -> list[Col]:
+    """Rolling Returns tab columns (metrics down): every statistic is calculated by FundLens."""
+    cols = [Col("Ticker", lambda k: k, "text", 8, None, band="Fund", band_key="identity"),
+            Col("Fund", lambda k: r.names[k], "text", 36, None, band="Fund", band_key="identity")]
+    for key, lab, fmt, direction, band in stat_rows(r.windows, r.bench):
+        w = int(key[1:].split("_")[0]) if key.startswith("r") else None
+        bk = _ROLL_BANDS.get(w, "downside") if w else _ROLL_PERIOD_BANDS.get(band.split(" ")[0], "fit")
+        cols.append(Col(lab, lambda k, key=key: _clean(r.stats.at[key, k]) if key in r.stats.index else None, fmt, 11,
+                        None if direction == "none" else "dir", direction, band=band, band_key=bk, calc=True))
+    return cols
+
+
+_ROLL_BANDS = {12: "returns", 36: "risk_adjusted", 60: "consistency", 120: "fit"}
+_ROLL_PERIOD_BANDS = {"Monthly": "downside", "Risk-adjusted": "income", "Tails": "rate_credit"}   # else: benchmark
+
+
 # position of each SCORE_FIELDS key (except tier) in Writer.composite_cols()
 _COMPOSITE_INDEX = {"composite": 0, "raw": 1, "coverage": 2, "breadth": 3, "rank_range": 4, "robust": 5,
                     "weakest": 6, "recency": 7}
@@ -172,8 +214,8 @@ class Writer:
         self.c = c
         self.layout = layout
         # shortlists: list[Shortlist | dict]; None -> the comparison's legacy single shortlist (CLI --shortlist)
-        self.shortlists: list[Shortlist] = normalise_shortlists(c.shortlist if shortlists is None else shortlists,
-                                                                known=set(c.df.index))
+        self.shortlists: list[Shortlist] = [] if c is None else normalise_shortlists(   # c None: rolling-only workbook
+            c.shortlist if shortlists is None else shortlists, known=set(c.df.index))
         self.combined = combined and len(self.shortlists) > 1
         self.rolling = rolling
         self.data_only = data_only            # 'Data only' mode: no scores, ranks or pillars anywhere
@@ -215,13 +257,20 @@ class Writer:
             return "text", None
         return effective_direction(m.id, self.c.d, self.c.prof)
 
+    def is_derived(self, col: str) -> bool:
+        """True for metrics FundLens computes (dictionary ``derived: true``) rather than reads from the export."""
+        m, _, _ = self.c.d.column_meta(col)
+        return bool(m is not None and m.derived)
+
     def metric_col(self, col: str, band: str = "", band_key: str = "display", width: float = 9.0) -> Col:
         direction, target = self.dir_of(col)
+        calc = self.is_derived(col)
         if direction == "text":
-            return Col(self.label(col), lambda t, c=col: self.v(t, c), "text", 22, None, band=band, band_key=band_key)
+            return Col(self.label(col), lambda t, c=col: self.v(t, c), "text", 22, None, band=band, band_key=band_key,
+                       calc=calc)
         color = "dir"
         return Col(self.label(col), lambda t, c=col: self.v(t, c), self.fmt_of(col), width, color,
-                   direction, target, band, band_key, key=col)
+                   direction, target, band, band_key, key=col, calc=calc)
 
     def group_label(self, t: str, field: str) -> str:
         lz = next((x for x in self.c.prof["lenses"] if x["field"] == field), {})
@@ -264,8 +313,8 @@ class Writer:
                 i = j + 1
         # header
         for k, col in enumerate(cols, start=1):
-            c = ws.cell(hdr_row, k, col.header)
-            c.font = st.font(bold=True, color="FFFFFF", size=9)
+            c = ws.cell(hdr_row, k, col.title)
+            c.font = st.font(bold=True, color="FFFFFF", size=9, italic=col.calc)
             c.fill = st.fill(NAVY)
             c.alignment = HDR_ALIGN
             c.border = Border(bottom=MED)
@@ -379,8 +428,9 @@ class Writer:
         r0 = hdr_row + 1
         for n, k in enumerate(rows):
             col, rr = cols[k], r0 + n
-            lab = ws.cell(rr, 2, col.header.replace("\n", " "))
-            lab.font, lab.alignment = st.font(bold=True, size=9), Alignment(vertical="center", wrap_text=True)
+            lab = ws.cell(rr, 2, col.title.replace("\n", " "))
+            lab.font = st.font(bold=True, size=9, color=CALC_COLOR if col.calc else INK)
+            lab.alignment = Alignment(vertical="center", wrap_text=True)
             lab.border = Border(right=MED)
             wide_text = col.fmt == "text" and col.width >= 14
             for i in range(len(items)):
@@ -566,6 +616,9 @@ class Writer:
             ("Mode", "Data only - no scoring. Nothing is weighted, screened, scored or ranked; funds are listed in the "
                      "order they were read from the upload. This workbook is a formatted view of the export for "
                      "manual review, not a recommendation."),
+            ("Calculated values", CALC_NOTE + " Marked: scores, ranks, tiers and diagnostics, metrics the engine derives "
+                                  "(e.g. capture spread, worst year, sector tilts) and every rolling-return statistic. "
+                                  "Unmarked: Morningstar's figures, only reformatted (units, layout, colour)."),
             ("Universe", f"{len(c.df)} funds from the input; none excluded."),
             ("Data", f"Files: {'; '.join(f'{n} [sha {h}]' for n, h in c.meta['files'].items())}. "
                      f"Returns {c.meta['returns_basis']} as of {c.asof}. Portfolio data as of {c.meta.get('portfolio_date')}."),
@@ -948,18 +1001,10 @@ class Writer:
         self._print_setup(ws)
 
     # 2c. Rolling returns ----------------------------------------------------------------------------
-    _ROLL_BANDS = {12: "returns", 36: "risk_adjusted", 60: "consistency", 120: "fit"}
+    _ROLL_BANDS = _ROLL_BANDS
 
     def rolling_cols(self) -> list[Col]:
-        r = self.rolling
-        cols = [Col("Ticker", lambda k: k, "text", 8, None, band="Fund", band_key="identity"),
-                Col("Fund", lambda k: r.names[k], "text", 36, None, band="Fund", band_key="identity")]
-        for key, lab, fmt, direction, band in stat_rows(r.windows):
-            w = int(key[1:].split("_")[0]) if key.startswith("r") else None
-            cols.append(Col(lab, lambda k, key=key: _clean(r.stats.at[key, k]), fmt, 11,
-                            None if direction == "none" else "dir", direction, band=band,
-                            band_key=self._ROLL_BANDS.get(w, "downside")))
-        return cols
+        return rolling_cols(self.rolling)
 
     def rolling_tabs(self):
         r = self.rolling
@@ -970,9 +1015,10 @@ class Writer:
         per = (f"{r.start.strftime('%b %Y')} - {r.end.strftime('%b %Y')}" if r.start is not None else "n/a")
         self.note(ws, 1, f"Rolling returns from monthly total returns (Morningstar Hypothetical export), "
                          f"{'common period' if r.period == 'common' else 'each fund over its own history'}: {per}. "
-                         "Windows over 12 months are annualised. Colours compare the funds on this tab. "
-                         + " ".join(r.notes))
-        self.table(ws, self.rolling_cols(), r.labels, top=2, metrics_down=True)
+                         f"Windows over 12 months are annualised. Risk-free: {r.rf_source}. Colours compare the "
+                         "series on this tab. " + " ".join(r.notes))
+        self.note(ws, 2, CALC_NOTE + " See Rolling Methodology for every formula and its source.")
+        self.table(ws, self.rolling_cols(), r.labels, top=3, metrics_down=True)
 
         # series: one block per window, months down, funds across
         ws = self._ws("Rolling Series", "2E5E8C")
@@ -1027,6 +1073,61 @@ class Writer:
                     cc = ws.cell(i, j, float(v))
                     cc.number_format, cc.font, cc.alignment = '0.00000"%"', st.font(size=9), CENTER
         ws.freeze_panes = "B3"
+        self._print_setup(ws)
+        self.rolling_matrices()
+        self.rolling_method()
+
+    def _matrix(self, ws: Worksheet, top: int, title: str, m: pd.DataFrame, fmt: str, lo: float, hi: float,
+                neutral: bool) -> int:
+        """Label x label matrix with static colour fills; returns the next free row."""
+        st = self.st
+        ws.cell(top, 1, title).font = st.font(bold=True, color=NAVY, size=11)
+        labs = list(m.index)
+        for j, k in enumerate(labs, start=2):
+            h = ws.cell(top + 1, j, k)
+            h.font, h.fill, h.alignment = st.font(bold=True, color="FFFFFF", size=9), st.fill(NAVY), HDR_ALIGN
+            ws.column_dimensions[get_column_letter(j)].width = 12
+        for i, a in enumerate(labs, start=top + 2):
+            h = ws.cell(i, 1, a)
+            h.font, h.fill = st.font(bold=True, color="FFFFFF", size=9), st.fill(NAVY)
+            for j, b in enumerate(labs, start=2):
+                v = _clean(m.at[a, b])
+                cc = ws.cell(i, j)
+                cc.alignment = CENTER
+                if v is None:
+                    cc.value, cc.fill, cc.font = "—", st.fill(MISSING_FILL), st.font(color="A0A6B0")
+                    continue
+                cc.value, cc.number_format, cc.font = v, FORMATS[fmt], st.font(size=9)
+                cc.fill = st.heat((v - lo) / (hi - lo) * 100.0, neutral=neutral)
+        return top + len(labs) + 3
+
+    def rolling_matrices(self):
+        r = self.rolling
+        ws = self._ws("Rolling Comparison", "2E5E8C")
+        ws.column_dimensions["A"].width = 26
+        self.note(ws, 1, f"{CALC_NOTE} Correlation of monthly returns over the months each pair shares (12+); "
+                         "head-to-head = % of the window ends two funds share at which the row fund was ahead.")
+        row = 3
+        if r.corr is not None and not r.corr.empty:
+            row = self._matrix(ws, row, f"Correlation of monthly returns {CALC_MARK}", r.corr, "ratio", -1.0, 1.0, True)
+        for w, m in r.h2h.items():
+            if m is not None and not m.empty:
+                row = self._matrix(ws, row, f"Head-to-head: % of {w}-month windows the row fund beat the column fund "
+                                            f"{CALC_MARK}", m, "pct", 0.0, 100.0, False)
+        self._print_setup(ws)
+
+    def rolling_method(self):
+        st = self.st
+        ws = self._ws("Rolling Methodology", "595959")
+        for k, (h, w) in enumerate(zip(["Statistic", "How FundLens calculates it", "Source"], [30, 110, 36]), start=1):
+            cc = ws.cell(1, k, h)
+            cc.font, cc.fill = st.font(bold=True, color="FFFFFF"), st.fill(NAVY)
+            ws.column_dimensions[get_column_letter(k)].width = w
+        for i, row in enumerate(ROLLING_METHOD, start=2):
+            for k, v in enumerate(row, start=1):
+                cc = ws.cell(i, k, v or None)
+                cc.font, cc.alignment = st.font(size=9, bold=(k == 1)), WRAP
+        ws.freeze_panes = "A2"
         self._print_setup(ws)
 
     # 3. Pillar scorecard ---------------------------------------------------------------------------
@@ -1344,7 +1445,7 @@ class Writer:
         act = [x for x in sec if f"{x}_active" in c.df]
         for x in act:
             cc = Col(c.d.by_id[x].label.replace(" %", ""), lambda t, k=f"{x}_active": self.v(t, k), "ratio", 9, "dir",
-                     "none", band="Active weight vs benchmark (pts)", band_key="returns")
+                     "none", band="Active weight vs benchmark (pts)", band_key="returns", calc=True)
             cols.append(cc)
         for x in chars:
             cols.append(self.metric_col(x, band="Equity portfolio statistics", band_key="consistency",
@@ -1568,7 +1669,7 @@ class Writer:
             m = c.d.by_id.get(stt.metric)
             pw = s.pillar_weights.get(stt.pillar, 0)
             psum = sum(x.weight for x in s.statuses if x.pillar == stt.pillar and x.status == "scored") or 1
-            vals = [s.pillar_labels[stt.pillar], m.label if m else stt.metric,
+            vals = [s.pillar_labels[stt.pillar], (f"{m.label} {CALC_MARK}" if m.derived else m.label) if m else stt.metric,
                     ", ".join(HORIZON_LABEL.get(x.rsplit("_", 1)[-1], x) if m and m.horizons else self.label(x)
                               for x in stt.columns) or "—",
                     dir_text(stt.metric), pw if stt.status == "scored" else None,
@@ -1594,7 +1695,8 @@ class Writer:
                 continue
             seen.add(m.id)
             r += 1
-            vals = ["Display", m.label, "", dir_text(m.id) if m.kind not in ("text", "date") else m.kind.title(),
+            vals = ["Display", f"{m.label} {CALC_MARK}" if m.derived else m.label, "",
+                    dir_text(m.id) if m.kind not in ("text", "date") else m.kind.title(),
                     None, None, None, "Display", None, m.description]
             for k, v in enumerate(vals, start=1):
                 cc = ws.cell(r, k, v)
@@ -1617,6 +1719,9 @@ class Writer:
         rows = [
             ("Purpose", f"Systematic, reproducible comparison of {c.category} {c.vehicle.lower().replace('etfs', 'ETFs')} for shortlisting. "
                         "A starting point for due diligence, not a recommendation."),
+            ("Calculated values", CALC_NOTE + " Marked: scores, ranks, tiers and diagnostics, metrics the engine derives "
+                                  "(e.g. capture spread, worst year, sector tilts) and every rolling-return statistic. "
+                                  "Unmarked: Morningstar's figures, only reformatted (units, layout, colour)."),
             ("Universe", (f"{c.meta['n_input']} funds in the input; {int(s.rank.notna().sum())} ranked in this workbook"
                           + (" (approved list only, re-ranked among themselves)." if c.kind == "approved" else ".")
                           + f" Screens: {scr if scr else 'none active'}; {len(c.excluded)} fund(s) excluded (see Data Quality).")),
@@ -1789,3 +1894,47 @@ def write_shortlist_workbook(c: Comparison, out_dir: str | Path, shortlists, pal
     Methodology, Data Quality)."""
     w = Writer(c, palette, "metrics_down", shortlists, combined, rolling)
     return _save(w.build_shortlists(), c, Path(out_dir) / shortlist_output_name(c))
+
+
+def rolling_output_name(r: Rolling) -> str:
+    end = r.end.strftime("%Y-%m") if r.end is not None else "undated"
+    return f"FundLens - Rolling Returns - {len(r.labels)} funds - {end}.xlsx"
+
+
+def write_rolling_workbook(r: Rolling, out_dir: str | Path, palette: str = "standard") -> Path:
+    """Rolling returns on their own (no comparison export needed): statistics, series, inputs, comparison
+    matrices, methodology and the accuracy-check log."""
+    w = Writer(None, palette, rolling=r)
+    w.rolling_tabs()
+    st = w.st
+    ws = w._ws("Data Quality", "8C4A3A")
+    for k, (h, wd) in enumerate(zip(["Severity", "Area", "Message"], [10, 16, 140]), start=1):
+        cc = ws.cell(1, k, h)
+        cc.font, cc.fill = st.font(bold=True, color="FFFFFF", size=9), st.fill(NAVY)
+        ws.column_dimensions[get_column_letter(k)].width = wd
+    row = 1
+    for e in (r.log.sorted() if r.log is not None else []):
+        row += 1
+        for k, v in enumerate([e.severity.upper(), e.area, e.message], start=1):
+            cc = ws.cell(row, k, v)
+            cc.font, cc.alignment = st.font(size=9), WRAP
+    if r.checks is not None and not r.checks.empty:
+        row += 2
+        ws.cell(row, 1, "Accuracy check (monthly returns re-compounded into Morningstar's printed years and quarters)"
+                ).font = st.font(bold=True, color=NAVY, size=11)
+        for _, c_ in r.checks.iterrows():
+            row += 1
+            ok = {True: "OK", False: "MISMATCH"}.get(c_["ok"], "not checked")
+            diff = "" if pd.isna(c_["max_diff_pts"]) else f"largest difference {c_['max_diff_pts']:.1e} pts"
+            ws.cell(row, 1, ok).font = st.font(size=9, bold=True)
+            ws.cell(row, 3, f"{c_['fund']}: {int(c_['periods_checked'])} periods checked {diff}").font = st.font(size=9)
+    w._print_setup(ws)
+    stamp = dt.datetime.combine(r.end.to_timestamp(how="end").date() if r.end is not None else dt.date(2000, 1, 1),
+                                dt.time())
+    w.wb.properties.creator = "FundLens"
+    w.wb.properties.title = "FundLens - Rolling Returns"
+    w.wb.properties.created = w.wb.properties.modified = stamp
+    path = Path(out_dir) / rolling_output_name(r)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    w.wb.save(path)
+    return path

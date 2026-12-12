@@ -134,7 +134,7 @@ def test_workbook_tabs(tmp_path, hypo_xls):
     hdr = next(i for i in range(1, 6) if ws.cell(i, 2).value == "Ticker")
     assert [ws.cell(hdr, k).value for k in range(3, 6)] == ["AAA", h.funds[1].name, h.funds[2].name]
     labels = [ws.cell(i, 2).value for i in range(hdr + 1, ws.max_row + 1)]
-    avg = hdr + 1 + labels.index("Average")
+    avg = hdr + 1 + labels.index("Average ƒ")                         # calculated by FundLens -> marked
     assert ws.cell(avg, 3).value == pytest.approx(r.stats.at["r12_mean", "AAA"])
     mr = wb["Monthly Returns (input)"]
     assert mr.cell(3, 1).value == "2023-02" and mr.cell(3, 2).value == pytest.approx(r.monthly.iloc[0, 0])
@@ -142,3 +142,4 @@ def test_workbook_tabs(tmp_path, hypo_xls):
     slim = openpyxl.load_workbook(write_shortlist_workbook(c, tmp_path / "slim", [{"name": "x", "tickers": ["AAA"]}],
                                                            rolling=r))
     assert "Rolling Returns" in slim.sheetnames
+    assert {"Rolling Comparison", "Rolling Methodology"} <= set(wb.sheetnames)

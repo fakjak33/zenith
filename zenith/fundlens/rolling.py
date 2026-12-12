@@ -26,6 +26,8 @@ import pandas as pd
 from .dictionary import norm_label
 from .ingest import Grid, is_missing, read_grids, to_date, to_number
 from .quality import QualityLog
+from .rolling_stats import (align_rf, correlation, drawdown_path, head_to_head, period_stats, relative_stats,
+                            window_stats)
 
 TOLERANCE = 0.01                 # pct points allowed between compounded months and Morningstar's own figure
 DEFAULT_WINDOWS = (12, 36, 60)
@@ -45,7 +47,8 @@ class FundSeries:
 
     @property
     def label(self) -> str:
-        return self.ticker or self.name
+        """Ticker, else the fund name without a trailing '(Market Return)' / '(NAV Return)' basis tag."""
+        return self.ticker or _BASIS_SUFFIX.sub("", self.name).strip() or self.name
 
 
 @dataclass
@@ -278,6 +281,17 @@ class Rolling:
     notes: list[str]
     log: QualityLog | None = None              # parse + accuracy-check log (for the Data Quality tab)
     checks: pd.DataFrame | None = None         # per fund: periods re-compounded, max difference, ok
+    rf: pd.Series | None = None                # risk-free monthly % used, PeriodIndex (M)
+    rf_source: str = ""                        # e.g. 'FRED TB3MS (3-month T-bill)' or 'fixed 2.00% a year'
+    bench: str | None = None                   # label of the series used as the benchmark, if any
+    corr: pd.DataFrame | None = None           # correlation of monthly returns (label x label)
+    h2h: dict[int, pd.DataFrame] = field(default_factory=dict)   # window -> % of shared windows row beat column
+    drawdown: pd.DataFrame | None = None       # PeriodIndex x label, drawdown from running peak (%)
+
+    @property
+    def peers(self) -> list[str]:
+        """Labels compared with each other (every series except the benchmark)."""
+        return [k for k in self.labels if k != self.bench]
 
 
 def rolling_window(s: pd.Series, w: int) -> pd.Series:
@@ -300,7 +314,11 @@ def max_drawdown(s: pd.Series) -> float | None:
     return float((wealth / wealth.cummax() - 1.0).min() * 100.0)
 
 
-def compute_rolling(funds: list[FundSeries], windows=DEFAULT_WINDOWS, period: str = "common") -> Rolling:
+def compute_rolling(funds: list[FundSeries], windows=DEFAULT_WINDOWS, period: str = "common",
+                    rf: pd.Series | None = None, rf_fixed: float = 0.0, rf_source: str = "",
+                    bench: str | None = None) -> Rolling:
+    """Rolling analysis. ``rf``: risk-free monthly % (e.g. ``rolling_stats.tbill_monthly``); months it does not
+    cover use ``rf_fixed`` (annual %). ``bench``: the fund *name* of the series to use as the benchmark."""
     labels, names, cols = [], {}, {}
     for f in funds:
         lab = f.label
@@ -329,17 +347,28 @@ def compute_rolling(funds: list[FundSeries], windows=DEFAULT_WINDOWS, period: st
         end = max(s.index.max() for s in cols.values())
         notes.append("Each fund over its own full history - periods differ, so compare with care.")
     monthly = pd.DataFrame(cols).sort_index()
+    bench_lab = next((lab for lab in labels if names[lab] == bench), None) if bench else None
+    peers = [k for k in labels if k != bench_lab]
+    rf_m, rf_notes = align_rf(rf, monthly.index, rf_fixed)
+    if not rf_source:
+        rf_source = "3-month T-bill" if rf is not None and not rf.dropna().empty else f"fixed {rf_fixed:.2f}% a year"
+    notes += rf_notes
 
     series = {}
+    h2h = {}
     stats: dict[str, dict[str, float | None]] = {}
     for w in windows:
         roll = pd.DataFrame({k: rolling_window(s, w) for k, s in cols.items() if len(s) >= w}).sort_index()
         roll = roll.reindex(columns=[k for k in labels if k in roll.columns])
         series[w] = roll
+        h2h[w] = head_to_head(roll) if roll.shape[1] >= 2 else pd.DataFrame()
+        cash = rolling_window(rf_m, w) if len(rf_m) >= w else None
+        broll = roll[bench_lab] if bench_lab and bench_lab in roll else None
         short = [k for k in labels if len(cols[k]) < w]
         if short:
             notes.append(f"{w}-month windows need {w} months: not available for {', '.join(short)}.")
-        multi = roll[roll.notna().sum(axis=1) >= 2]
+        proll = roll[[k for k in peers if k in roll.columns]]
+        multi = proll[proll.notna().sum(axis=1) >= 2]
         best = multi.idxmax(axis=1) if not multi.empty else pd.Series(dtype=object)
         med = multi.median(axis=1)
         for k in labels:
@@ -354,6 +383,7 @@ def compute_rolling(funds: list[FundSeries], windows=DEFAULT_WINDOWS, period: st
             st[f"r{w}_pos"] = float((r > 0).mean() * 100) if n else None
             st[f"r{w}_std"] = float(r.std(ddof=1)) if n > 1 else None
             st[f"r{w}_latest"] = float(r.iloc[-1]) if n else None
+            st.update(window_stats(r, w, len(cols[k]), cash, broll if k != bench_lab else None))
             if k in multi and multi[k].notna().any():
                 m = multi[k].notna()
                 st[f"r{w}_first"] = float((best[m] == k).mean() * 100)
@@ -372,44 +402,101 @@ def compute_rolling(funds: list[FundSeries], windows=DEFAULT_WINDOWS, period: st
               "p_pos": float((s > 0).mean() * 100) if n else None,
               "p_worst": float(s.min()) if n else None,
               "p_best": float(s.max()) if n else None}
+        st.update(period_stats(s, rf_m))
+        st.update(relative_stats(s, cols[bench_lab], rf_m) if bench_lab and k != bench_lab
+                  else relative_stats(pd.Series(dtype=float), pd.Series(dtype=float), rf_m))
         for key, v in st.items():
             stats.setdefault(key, {})[k] = None if v is None or (isinstance(v, float) and math.isnan(v)) else float(v)
     stats_df = pd.DataFrame(stats).T.reindex(columns=labels)
-    return Rolling(labels, names, monthly, tuple(windows), period, start, end, series, stats_df, notes)
+    if bench_lab:
+        notes.append(f"Benchmark: {bench_lab}. Peer rankings (% ranked 1st, % above group median) leave it out.")
+    dd = pd.DataFrame({k: drawdown_path(s) for k, s in cols.items()}).sort_index() if cols else pd.DataFrame()
+    return Rolling(labels, names, monthly, tuple(windows), period, start, end, series, stats_df, notes,
+                   rf=rf_m, rf_source=rf_source, bench=bench_lab, corr=correlation(monthly), h2h=h2h, drawdown=dd)
 
 
 # --------------------------------------------------------------------------- presentation spec
-def stat_rows(windows) -> list[tuple[str, str, str, str, str]]:
-    """(key, label, format, good direction, band) in display order. Formats follow render_xlsx.FORMATS."""
+def stat_rows(windows, bench: str | None = None) -> list[tuple[str, str, str, str, str]]:
+    """(key, label, format, good direction, band) in display order. Formats follow render_xlsx.FORMATS.
+    Benchmark-relative rows appear only when ``bench`` (the benchmark's label) is given."""
     out = []
     for w in windows:
         band = f"{w}-month rolling return" + (" (annualised)" if w > 12 else "")
         out += [(f"r{w}_mean", "Average", "pct", "higher", band),
                 (f"r{w}_median", "Median", "pct", "higher", band),
                 (f"r{w}_min", "Worst window", "pct", "higher", band),
+                (f"r{w}_p5", "5th percentile", "pct", "higher", band),
+                (f"r{w}_p25", "25th percentile", "pct", "higher", band),
+                (f"r{w}_p75", "75th percentile", "pct", "higher", band),
+                (f"r{w}_p95", "95th percentile", "pct", "higher", band),
                 (f"r{w}_max", "Best window", "pct", "higher", band),
-                (f"r{w}_pos", "% of windows positive", "pct", "higher", band),
-                (f"r{w}_first", "% of windows ranked 1st", "pct", "higher", band),
-                (f"r{w}_above", "% of windows above group median", "pct", "higher", band),
+                (f"r{w}_es5", "Average of worst 5% of windows", "pct", "higher", band),
+                (f"r{w}_width", "Tail width: 95th - 5th percentile (pts)", "ratio", "lower", band),
                 (f"r{w}_std", "Std dev of rolling returns (pts)", "ratio", "lower", band),
-                (f"r{w}_latest", "Latest window", "pct", "higher", band),
-                (f"r{w}_n", "Windows", "int", "none", band)]
+                (f"r{w}_skew", "Skewness of rolling returns", "ratio", "higher", band),
+                (f"r{w}_kurt", "Excess kurtosis of rolling returns", "ratio", "lower", band),
+                (f"r{w}_pos", "% of windows positive", "pct", "higher", band),
+                (f"r{w}_cash", "% of windows beating T-bills", "pct", "higher", band),
+                (f"r{w}_first", "% of windows ranked 1st", "pct", "higher", band),
+                (f"r{w}_above", "% of windows above group median", "pct", "higher", band)]
+        if bench:
+            out += [(f"r{w}_beat", f"% of windows beating {bench}", "pct", "higher", band),
+                    (f"r{w}_xs_mean", f"Average excess vs {bench} (pts)", "ratio", "higher", band),
+                    (f"r{w}_xs_min", f"Worst excess vs {bench} (pts)", "ratio", "higher", band)]
+        out += [(f"r{w}_latest", "Latest window", "pct", "higher", band),
+                (f"r{w}_n", "Windows", "int", "none", band),
+                (f"r{w}_indep", "Non-overlapping windows", "int", "none", band)]
     band = "Monthly returns over the period"
     out += [("p_ann_ret", "Annualised return", "pct", "higher", band),
             ("p_ann_vol", "Annualised volatility", "pct", "lower", band),
             ("p_max_dd", "Max drawdown", "pct", "higher", band),
+            ("p_underwater", "Longest drawdown (months below a prior peak)", "int", "lower", band),
+            ("p_ulcer", "Ulcer index", "ratio", "lower", band),
             ("p_pos", "% of months positive", "pct", "higher", band),
             ("p_worst", "Worst month", "pct", "higher", band),
             ("p_best", "Best month", "pct", "higher", band),
             ("p_months", "Months", "int", "none", band)]
+    band = "Risk-adjusted (monthly, vs 3-month T-bills)"
+    out += [("p_sharpe", "Sharpe ratio", "ratio", "higher", band),
+            ("p_sortino", "Sortino ratio", "ratio", "higher", band),
+            ("p_omega", "Omega ratio", "ratio", "higher", band),
+            ("p_calmar", "Calmar ratio", "ratio", "higher", band),
+            ("p_martin", "Martin ratio (return over Ulcer index)", "ratio", "higher", band),
+            ("p_mrar", "Risk-adjusted return (MRAR, gamma 2)", "pct", "higher", band),
+            ("p_psr", "Probability Sharpe > 0 (PSR)", "pct", "higher", band),
+            ("p_downdev", "Downside deviation (annualised)", "pct", "lower", band),
+            ("p_rf_ann", "T-bill return over the period (annualised)", "pct", "none", band)]
+    band = "Tails and shape (monthly returns)"
+    out += [("p_skew", "Skewness", "ratio", "higher", band),
+            ("p_kurt", "Excess kurtosis", "ratio", "lower", band),
+            ("p_var95", "VaR 95%, 1 month (historical)", "pct", "higher", band),
+            ("p_cvar95", "CVaR 95%, 1 month (expected shortfall)", "pct", "higher", band),
+            ("p_mvar95", "Modified VaR 95% (Cornish-Fisher)", "pct", "higher", band),
+            ("p_ac1", "Lag-1 autocorrelation", "ratio", "none", band)]
+    if bench:
+        band = f"Relative to {bench} (monthly returns)"
+        out += [("b_excess", "Excess return, annualised (pts)", "ratio", "higher", band),
+                ("b_corr", "Correlation", "ratio", "none", band),
+                ("b_beta", "Beta", "ratio", "none", band),
+                ("b_alpha", "Alpha (annualised)", "pct", "higher", band),
+                ("b_r2", "R-squared", "ratio", "none", band),
+                ("b_te", "Tracking error (annualised)", "pct", "none", band),
+                ("b_ir", "Information ratio", "ratio", "higher", band),
+                ("b_up", "Up capture", "ratio", "higher", band),
+                ("b_down", "Down capture", "ratio", "lower", band),
+                ("b_capratio", "Capture ratio (up / down)", "ratio", "higher", band),
+                ("b_bat", "Batting average (% of months ahead)", "pct", "higher", band),
+                ("b_months", "Months compared", "int", "none", band)]
     return out
 
 
 def analyse(h: Hypo, tickers: dict[str, str | None] | None = None, windows=DEFAULT_WINDOWS,
-            period: str = "common") -> Rolling:
-    """Rolling statistics for a parsed export, labelled by ticker where one is assigned."""
+            period: str = "common", rf: pd.Series | None = None, rf_fixed: float = 0.0, rf_source: str = "",
+            bench: str | None = None) -> Rolling:
+    """Rolling statistics for a parsed export, labelled by ticker where one is assigned. ``bench`` is a fund name
+    from the export (see ``compute_rolling`` for ``rf``)."""
     funds = [FundSeries(f.name, f.file, f.monthly, f.years, f.quarters, (tickers or {}).get(f.name) or None)
              for f in h.funds]
-    r = compute_rolling(funds, windows, period)
+    r = compute_rolling(funds, windows, period, rf, rf_fixed, rf_source, bench)
     r.log, r.checks = h.log, h.checks
     return r

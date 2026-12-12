@@ -21,7 +21,7 @@ def _frame(c, palette: str, heat_css) -> tuple[pd.DataFrame, pd.DataFrame, dict,
     items = w.order
     values, css, fam, fmt = {}, {}, {}, {}
     for col in cols:
-        h = col.header.replace("\n", " ")
+        h = col.title.replace("\n", " ")
         while h in values:                                  # headers must be unique
             h += " "
         vals = [_clean(col.get(t)) for t in items]
@@ -40,7 +40,8 @@ def render_data(c, palette: str, heat_css) -> None:
     groups = list(dict.fromkeys(f for h, f in fam.items() if h not in ident))
     st.caption("Every metric in your upload, as it is: no priorities, weights, screens or ranks. Click a column "
                "header to sort. Colours compare all funds in each column: green = better where the metric has a good "
-               "direction, red = worse, blue = neutral (no good/bad), grey — = no data.")
+               "direction, red = worse, blue = neutral (no good/bad), grey — = no data. ƒ = calculated by FundLens "
+               "from the upload (not a figure printed by Morningstar).")
 
     f1, f2 = st.columns([1, 3])
     q = f1.text_input("Search ticker / name", key="fl_dv_q")

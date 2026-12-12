@@ -102,7 +102,7 @@ def _fmt(v, col) -> str:
 
 def metrics_down_frame(cols, items: list, palette: str, heat_css) -> tuple[pd.DataFrame, pd.DataFrame]:
     """(display strings, css) for a metrics-down table: the workbook's own column getters and colours."""
-    rows, css, labels, bands = [], [], [], []
+    rows, css, labels, bands, calc = [], [], [], [], []
     tick_col = next((col for col in cols if col.header == "Ticker"), None)
     heads = [_clean(tick_col.get(t)) for t in items] if tick_col else [str(t) for t in items]
     for col in cols:
@@ -110,7 +110,8 @@ def metrics_down_frame(cols, items: list, palette: str, heat_css) -> tuple[pd.Da
             continue
         vals = [_clean(col.get(t)) for t in items]
         heat = _scope_scores(col, vals, None)
-        labels.append(col.header.replace("\n", " "))
+        labels.append(col.title.replace("\n", " "))
+        calc.append(col.calc)
         bands.append(col.band or "")
         rows.append([_fmt(v, col) for v in vals])
         neutral = col.color == "dir" and col.direction == "none"
@@ -121,16 +122,16 @@ def metrics_down_frame(cols, items: list, palette: str, heat_css) -> tuple[pd.Da
     # group (band) shown once per run, like the workbook's merged column A
     disp.insert(0, "Group", [b if i == 0 or b != bands[i - 1] else "" for i, b in enumerate(bands)])
     style = pd.DataFrame(css, columns=heads)
-    style.insert(0, "Metric", "font-weight:600")
+    style.insert(0, "Metric", [f"font-weight:600;color:{T.violet}" if k else "font-weight:600" for k in calc])
     style.insert(0, "Group", f"color:{T.muted}")
     return disp, style
 
 
-def show_metrics_down(disp: pd.DataFrame, css: pd.DataFrame, max_height: int = 560) -> None:
+def show_metrics_down(disp: pd.DataFrame, css: pd.DataFrame, max_height: int = 560, metric_width: str = "medium") -> None:
     st.dataframe(disp.style.apply(lambda _: css, axis=None), hide_index=True, width="stretch",
                  height=min(36 * (len(disp) + 1) + 4, max_height),
                  column_config={"Group": st.column_config.TextColumn(width="medium", pinned=True),
-                                "Metric": st.column_config.TextColumn(width="medium", pinned=True)})
+                                "Metric": st.column_config.TextColumn(width=metric_width, pinned=True)})
 
 
 def preview_table(c, x: dict, palette: str, heat_css,
