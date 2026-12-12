@@ -1,27 +1,27 @@
 {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-12",
   "dimensions": {
     "monetary": {
-      "composite_z": -0.424,
+      "composite_z": -0.522,
       "coverage_n": 3,
       "min_coverage": 3,
-      "state": "Neutral",
+      "state": "Restrictive",
       "indicators": [
         {
           "id": "DFF",
           "label": "Effective Fed Funds Rate",
-          "raw_value": 3.89,
-          "z": -0.731,
+          "raw_value": 4.14,
+          "z": -0.862,
           "direction": -1,
-          "rising": true,
+          "rising": false,
           "lag_days": 0,
           "freq": "D"
         },
         {
           "id": "REAL_FFR",
           "label": "Real Fed Funds Rate (DFF - core PCE YoY)",
-          "raw_value": 1.1138,
-          "z": -0.742,
+          "raw_value": 1.3638,
+          "z": -0.871,
           "direction": -1,
           "rising": false,
           "lag_days": 30,
@@ -30,8 +30,8 @@
         {
           "id": "T10Y3M",
           "label": "10y-3m Curve",
-          "raw_value": 0.54,
-          "z": 0.199,
+          "raw_value": 0.51,
+          "z": 0.168,
           "direction": 1,
           "rising": false,
           "lag_days": 0,
@@ -40,7 +40,7 @@
       ]
     },
     "liquidity": {
-      "composite_z": -0.107,
+      "composite_z": 0.031,
       "coverage_n": 2,
       "min_coverage": 3,
       "state": "Insufficient coverage",
@@ -48,8 +48,8 @@
         {
           "id": "NET_LIQ",
           "label": "Fed Net Liquidity (WALCL - RRP - TGA)",
-          "raw_value": 13.254,
-          "z": -0.097,
+          "raw_value": 116.038,
+          "z": 0.178,
           "direction": 1,
           "rising": true,
           "lag_days": 0,
@@ -68,7 +68,7 @@
       ]
     },
     "credit": {
-      "composite_z": 0.71,
+      "composite_z": 0.696,
       "coverage_n": 5,
       "min_coverage": 3,
       "state": "Easy / Expansionary",
@@ -76,8 +76,8 @@
         {
           "id": "BAA10Y",
           "label": "Baa Corporate - 10y Treasury Spread",
-          "raw_value": 1.55,
-          "z": 1.104,
+          "raw_value": 1.56,
+          "z": 1.078,
           "direction": -1,
           "rising": false,
           "lag_days": 0,
@@ -86,8 +86,8 @@
         {
           "id": "AAA10Y",
           "label": "Aaa Corporate - 10y Treasury Spread",
-          "raw_value": 1.07,
-          "z": 0.317,
+          "raw_value": 1.09,
+          "z": 0.239,
           "direction": -1,
           "rising": false,
           "lag_days": 0,
@@ -96,8 +96,8 @@
         {
           "id": "TOTCI",
           "label": "Commercial & Industrial Loans",
-          "raw_value": 11.4625,
-          "z": 0.969,
+          "raw_value": 11.728,
+          "z": 1.002,
           "direction": 1,
           "rising": true,
           "lag_days": 10,
@@ -126,7 +126,7 @@
       ]
     },
     "financial_conditions": {
-      "composite_z": -0.097,
+      "composite_z": -0.293,
       "coverage_n": 4,
       "min_coverage": 3,
       "state": "Neutral",
@@ -164,8 +164,8 @@
         {
           "id": "VIXCLS",
           "label": "VIX",
-          "raw_value": 20.73,
-          "z": -0.279,
+          "raw_value": 26.23,
+          "z": -1.066,
           "direction": -1,
           "rising": false,
           "lag_days": 0,
@@ -222,7 +222,7 @@
       ]
     },
     "volatility": {
-      "composite_z": 0.582,
+      "composite_z": 0.631,
       "coverage_n": 3,
       "min_coverage": 3,
       "state": "Elevated / Expansion",
@@ -230,8 +230,8 @@
         {
           "id": "OVXCLS",
           "label": "Oil Volatility (OVX)",
-          "raw_value": 37.04,
-          "z": -0.218,
+          "raw_value": 36.71,
+          "z": -0.236,
           "direction": 1,
           "rising": false,
           "lag_days": 0,
@@ -240,8 +240,8 @@
         {
           "id": "GVZCLS",
           "label": "Gold Volatility (GVZ)",
-          "raw_value": 29.93,
-          "z": 2.156,
+          "raw_value": 30.9,
+          "z": 2.312,
           "direction": 1,
           "rising": true,
           "lag_days": 0,
@@ -250,8 +250,8 @@
         {
           "id": "TLT_RVOL",
           "label": "TLT Realized Volatility (MOVE proxy)",
-          "raw_value": 12.1894,
-          "z": -0.193,
+          "raw_value": 12.2596,
+          "z": -0.181,
           "direction": 1,
           "rising": true,
           "lag_days": 0,
