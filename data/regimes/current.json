@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-14",
   "disclaimer": "REGIMES classifies growth/inflation and six secondary macro dimensions from free FRED data (no API key), plus empirical transition probabilities, regime-conditional asset/factor performance, historical analogs and calibration vs NBER's recession dating. This is a NOVEL composite with limited out-of-sample track record — see its evidence-strength badge and the Accuracy tab. A regime call is a probabilistic read of many indicators, never a certainty, and never investment advice.",
   "latest_month": "2026-12-31",
   "regime": "Overheating",
   "raw_regime": "Goldilocks / Reflation",
   "transitioning": true,
   "streak_months": 1,
-  "confidence": 37.9,
+  "confidence": 12.9,
   "growth": {
     "rising": true,
     "breadth": 0.5454545454545454,
@@ -128,16 +128,16 @@
   },
   "inflation": {
     "rising": false,
-    "breadth": 0.16666666666666666,
-    "n_rising": 2,
+    "breadth": 0.4166666666666667,
+    "n_rising": 5,
     "n_total": 12,
-    "z": 0.007,
+    "z": 0.076,
     "indicators": [
       {
         "id": "CPIAUCSL",
         "label": "CPI (headline)",
-        "raw_value": 3.5104,
-        "z": 0.078,
+        "raw_value": 3.4245,
+        "z": 0.035,
         "direction": 1,
         "rising": false,
         "lag_days": 12,
@@ -146,10 +146,10 @@
       {
         "id": "CPILFESL",
         "label": "Core CPI",
-        "raw_value": 2.4369,
-        "z": -0.482,
+        "raw_value": 2.6877,
+        "z": -0.311,
         "direction": 1,
-        "rising": false,
+        "rising": true,
         "lag_days": 12,
         "freq": "M"
       },
@@ -196,8 +196,8 @@
       {
         "id": "T10YIE",
         "label": "10y Breakeven Inflation",
-        "raw_value": 2.09,
-        "z": -0.099,
+        "raw_value": 2.08,
+        "z": -0.128,
         "direction": 1,
         "rising": false,
         "lag_days": 0,
@@ -216,8 +216,8 @@
       {
         "id": "EXPINF1YR",
         "label": "Cleveland Fed 1y Inflation Expectation",
-        "raw_value": 3.0421,
-        "z": 1.1,
+        "raw_value": 3.3146,
+        "z": 1.474,
         "direction": 1,
         "rising": true,
         "lag_days": 5,
@@ -236,20 +236,20 @@
       {
         "id": "CUSR0000SEHA",
         "label": "CPI Shelter",
-        "raw_value": 2.5325,
-        "z": -0.954,
+        "raw_value": 2.7547,
+        "z": -0.831,
         "direction": 1,
-        "rising": false,
+        "rising": true,
         "lag_days": 12,
         "freq": "M"
       },
       {
         "id": "CUSR0000SASLE",
         "label": "CPI Services less Energy",
-        "raw_value": 3.0101,
-        "z": -0.466,
+        "raw_value": 3.3561,
+        "z": -0.231,
         "direction": 1,
-        "rising": false,
+        "rising": true,
         "lag_days": 12,
         "freq": "M"
       }
@@ -259,8 +259,8 @@
     "score": -0.2,
     "growth_slope": -0.0151,
     "growth_r2": 0.321,
-    "infl_slope": 0.0012,
-    "infl_r2": 0.0,
-    "narrative": "Growth signals have weakened over the trailing 6 months (trend R²=0.32) while inflation signals have accelerated (trend R²=0.00)."
+    "infl_slope": 0.0146,
+    "infl_r2": 0.066,
+    "narrative": "Growth signals have weakened over the trailing 6 months (trend R²=0.32) while inflation signals have accelerated (trend R²=0.07)."
   }
 }
