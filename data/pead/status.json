@@ -1,11 +1,12 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "is_trading_day": true,
   "reaction_days_processed": [
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-17"
   ],
-  "n_history_rows": 5059,
-  "n_active": 497,
+  "n_history_rows": 5061,
+  "n_active": 499,
   "universe": {
     "n": 1007,
     "source": "stale:vanguard_vone"
@@ -22,6 +23,11 @@
     {
       "segment": "nasdaq(2026-12-15)",
       "ok": true,
+      "n": 21
+    },
+    {
+      "segment": "nasdaq(2026-12-16)",
+      "ok": true,
       "n": 19
     },
     {
@@ -30,42 +36,54 @@
       "n": 19
     },
     {
+      "segment": "nasdaq(2026-12-17)",
+      "ok": true,
+      "n": 30
+    },
+    {
       "segment": "upcoming_calendar",
       "ok": true,
-      "n": 14
+      "n": 10
     },
     {
       "segment": "prices",
       "ok": true,
-      "n": 510,
-      "requested": 511,
+      "n": 514,
+      "requested": 515,
       "error": ""
     },
     {
       "segment": "sheet(2026-12-16)",
+      "ok": true,
+      "n": 5,
+      "eligible": 2,
+      "picks_added": 2
+    },
+    {
+      "segment": "sheet(2026-12-17)",
       "ok": false,
       "error": "no reaction bars yet — retry tomorrow"
     },
     {
       "segment": "evaluate",
       "ok": true,
-      "n": 0
+      "n": 11
     },
     {
       "segment": "eap_evaluate",
       "ok": true,
-      "n": 0
+      "n": 5
     },
     {
       "segment": "next_earn_refresh",
       "ok": true,
-      "n": 4
+      "n": 2
     },
     {
       "segment": "eap_refresh",
       "ok": true,
-      "n": 14,
-      "tracked": 9924
+      "n": 10,
+      "tracked": 9929
     }
   ]
 }
