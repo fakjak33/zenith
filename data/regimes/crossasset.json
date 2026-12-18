@@ -1,37 +1,37 @@
 {
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-18",
   "trends": {
     "SPY": {
-      "trend_3m": -0.086,
+      "trend_3m": -0.0703,
       "direction": "down"
     },
     "TLT": {
-      "trend_3m": 0.0171,
-      "direction": "up"
+      "trend_3m": -0.0028,
+      "direction": "down"
     },
     "GLD": {
-      "trend_3m": -0.1647,
+      "trend_3m": -0.1486,
       "direction": "down"
     },
     "DBC": {
-      "trend_3m": -0.1312,
+      "trend_3m": -0.1041,
       "direction": "down"
     },
     "UUP": {
-      "trend_3m": 0.0743,
+      "trend_3m": 0.0653,
       "direction": "up"
     },
     "IWM": {
-      "trend_3m": -0.0863,
+      "trend_3m": -0.0686,
       "direction": "down"
     }
   },
   "breadth": {
     "available": true,
-    "cyclicals_avg": -1.179,
-    "defensives_avg": 0.801,
+    "cyclicals_avg": -0.918,
+    "defensives_avg": 0.994,
     "cyclicals_leading": false,
-    "as_of": "2026-12-17"
+    "as_of": "2026-12-18"
   },
   "confirmation": {
     "checks": [
@@ -44,8 +44,8 @@
       {
         "check": "Small-cap vs Large-cap (risk appetite proxy)",
         "expects": "small-caps outperforming",
-        "observed": "large-caps outperforming",
-        "confirms": false
+        "observed": "small-caps outperforming",
+        "confirms": true
       },
       {
         "check": "Gold trend (inflation-hedge proxy)",
@@ -56,8 +56,8 @@
       {
         "check": "Long Treasuries (rate-expectation proxy)",
         "expects": "rising (yields down)",
-        "observed": "rising",
-        "confirms": true
+        "observed": "falling",
+        "confirms": false
       }
     ],
     "n_confirming": 2,
@@ -72,9 +72,9 @@
       "note": "Independent evidence disagrees with the classifier's read here — worth investigating why (market anticipation, a false signal, or a genuine transition the slower-moving macro data hasn't caught up to yet)."
     },
     {
-      "flag": "Small-cap vs Large-cap (risk appetite proxy)",
-      "classifier_expects": "small-caps outperforming",
-      "market_shows": "large-caps outperforming",
+      "flag": "Long Treasuries (rate-expectation proxy)",
+      "classifier_expects": "rising (yields down)",
+      "market_shows": "falling",
       "note": "Independent evidence disagrees with the classifier's read here — worth investigating why (market anticipation, a false signal, or a genuine transition the slower-moving macro data hasn't caught up to yet)."
     }
   ]
