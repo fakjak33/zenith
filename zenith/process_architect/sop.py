@@ -45,7 +45,10 @@ class SOP:
     undefined: int = 0
 
 
-def _calendar(state: dict, c: dict) -> list[tuple[str, str]]:
+def calendar_weeks(state: dict, c: dict | None = None) -> dict:
+    """Week numbers behind the operating calendar: form, deadline, wholesale (weeks before the
+    decision, from the chosen a3a / a4a params or their defaults) and shortlist = max(wholesale - 1, 1)."""
+    c = c or M.content()
     vals = {}
     for name, ref in c["calendar"]["refs"].items():
         q = M.find_question(ref["question"], c)
@@ -59,7 +62,11 @@ def _calendar(state: dict, c: dict) -> list[tuple[str, str]]:
         vals["shortlist"] = max(float(vals["wholesale"]) - 1, 1)
     except (TypeError, ValueError):
         vals["shortlist"] = 1
-    txt = {k: M.fmt_value(v) for k, v in vals.items()}
+    return vals
+
+
+def _calendar(state: dict, c: dict) -> list[tuple[str, str]]:
+    txt = {k: M.fmt_value(v) for k, v in calendar_weeks(state, c).items()}
     return [(M.PLACEHOLDER.sub(lambda m: txt.get(m.group(1), m.group(0)), r["when"]), r["activity"])
             for r in c["calendar"]["rows"]]
 

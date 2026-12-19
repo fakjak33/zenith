@@ -278,6 +278,54 @@
  ],
  "records_note": "Templates: see Appendix A of the Manager Selection & Review Process Guide.",
  "disclaimer": "This procedure is a process framework for investment professionals, not investment advice. Thresholds are firm-calibrated parameters subject to annual review under the firm's governance and compliance policies.",
+ "evidence": {
+  "strike_simulation": {
+   "title": "Probability of firing within 5 years",
+   "note": "200,000 simulated managers per skill level; annual tracking error 4%; quarterly excess returns independent and normal; skill = constant IR. Source: Manager Selection & Review Process Guide, section 05.",
+   "levels": [
+    {
+     "label": "IR +0.50",
+     "sub": "strong skill"
+    },
+    {
+     "label": "IR +0.25",
+     "sub": "modest skill"
+    },
+    {
+     "label": "IR 0",
+     "sub": "no skill"
+    },
+    {
+     "label": "IR −0.25",
+     "sub": "negative skill"
+    }
+   ],
+   "tests": [
+    {
+     "id": "strike",
+     "label": "3 consecutive lagging quarters",
+     "option": "m1b",
+     "values": [
+      0.57,
+      0.68,
+      0.79,
+      0.87
+     ]
+    },
+    {
+     "id": "rolling_ir",
+     "label": "Rolling 3-yr IR < −0.5, confirmed 2 qtrs",
+     "option": "m2a",
+     "values": [
+      0.08,
+      0.17,
+      0.32,
+      0.5
+     ]
+    }
+   ]
+  }
+ },
  "stages": [
   {
    "id": "g",

@@ -20,15 +20,14 @@ import streamlit as st
 
 from .. import ui_kit as uk
 from ..config import THEME as T
-from ..viz.tree import outline_tree
 from . import model as M
 from . import sop as SOPGEN
+from . import visuals as V
 
 STATE = "pa_state"
 CUR = "pa_cur"                    # canonical open stage ("P" = profile, stage id, "OUT")
 W = "pa:"                         # prefix of every widget key on this page
 RC = {"rec": T.teal, "ok": T.ice, "cau": T.amber, "no": T.coral}
-RSHORT = {"rec": "REC", "ok": "OK", "cau": "CAUTION", "no": "NOT ADV."}
 STATUS = {"": "○", "part": "◐", "done": "●"}
 
 # Zenith-only pointers shown under a question (the standalone builder has no FUNDLENS).
@@ -176,14 +175,30 @@ def _css(state: dict, stage: dict | None) -> str:
         'div[data-testid="stColumn"]:has(.st-key-pa_mapbox)>div[data-testid="stVerticalBlock"]{height:100%}',
         'div[data-testid="stLayoutWrapper"]:has(>.st-key-pa_navbox),'
         'div[data-testid="stLayoutWrapper"]:has(>.st-key-pa_mapbox){position:sticky;top:3.9rem;z-index:2}',
-        ".st-key-pa_mapscroll{height:auto !important;max-height:calc(100vh - 21rem) !important}",
+        ".st-key-pa_mapscroll{height:auto !important;max-height:max(9rem, calc(100vh - 43rem)) !important}",
+        # cards: quiet until chosen; chips stay small mono outlines
+        f'div[class*="st-key-pa_c_"] .pa-tag{{opacity:.55}}',
+        f'div[class*="st-key-pa_c_"] [data-testid="stCheckbox"] p{{font-size:.8rem;font-weight:600;'
+        f'letter-spacing:.01em;line-height:1.4}}',
+        f".pa-cap{{font-size:.62rem;color:{T.faint};line-height:1.55;margin:.35rem 0 0 0}}",
+        f".pa-cap b{{color:{T.muted};font-weight:400}}",
+        f".pa-chips{{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.45rem 0 .1rem 0}}",
+        f".pa-chip{{display:inline-flex;gap:.4rem;align-items:center;font-size:.6rem;letter-spacing:.12em;"
+        f"color:{T.muted};text-transform:uppercase}}",
+        f".pa-chip i{{width:.6rem;height:.6rem;display:block;border:1px solid}}",
+        f".pa-cal{{display:grid;grid-template-columns:.55rem 5.2rem 1fr;gap:.42rem .6rem;font-size:.66rem;"
+        f"color:{T.muted};align-items:center;margin-top:.4rem}}",
+        f".pa-cal i{{width:.55rem;height:.55rem;display:block}}",
+        f".pa-cal b{{color:{T.text};font-weight:400;white-space:nowrap}}",
+        f".pa-sub{{font-size:.6rem;letter-spacing:.18em;color:{T.faint};margin:.1rem 0 .2rem 0}}",
     ]
     if stage is not None:              # chosen cards take their rating's colour
         for r in M.active(state, stage):
             for o in M.chosen(state, r.q):
                 c = RC[o["rating"]]
                 rules.append(f".st-key-pa_c_{o['id']}{{border-color:{c} !important;"
-                             f"background:{uk.rgba(c, 0.045)} !important}}")
+                             f"background:{uk.rgba(c, 0.045)} !important;box-shadow:inset 2px 0 0 {c}}}"
+                             f".st-key-pa_c_{o['id']} .pa-tag{{opacity:1}}")
     return "<style>" + "".join(rules) + "</style>"
 
 
@@ -364,6 +379,7 @@ def _stage(stage: dict, state: dict) -> None:
     st.markdown(f'<div class="pa-head"><span class="n">{_e(stage["num"])}</span><span class="t">'
                 f'{_e(stage["title"].upper())}</span><span class="w">{_e(stage["when"])}</span></div>'
                 f'<div class="pa-intro">{_e(stage["intro"])}</div>', unsafe_allow_html=True)
+    _signature(stage["id"], state)
     for q in stage["questions"]:
         _question(q, state)
     a, _, b = st.columns([1, 1, 1])
@@ -377,6 +393,83 @@ def _stage(stage: dict, state: dict) -> None:
              type="primary", width="stretch")
 
 
+def _chips(items: list[tuple[str, str]]) -> str:
+    return '<div class="pa-chips">' + "".join(
+        f'<span class="pa-chip"><i style="border-color:{c};background:{uk.rgba(c, 0.25)}"></i>{_e(t)}</span>'
+        for c, t in items) + "</div>"
+
+
+def _calendar_panel(state: dict, tag: str = "LIVE FROM YOUR WEEKS") -> None:
+    with st.container(border=True, key="pa_sig_clock"):
+        st.markdown(uk.title("REVIEW CYCLE", T.amber, tag), unsafe_allow_html=True)
+        a, b = st.columns([1.05, 1], vertical_alignment="center")
+        a.markdown(V.clock_svg(state), unsafe_allow_html=True)
+        legend = V.clock_parts(state)[4]
+        b.markdown('<div class="pa-cal">' + "".join(
+            f'<i style="background:{c}"></i><b>WK {_e(w)}</b><span>{_e(t)}</span>' for c, w, t in legend)
+            + '</div><div class="pa-cap">Weeks count back from the decision meeting (week 0). The proposal '
+              'form, deadline and wholesale-day weeks follow your choices in stage 02. Monitoring runs '
+              'continuously; the policy review and decision audit are annual.</div>', unsafe_allow_html=True)
+
+
+def _signature(sid: str, state: dict) -> None:
+    """One signature visual for the stages where a picture carries the argument."""
+    if sid == "m":
+        sim = M.content()["evidence"]["strike_simulation"]
+        with st.container(border=True, key="pa_sig_strike"):
+            st.markdown(uk.title("WHY STRIKES ARE A FLAG, NOT AN EXIT", T.coral, "FIRED WITHIN 5 YRS"),
+                        unsafe_allow_html=True)
+            st.markdown(V.strike_svg(state), unsafe_allow_html=True)
+            st.markdown(_chips([(T.coral, sim["tests"][0]["label"]), (T.teal, sim["tests"][1]["label"])])
+                        + f'<div class="pa-cap">The 3-strike rule removes a strong manager (IR +0.5) more than '
+                          f'half the time and barely separates skill from luck. The rolling-IR test flags 8% of '
+                          f'skilled managers but half of the negative-skill ones. <b>{_e(sim["note"])}</b></div>',
+                        unsafe_allow_html=True)
+    elif sid == "a":
+        _calendar_panel(state)
+    elif sid == "s":
+        with st.container(border=True, key="pa_sig_funnel"):
+            st.markdown(uk.title("THE FUNNEL", T.violet, "UNIVERSE → 10 SLOTS"), unsafe_allow_html=True)
+            st.markdown(V.funnel_svg(state), unsafe_allow_html=True)
+            plan = V.slot_plan(state)
+            codes = [c for c in V.SLOT_NAMES if c in plan]
+            st.markdown(_chips([(V.SLOT_COLORS[c], f"{c} · {V.SLOT_NAMES[c]} ×{plan.count(c)}") for c in codes])
+                        + '<div class="pa-cap">Bands and slots redraw as you choose the universe (stage 03), '
+                          'screens, ranking and slot plan below. With batches on, every export carries the '
+                          'same anchor in slot 1, so results compare across batches.</div>',
+                        unsafe_allow_html=True)
+
+
+def _sop_css() -> str:
+    """The SOP preview in the app's own type: tokens only (the download keeps white paper)."""
+    return (f"<style>.pa-sop{{font-family:{T.font_body};color:{T.text};font-size:.78rem;line-height:1.65;"
+            f"padding:.4rem .9rem 1rem .9rem}}"
+            f".pa-sop h1{{font-size:1.35rem;font-weight:300;letter-spacing:.06em;line-height:1.3;margin:.2rem 0 .4rem 0}}"
+            f".pa-sop h2{{font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;"
+            f"margin:1.6rem 0 .6rem 0;padding:0 0 .35rem .6rem;border-bottom:1px solid {T.line};"
+            f"border-left:2px solid {T.teal}}}"
+            f".pa-sop h2 .when-h{{color:{T.faint};font-weight:400;letter-spacing:.1em}}"
+            f".pa-sop .meta{{font-size:.62rem;letter-spacing:.12em;color:{T.muted};border-top:1px solid {T.line};"
+            f"border-bottom:1px solid {T.line};padding:.45rem 0;margin:.4rem 0 1rem 0;line-height:1.9}}"
+            f".pa-sop .meta b{{color:{T.faint};font-weight:400}}"
+            f".pa-sop .cl{{margin:0 0 .6rem 0}}.pa-sop .cl .h{{color:{T.teal};font-weight:600}}"
+            f".pa-sop .sub{{margin-left:1.4rem}}.pa-sop .undef{{color:{T.amber}}}"
+            f".pa-sop .rat{{font-size:.68rem;color:{T.muted};border-left:1px solid {T.line};padding-left:.6rem;"
+            f"margin:.1rem 0 .7rem 0}}"
+            f".pa-sop ul{{margin:.25rem 0 .4rem 0;padding-left:1.1rem}}.pa-sop li::marker{{color:{T.faint}}}"
+            f".pa-sop table{{width:100%;border-collapse:collapse;font-size:.68rem;margin:.3rem 0 .8rem 0}}"
+            f".pa-sop th{{font-size:.58rem;letter-spacing:.14em;color:{T.muted};text-align:left;font-weight:400;"
+            f"border-bottom:1px solid {T.faint};padding:.3rem .4rem;text-transform:uppercase}}"
+            f".pa-sop td{{border-bottom:1px solid {T.line};padding:.3rem .4rem;vertical-align:top}}"
+            f".pa-sop td.when{{white-space:nowrap;color:{T.amber}}}"
+            f".pa-sop .dev{{border-left:2px solid {T.amber};background:{uk.rgba(T.amber, 0.06)};"
+            f"padding:.4rem .7rem;margin:.35rem 0}}"
+            f".pa-sop .sig{{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.4rem;margin-top:1.6rem;"
+            f"font-size:.6rem;letter-spacing:.14em;color:{T.faint}}}"
+            f".pa-sop .sig div{{border-top:1px solid {T.muted};padding-top:.3rem}}"
+            f".pa-sop .small,.pa-sop .disc{{font-size:.62rem;color:{T.faint}}}</style>")
+
+
 def _output(state: dict) -> None:
     st.markdown('<div class="pa-head"><span class="n">→</span><span class="t">GENERATE SOP</span>'
                 '<span class="w">OUTPUT</span></div>', unsafe_allow_html=True)
@@ -384,15 +477,14 @@ def _output(state: dict) -> None:
     rat = o1.toggle("Include rationale", value=True, key="pa_opt_rat")
     play = o2.toggle("Sleeve playbook", value=True, key="pa_opt_play")
     doc = SOPGEN.build(state, rationale=rat, playbook=play)
-    cnt = M.counts(state)
-    st.markdown(uk.kpis([
-        {"label": "Open clauses", "value": doc.undefined, "sub": "print 'Not yet defined'",
-         "color": T.amber if doc.undefined else T.teal},
-        {"label": "Deviations", "value": len(doc.deviations), "sub": "caution / not advised",
-         "color": T.coral if doc.deviations else T.teal},
-        {"label": "Recommended", "value": cnt["rec"], "sub": "options chosen", "color": T.teal},
-        {"label": "Acceptable", "value": cnt["ok"], "sub": "options chosen", "color": T.ice},
-    ]), unsafe_allow_html=True)
+    f1, f2 = st.columns([1, 1.35], gap="small")
+    with f1, st.container(border=True, key="pa_sig_print"):
+        st.markdown(uk.title("PROCESS FINGERPRINT", T.teal, "YOUR PATH"), unsafe_allow_html=True)
+        st.markdown(V.orbit_svg(state, False, None, size=420), unsafe_allow_html=True)
+        st.markdown('<div class="pa-cap">Inner ring: stages 00–09 (teal = complete, amber = partly answered). '
+                    'Middle: questions. Outer: your choices, coloured by rating.</div>', unsafe_allow_html=True)
+    with f2:
+        _calendar_panel(state, "OPERATING CALENDAR")
     if doc.undefined:
         open_ = M.undefined(state)
         by_stage: dict[str, int] = {}
@@ -409,46 +501,43 @@ def _output(state: dict) -> None:
     d2.download_button("DOWNLOAD .HTML", SOPGEN.document(doc, firm), file_name=SOPGEN.filename(state, "html"),
                        mime="text/html", width="stretch", key="pa_dl_html")
     st.caption("The .html file is a printable page: open it and use Print → Save as PDF.")
-    with st.container(border=True, height=760):
-        st.markdown(uk.title("PREVIEW", T.teal, "MARKDOWN"), unsafe_allow_html=True)
-        # headings two levels down so the preview reads at panel scale; $ is not maths here
-        st.markdown(re.sub(r"^(#{1,2}) ", lambda m: "#" * (len(m.group(1)) + 2) + " ", doc.md, flags=re.M)
-                    .replace("$", "\\$"))
-
-
-def _tree_nodes(state: dict, all_branches: bool, cur: str) -> list[dict]:
-    def q_node(q: dict) -> dict:
-        sel = set(M.selected(state, q))
-        shown = [o for o in q["options"] if all_branches or o["id"] in sel]
-        kids = []
-        for o in shown:
-            on = o["id"] in sel
-            kids.append({"label": o["label"], "mark": "dot" if on else "ring", "color": RC[o["rating"]],
-                         "dim": not on, "tip": f"{o['label']} · {M.content()['ratings'][o['rating']]}",
-                         "children": [q_node(ch) for ch in (o.get("children") or [])] if on else []})
-        if not kids:
-            kids = [{"label": "— unanswered", "dim": True}]
-        return {"label": q["title"], "children": kids}
-    return [{"label": s["title"].split(":")[0], "prefix": s["num"], "mark": "tick", "strong": True,
-             "color": T.amber if s["id"] == cur else T.teal,
-             "children": [q_node(q) for q in s["questions"]]} for s in M.content()["stages"]]
+    with st.container(border=True, height=820):
+        st.markdown(uk.title("PREVIEW", T.teal, "AS IT WILL READ"), unsafe_allow_html=True)
+        st.html(_sop_css() + f'<div class="pa-sop">{doc.html}</div>')
 
 
 def _map(state: dict, cur: str) -> None:
+    stage = M.stage_by_id(cur)
     with st.container(border=True, key="pa_mapbox"):
-        st.markdown(uk.title("DECISION MAP", T.teal), unsafe_allow_html=True)
-        cnt = M.counts(state)
-        st.markdown(uk.kpis([{"label": RSHORT[k], "value": cnt[k], "color": RC[k]} for k in M.RATINGS]),
-                    unsafe_allow_html=True)
+        st.markdown(uk.title("DECISION MAP", T.teal, "LIVE"), unsafe_allow_html=True)
         _seed(W + "map", "MY PATH")
-        mode = st.segmented_control("Map", ["MY PATH", "ALL BRANCHES"], key=W + "map",
+        mode = st.segmented_control("Map", ["MY PATH", "ALL"], key=W + "map",
                                     label_visibility="collapsed") or "MY PATH"
+        st.markdown(V.orbit_svg(state, mode == "ALL", cur, size=400), unsafe_allow_html=True)
+        st.markdown(_chips([(RC[k], M.content()["ratings"][k].lower()) for k in M.RATINGS]),
+                    unsafe_allow_html=True)
+        st.markdown(f'<div class="pa-sub">{"STAGE " + _e(stage["num"]) + " · YOUR PATH" if stage else "ALL STAGES · YOUR PATH"}</div>',
+                    unsafe_allow_html=True)
         with st.container(height=640, border=False, key="pa_mapscroll"):
-            st.markdown(outline_tree(_tree_nodes(state, mode == "ALL BRANCHES", cur), width=330),
-                        unsafe_allow_html=True)
-        st.markdown('<div class="pa-leg">' + "".join(
-            f'<span style="color:{RC[k]}">● {_e(M.content()["ratings"][k].lower())}</span>' for k in M.RATINGS)
-            + "</div>", unsafe_allow_html=True)
+            st.markdown(V.outline_svg(state, stage, width=330), unsafe_allow_html=True)
+
+
+def _health(state: dict) -> None:
+    """Process-health strip: rating mix, stages complete, open clauses."""
+    cnt = M.counts(state)
+    stages = M.content()["stages"]
+    done = sum(1 for s_ in stages if M.stage_status(state, s_) == "done")
+    open_ = len(M.undefined(state))
+    st.markdown(uk.kpis(
+        [{"label": "Recommended", "value": cnt["rec"], "sub": "choices", "color": T.teal},
+         {"label": "Acceptable", "value": cnt["ok"], "sub": "choices", "color": T.ice},
+         {"label": "Caution", "value": cnt["cau"], "sub": "need a justification", "color": T.amber},
+         {"label": "Not advised", "value": cnt["no"], "sub": "need a justification", "color": T.coral},
+         {"label": "Stages complete", "value": f"{done}/{len(stages)}", "sub": "every visible question answered",
+          "color": T.text},
+         {"label": "Open clauses", "value": open_, "sub": "print 'Not yet defined'",
+          "color": T.amber if open_ else T.teal}]), unsafe_allow_html=True)
+    st.markdown('<div style="height:.6rem"></div>', unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------------- page --
@@ -458,7 +547,12 @@ def render() -> None:
     stage = M.stage_by_id(cur)
     st.markdown(_css(state, stage), unsafe_allow_html=True)
     _toolbar(state)
-    left, main, right = st.columns([1.05, 3.2, 1.55], gap="medium")
+    _health(state)
+    if cur == "OUT":        # the fingerprint replaces the map: give the output the full width
+        left, main = st.columns([0.95, 4.65], gap="medium")
+        right = None
+    else:
+        left, main, right = st.columns([0.95, 2.95, 1.7], gap="medium")
     with left:
         _nav(state)
     with main:
@@ -468,8 +562,9 @@ def render() -> None:
             _output(state)
         else:
             _profile(state)
-    with right:
-        _map(state, cur)
+    if right is not None:
+        with right:
+            _map(state, cur)
     if st.session_state.get("pa_last_cur", cur) != cur:      # new stage: start it at the top
         st.html(f'<script data-stage="{_e(cur)}">(document.querySelector(\'[data-testid="stMain"]\')'
                 f"||document.scrollingElement).scrollTo({{top:0}});</script>", unsafe_allow_javascript=True)

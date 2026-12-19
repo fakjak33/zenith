@@ -16,6 +16,8 @@ from streamlit.testing.v1 import AppTest
 from zenith.process_architect import model as M
 from zenith.process_architect import sop as SOP
 from zenith.process_architect import sync_html
+from zenith.process_architect import visuals as V
+from zenith.viz import process as PV
 from zenith.viz.tree import outline_tree
 
 FIX = Path(__file__).parent / "fixtures" / "process_architect"
@@ -230,6 +232,62 @@ def test_outline_tree_is_well_formed_and_truncates_with_tooltip():
     minidom.parseString(outline_tree([]))
 
 
+def _clean_svg(svg: str) -> None:
+    minidom.parseString(svg)
+    assert not re.search(r"(?<![a-z])(nan|-?inf)(?![a-z])", svg.lower())
+
+
+@pytest.mark.parametrize("which", ["fresh", "recommended"])
+def test_signature_visuals_are_well_formed(which):
+    s = M.fresh() if which == "fresh" else M.recommended(M.fresh())
+    for svg in (V.orbit_svg(s, False, None), V.orbit_svg(s, True, "m"), V.outline_svg(s, None),
+                V.outline_svg(s, M.stage_by_id("s")), V.clock_svg(s), V.funnel_svg(s), V.strike_svg(s)):
+        _clean_svg(svg)
+    assert ">0%<" in V.orbit_svg(M.fresh(), False, None)
+    assert ">100%<" in V.orbit_svg(M.recommended(M.fresh()), False, None)
+
+
+def test_orbit_keeps_its_shape_between_path_and_all_branches():
+    s = M.recommended(M.fresh())
+    path, every = V.orbit_tree(s, False, "m"), V.orbit_tree(s, True, "m")
+    assert [n["weight"] for n in path] == [n["weight"] for n in every]
+    assert [q["weight"] for n in path for q in n["children"]] == \
+           [q["weight"] for n in every for q in n["children"]]
+    assert sum(1 for n in path if n.get("stroke")) == 1                 # current stage outlined
+    leaves = lambda t: sum(len(q["children"]) for n in t for q in n["children"])   # noqa: E731
+    assert leaves(every) > leaves(path)
+
+
+def test_slot_plan_follows_the_allocation_choice():
+    assert V.slot_plan(M.fresh()) == ["?"] * 10
+    s = M.recommended(M.fresh())
+    assert V.slot_plan(s) == ["A", "I", "P", "P", "C", "C", "C", "C", "C", "W"]
+    s["par"].update({"s3a.p": 9, "s3a.w": 3})                          # clamped to 4 and 3
+    assert V.slot_plan(s) == ["A", "I", "P", "P", "P", "P", "C", "W", "W", "W"]
+    s["par"]["s3a.p"] = "abc"                                          # bad input falls back to default
+    assert V.slot_plan(s).count("P") == 2
+    M.toggle(s, "s3", "s3b")
+    assert V.slot_plan(s) == ["A"] + ["C"] * 9
+
+
+def test_clock_follows_calendar_weeks_and_widens_for_an_early_form():
+    s = M.recommended(M.fresh())
+    lo, hi, spans, points, legend = V.clock_parts(s)
+    assert (lo, hi) == (-9, 4) and len(legend) == 7
+    assert [p["week"] for p in points] == [-8, -6, -5, -4, 0]
+    s["par"]["a3a.w"] = 11
+    lo, _, spans, points, _ = V.clock_parts(s)
+    assert lo == -12 and spans[0]["start"] == -11 and points[0]["week"] == -11
+    _clean_svg(V.clock_svg(s))
+
+
+def test_process_viz_handles_edge_inputs():
+    _clean_svg(PV.orbit([], big="0%"))
+    _clean_svg(PV.cycle_clock(-9, 4, [], []))
+    _clean_svg(PV.funnel([], [], batches=1))
+    _clean_svg(PV.paired_bars([("A", "a")], [{"label": "x", "values": [1.4], "color": "currentColor"}]))
+
+
 # ----------------------------------------------------------------- the page --
 
 SRC = "from zenith.process_architect import view\nview.render()\n"
@@ -273,6 +331,7 @@ def test_page_smoke_choose_calibrate_generate():
     at.radio[0].set_value("OUT").run()
     assert not at.exception, [e.value for e in at.exception]
     md = " ".join(str(m.value) for m in at.markdown)
+    md += " ".join(h.proto.body for h in at.get("html"))              # the SOP preview
     assert "Rolling 48-month information ratio" in md and "Escalate via the monthly risk call." in md
     assert "GENERATE SOP" in md
 
