@@ -481,7 +481,7 @@ def test_nav_registry_covers_every_page():
             "NIGHT & DAY", "HOLDINGS", "MOMENTUM", "ETF MOMENTUM", "TREND FOLLOWING", "CLEAN BETA",
             "IDEAS", "REGIMES", "INDEX", "EPHEMERIS", "OPTIONS VAULT", "VOL SCREENER", "VOL SURFACE",
             "STRATEGY INDICES", "THETA RUN", "LAB", "ML LAB", "PORTFOLIO", "OPTIONS LAB", "ETF LAB", "ACCUMULATION", "LIBRARY", "LEARN",
-            "ARCHIVE", "SOURCES", "FUNDLENS", "CONSTRUCT"} == labels
+            "ARCHIVE", "SOURCES", "FUNDLENS", "CONSTRUCT", "PROCESS ARCHITECT"} == labels
     slugs = [f.slug for f in nav.FEATURES]
     assert len(slugs) == len(set(slugs)) and "home" not in slugs
     assert set(f.group for f in nav.FEATURES) <= set(nav.GROUPS)
@@ -491,7 +491,7 @@ def test_nav_registry_covers_every_page():
     "today", "brief", "regimes", "nightday", "cas", "momentum", "etf-momentum", "trend",
     "factor-momentum", "edge", "pead", "pretom", "ideas", "clean-beta", "holdings",
     "options-vault", "vol-screener", "vol-surface", "strategy-indices", "theta-run", "ephemeris", "index",
-    "archive", "sources"])
+    "archive", "sources", "process-architect"])
 def test_every_nav_page_renders(slug):
     at = AppTest.from_string("\n".join([
         "from zenith import nav",

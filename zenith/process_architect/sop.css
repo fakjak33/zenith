@@ -1,0 +1,39 @@
+/* PROCESS ARCHITECT · printable SOP (the downloaded .html). A white paper document for
+   print / Save as PDF, so it does not use the dark app theme. Mirrors the .paper styles
+   in docs/allocator-process/decision_tree.html. */
+:root { --mono: "JetBrains Mono", Consolas, ui-monospace, monospace; --sans: Inter, "Segoe UI", Arial, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #e9eaec; }
+.paper { background: #fff; color: #111418; max-width: 8.5in; margin: 24px auto 60px; padding: .75in .8in;
+  font: 10.5pt/1.55 var(--sans); box-shadow: 0 0 0 1px #222; }
+.paper h1 { font: 700 22pt/1.15 var(--mono); margin: 0 0 6px; letter-spacing: -.01em; }
+.paper h2 { font: 700 13pt var(--mono); margin: 22px 0 6px; border-bottom: 1.2px solid #111418; padding-bottom: 4px;
+  break-after: avoid; }
+.paper h2 .when-h { font-weight: 400; color: #5b616b; font-size: 9pt; }
+.paper .meta { font: 9pt/1.8 var(--mono); color: #5b616b; border-top: 1px solid #d9dce1;
+  border-bottom: 1px solid #d9dce1; padding: 8px 0; margin: 10px 0 16px; }
+.paper .meta b { color: #111418; font-weight: 600; }
+.paper p { margin: 0 0 7px; }
+.paper .cl { margin: 0 0 9px; }
+.paper .cl.note { margin-top: -5px; }
+.paper .cl .h { font-weight: 600; }
+.paper .undef { color: #a3262a; }
+.paper .rat { font-size: 9pt; color: #5b616b; border-left: 2px solid #d9dce1; padding-left: 8px; margin: 3px 0 6px; }
+.paper .sub { margin-left: 18px; }
+.paper table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6px 0 12px; }
+.paper th { font: 600 8pt var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #5b616b; text-align: left;
+  border-bottom: 1.2px solid #111418; padding: 4px 6px; }
+.paper td { border-bottom: 1px solid #d9dce1; padding: 4px 6px; vertical-align: top; }
+.paper td.when { white-space: nowrap; font-family: var(--mono); }
+.paper .dev { border-left: 3px solid #a15c00; background: #faf6ef; padding: 6px 10px; margin: 6px 0; }
+.paper .sig { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 28px; font: 9pt var(--mono);
+  color: #5b616b; }
+.paper .sig div { border-top: 1px solid #111418; padding-top: 4px; }
+.paper ul { margin: 0 0 8px; padding-left: 18px; }
+.paper .small { font-size: 9pt; color: #5b616b; }
+.paper .disc { font-size: 8pt; color: #8a8f98; margin-top: 22px; }
+@media print {
+  @page { size: Letter; margin: .7in; }
+  html, body { background: #fff; }
+  .paper { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+}
