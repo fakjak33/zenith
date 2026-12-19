@@ -1,0 +1,2914 @@
+{
+ "schema": 1,
+ "title": "Process Architect: Manager Selection SOP Builder",
+ "ratings": {
+  "rec": "RECOMMENDED",
+  "ok": "ACCEPTABLE",
+  "cau": "CAUTION",
+  "no": "NOT ADVISED"
+ },
+ "profile_fields": [
+  {
+   "id": "firm",
+   "label": "Firm / team name",
+   "type": "text",
+   "placeholder": "Model Portfolio Team"
+  },
+  {
+   "id": "author",
+   "label": "Prepared by",
+   "type": "text",
+   "placeholder": ""
+  },
+  {
+   "id": "approver",
+   "label": "Approving body",
+   "type": "text",
+   "placeholder": "Investment Committee"
+  },
+  {
+   "id": "date",
+   "label": "Effective date",
+   "type": "date",
+   "placeholder": ""
+  },
+  {
+   "id": "version",
+   "label": "Version",
+   "type": "text",
+   "placeholder": "1.0"
+  },
+  {
+   "id": "models",
+   "label": "Number of model portfolios",
+   "type": "text",
+   "placeholder": ""
+  },
+  {
+   "id": "data",
+   "label": "Data sources & tools",
+   "type": "text",
+   "placeholder": "e.g., Morningstar, internal analytics"
+  },
+  {
+   "id": "system",
+   "label": "Model tracking system",
+   "type": "text",
+   "placeholder": ""
+  }
+ ],
+ "vehicles": [
+  "Mutual funds",
+  "ETFs",
+  "CITs",
+  "SMAs",
+  "Interval funds",
+  "Private funds"
+ ],
+ "default_vehicles": [
+  "Mutual funds",
+  "ETFs"
+ ],
+ "sleeves": [
+  {
+   "id": "uslc",
+   "name": "US large core",
+   "role": "Core · passive default",
+   "metrics": "Fee, tracking difference, IR, active share vs. fee",
+   "red_flags": "Closet indexing (active share < 60% at an active fee)",
+   "question": "Does any active fund clear the hurdle over the index ETF net of fees?"
+  },
+  {
+   "id": "usgv",
+   "name": "US growth / value",
+   "role": "Style tilt · either",
+   "metrics": "Factor-adjusted alpha, style purity, downside capture",
+   "red_flags": "'Alpha' that is all factor exposure; drift into the opposite style",
+   "question": "Is it better than a cheap factor or style ETF?"
+  },
+  {
+   "id": "ussm",
+   "name": "US small / mid",
+   "role": "Return enhancer · active OK",
+   "metrics": "Capacity vs. AUM, active share, quality and profitability tilt, liquidity",
+   "red_flags": "Fast inflows, refusal to soft-close, mid-cap creep",
+   "question": "Is the edge still possible at the current asset size?"
+  },
+  {
+   "id": "intl",
+   "name": "International developed",
+   "role": "Core / diversifier · either",
+   "metrics": "Country and currency attribution, EM exposure, hedging policy",
+   "red_flags": "Benchmark mismatch (EAFE vs. ACWI ex-US); off-benchmark EM bets",
+   "question": "Is excess return from stock selection, or from country and currency bets?"
+  },
+  {
+   "id": "em",
+   "name": "Emerging markets",
+   "role": "Return enhancer · active OK",
+   "metrics": "Country concentration, governance screens, drawdowns",
+   "red_flags": "Undisclosed frontier and SOE exposure; single-country dominance",
+   "question": "How did it behave in EM drawdowns (2015, 2018, 2022)?"
+  },
+  {
+   "id": "core",
+   "name": "Core bonds",
+   "role": "Ballast · either",
+   "metrics": "Duration match, equity correlation, downside capture in equity selloffs, non-index share",
+   "red_flags": "Yield bias: beating the Agg with credit beta that fails in crises",
+   "question": "Does it still diversify equities when equities fall?"
+  },
+  {
+   "id": "short",
+   "name": "Short / ultra-short",
+   "role": "Liquidity · either",
+   "metrics": "Credit quality, liquidity profile, 2020 stress drawdown",
+   "red_flags": "Reaching for yield in ABS and corporates",
+   "question": "Would it hold value in a liquidity crunch?"
+  },
+  {
+   "id": "hy",
+   "name": "High yield / bank loans",
+   "role": "Income · active OK",
+   "metrics": "Default experience, CCC share, drawdown and recovery, liquidity",
+   "red_flags": "CCC concentration; illiquid holdings",
+   "question": "Is the yield pickup worth the tail risk?"
+  },
+  {
+   "id": "multi",
+   "name": "Multisector bond",
+   "role": "Income / total return · active",
+   "metrics": "Factor decomposition (duration, credit, EM, FX), drawdown",
+   "red_flags": "Unconstrained risk taking that is hard to see from outside",
+   "question": "Which risk premia drive returns, and do they double up with other sleeves?"
+  },
+  {
+   "id": "muni",
+   "name": "Municipal bonds",
+   "role": "Tax-advantaged income · either",
+   "metrics": "Tax-equivalent yield, credit, state concentration, AMT",
+   "red_flags": "Credit reach; illiquid holdings",
+   "question": "Is the after-tax yield worth the credit risk for our clients?"
+  },
+  {
+   "id": "tips",
+   "name": "TIPS / inflation",
+   "role": "Inflation hedge · passive default",
+   "metrics": "Real duration, tracking difference",
+   "red_flags": "Duration mismatch dressed up as alpha",
+   "question": "Does it match the inflation-hedging job?"
+  },
+  {
+   "id": "reit",
+   "name": "REITs / real assets",
+   "role": "Diversifier · either",
+   "metrics": "Property-sector mix, index methodology, correlation to equity",
+   "red_flags": "Heavy tilt toward one sector",
+   "question": "Does it diversify, or is it equity beta under another name?"
+  },
+  {
+   "id": "cmdty",
+   "name": "Commodities",
+   "role": "Inflation / diversifier · rules-based",
+   "metrics": "Index construction (roll method, collateral), energy weight",
+   "red_flags": "Contango drag hidden by the headline index",
+   "question": "Is the methodology robust to the futures curve?"
+  },
+  {
+   "id": "alts",
+   "name": "Liquid alternatives",
+   "role": "Diversifier · active",
+   "metrics": "Correlation to 60/40, crisis behavior, fee, transparency, Sortino",
+   "red_flags": "Hidden equity beta; smoothed returns; high fees for beta",
+   "question": "What does it do that a bond/equity mix can't?"
+  },
+  {
+   "id": "idx",
+   "name": "Index ETFs (any sleeve)",
+   "role": "Any · passive",
+   "metrics": "Tracking difference, TE, index rules, securities lending, spread",
+   "red_flags": "Poorly designed index; thin liquidity",
+   "question": "Which index is better? The methodology matters more than the wrapper."
+  },
+  {
+   "id": "factor",
+   "name": "Factor / smart beta",
+   "role": "Tilt · rules-based",
+   "metrics": "Factor purity, turnover, implementation cost",
+   "red_flags": "Factor crowding; data-mined backtests",
+   "question": "Is the live record consistent with the backtest?"
+  }
+ ],
+ "calendar": {
+  "refs": {
+   "form": {
+    "question": "a3",
+    "option": "a3a",
+    "param": "w",
+    "default": 8
+   },
+   "deadline": {
+    "question": "a3",
+    "option": "a3a",
+    "param": "d",
+    "default": 6
+   },
+   "wholesale": {
+    "question": "a4",
+    "option": "a4a",
+    "param": "w",
+    "default": 5
+   }
+  },
+  "rows": [
+   {
+    "when": "Continuous",
+    "activity": "Monitor qualitative events; refresh bench; log proposals"
+   },
+   {
+    "when": "Qtr-end +5 days",
+    "activity": "Refresh holding scorecards; assign watch tiers"
+   },
+   {
+    "when": "Week −{form}",
+    "activity": "Send standard proposal form"
+   },
+   {
+    "when": "Week −{deadline}",
+    "activity": "Proposal deadline; set agenda by materiality"
+   },
+   {
+    "when": "Week −{wholesale}",
+    "activity": "Wholesale day; define universes; hard screens"
+   },
+   {
+    "when": "Week −{shortlist}",
+    "activity": "Composite ranking; 10-slot shortlist; rolling exports"
+   },
+   {
+    "when": "Week −4 to −2",
+    "activity": "Comparative analysis; narrow to finalists"
+   },
+   {
+    "when": "Week −3 to −1",
+    "activity": "Qualitative diligence; independent scoring"
+   },
+   {
+    "when": "Week 0",
+    "activity": "Decision meeting; premortem; vote; memo"
+   },
+   {
+    "when": "Week +1 to +4",
+    "activity": "Implementation; communications; decision log"
+   },
+   {
+    "when": "Annual",
+    "activity": "Policy review; decision audit; recalibration"
+   }
+  ]
+ },
+ "records": [
+  "A1 Proposal intake form",
+  "A2 Quarterly monitoring scorecard",
+  "A3 Shortlist worksheet",
+  "A4 Finalist scorecard",
+  "A5 One-page decision memo",
+  "Decision log",
+  "Proposal log & conflicts register"
+ ],
+ "records_note": "Templates: see Appendix A of the Manager Selection & Review Process Guide.",
+ "disclaimer": "This procedure is a process framework for investment professionals, not investment advice. Thresholds are firm-calibrated parameters subject to annual review under the firm's governance and compliance policies.",
+ "evidence": {
+  "strike_simulation": {
+   "title": "Probability of firing within 5 years",
+   "note": "200,000 simulated managers per skill level; annual tracking error 4%; quarterly excess returns independent and normal; skill = constant IR. Source: Manager Selection & Review Process Guide, section 05.",
+   "levels": [
+    {
+     "label": "IR +0.50",
+     "sub": "strong skill"
+    },
+    {
+     "label": "IR +0.25",
+     "sub": "modest skill"
+    },
+    {
+     "label": "IR 0",
+     "sub": "no skill"
+    },
+    {
+     "label": "IR −0.25",
+     "sub": "negative skill"
+    }
+   ],
+   "tests": [
+    {
+     "id": "strike",
+     "label": "3 consecutive lagging quarters",
+     "option": "m1b",
+     "values": [
+      0.57,
+      0.68,
+      0.79,
+      0.87
+     ]
+    },
+    {
+     "id": "rolling_ir",
+     "label": "Rolling 3-yr IR < −0.5, confirmed 2 qtrs",
+     "option": "m2a",
+     "values": [
+      0.08,
+      0.17,
+      0.32,
+      0.5
+     ]
+    }
+   ]
+  }
+ },
+ "stages": [
+  {
+   "id": "g",
+   "num": "00",
+   "title": "Governance foundation",
+   "when": "SET ONCE · REVIEW ANNUALLY",
+   "intro": "The rules every later step is judged against. Set them before any comparison starts, so the decision criteria can't be bent to fit a favorite fund.",
+   "questions": [
+    {
+     "id": "g1",
+     "title": "Review cadence",
+     "type": "single",
+     "prompt": "How often is each sleeve examined, and how deeply?",
+     "why": "A full review of every sleeve every quarter spreads effort thin and encourages reacting to noise. Monitoring every quarter plus a rotating deep-dive gives full coverage without churn.",
+     "options": [
+      {
+       "id": "g1a",
+       "label": "Quarterly monitoring + rotating annual deep-dive",
+       "rating": "rec",
+       "desc": "Every holding is scored each quarter; a subset of sleeves gets a full re-underwriting each quarter so every sleeve is covered within 12 months.",
+       "sop": "All holdings are monitored quarterly. In addition, {n} sleeves per quarter receive a full category-wide re-underwriting on a rotating schedule ordered by materiality (model weight × active risk), so every sleeve is re-underwritten at least once every 12 months regardless of triggers.",
+       "evidence": "CFA Institute manager-selection framework; institutional consultant practice",
+       "params": [
+        {
+         "id": "n",
+         "label": "Deep-dives / quarter",
+         "type": "number",
+         "default": 3
+        }
+       ]
+      },
+      {
+       "id": "g1b",
+       "label": "Quarterly full review of every sleeve",
+       "rating": "ok",
+       "desc": "Thorough, but heavy. Risk of shallow work and churn.",
+       "sop": "Every sleeve receives a full comparative review each quarter."
+      },
+      {
+       "id": "g1c",
+       "label": "Semi-annual review cycle",
+       "rating": "ok",
+       "desc": "Less effort; slower to react to qualitative events (pair with continuous event monitoring).",
+       "sop": "Sleeves are reviewed semi-annually; qualitative events are monitored continuously between cycles."
+      },
+      {
+       "id": "g1d",
+       "label": "Event-driven only",
+       "rating": "cau",
+       "desc": "No scheduled re-underwriting. Incumbents can go unexamined for years.",
+       "sop": "Sleeves are reviewed only when a trigger fires."
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "title": "Decision rights",
+     "type": "single",
+     "prompt": "Who proposes, who reviews, who approves?",
+     "why": "Separating who proposes from who approves, and recording dissent, is the core of procedural prudence and of a process you can market.",
+     "options": [
+      {
+       "id": "g2a",
+       "label": "Investment committee vote, minutes recorded",
+       "rating": "rec",
+       "desc": "Specialist proposes; committee (quorum) approves; dissent recorded.",
+       "sop": "The investment specialist prepares recommendations; the Investment Committee approves changes by majority vote with a quorum of {q} members. Minutes record the decision, the rationale and any dissent.",
+       "params": [
+        {
+         "id": "q",
+         "label": "Quorum",
+         "type": "number",
+         "default": 3
+        }
+       ]
+      },
+      {
+       "id": "g2b",
+       "label": "Specialist recommends, CIO approves",
+       "rating": "ok",
+       "desc": "Faster; relies on one approver.",
+       "sop": "The investment specialist recommends; the CIO approves or rejects in writing."
+      },
+      {
+       "id": "g2c",
+       "label": "Single decision-maker",
+       "rating": "cau",
+       "desc": "No independent check on judgment.",
+       "sop": "A single decision-maker selects and approves changes."
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "title": "Sleeve job description contents",
+     "type": "multi",
+     "prompt": "What does each sleeve's written mandate define?",
+     "why": "A written job for each sleeve is the main defence against hindsight bias. Funds are judged on fit to the job, not on recent results.",
+     "lead": "Each sleeve's written job description defines:",
+     "options": [
+      {
+       "id": "g3a",
+       "label": "Role in the model",
+       "rating": "rec",
+       "desc": "Core, diversifier, return enhancer, income, inflation hedge.",
+       "sop": "the sleeve's role in the model (core, diversifier, return enhancer, income, inflation hedge)"
+      },
+      {
+       "id": "g3b",
+       "label": "Primary (style-correct) benchmark",
+       "rating": "rec",
+       "desc": "Not just the prospectus index.",
+       "sop": "a style-correct primary benchmark"
+      },
+      {
+       "id": "g3c",
+       "label": "Peer group definition",
+       "rating": "rec",
+       "desc": "Category plus style filter.",
+       "sop": "the peer group definition"
+      },
+      {
+       "id": "g3d",
+       "label": "Expected tracking-error range",
+       "rating": "rec",
+       "desc": "Sets what 'normal' underperformance looks like.",
+       "sop": "the expected tracking-error range and drawdown tolerance"
+      },
+      {
+       "id": "g3e",
+       "label": "Active / passive stance",
+       "rating": "rec",
+       "desc": "Default posture for the sleeve.",
+       "sop": "the active/passive stance"
+      },
+      {
+       "id": "g3f",
+       "label": "Decision criteria & weights",
+       "rating": "rec",
+       "desc": "The Stage 07 scorecard weights, set in advance.",
+       "sop": "the decision criteria and scorecard weights used in Stage 07"
+      },
+      {
+       "id": "g3g",
+       "label": "Liquidity, tax & vehicle constraints",
+       "rating": "rec",
+       "desc": "Platform, tax-sensitivity, vehicle limits.",
+       "sop": "liquidity, tax and vehicle constraints"
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "title": "Active vs. passive policy",
+     "type": "single",
+     "prompt": "What is the default posture?",
+     "why": "Fees are the most reliable predictor of fund results (Kinnel/Morningstar 2016), and most active funds trail their index over long periods (SPIVA). Active management should have to earn its place.",
+     "options": [
+      {
+       "id": "g4a",
+       "label": "Passive by default in efficient sleeves; active by exception",
+       "rating": "rec",
+       "desc": "Active must clear a higher bar where markets are efficient.",
+       "sop": "Efficient sleeves (e.g., US large-cap blend, TIPS) default to passive. Active funds are used where dispersion and evidence support it, and must clear the hurdle for change against the passive anchor."
+      },
+      {
+       "id": "g4b",
+       "label": "Core-satellite budget",
+       "rating": "ok",
+       "desc": "Cap on the active share of each model.",
+       "sop": "Models follow a core-satellite structure with at most {pct}% of each model in active strategies.",
+       "params": [
+        {
+         "id": "pct",
+         "label": "Max active %",
+         "type": "number",
+         "default": 40,
+         "unit": "%"
+        }
+       ]
+      },
+      {
+       "id": "g4c",
+       "label": "Active by default",
+       "rating": "cau",
+       "desc": "High fee drag; requires strong evidence per sleeve.",
+       "sop": "Sleeves default to active management."
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "title": "Benchmark hierarchy",
+     "type": "multi",
+     "prompt": "Which reference points does every evaluation use?",
+     "why": "Sensoy (2009) found many self-designated fund benchmarks don't match the fund's actual style. A single prospectus index often makes style look like skill, or the reverse.",
+     "lead": "Every evaluation uses:",
+     "options": [
+      {
+       "id": "g5a",
+       "label": "Style-correct primary index",
+       "rating": "rec",
+       "desc": "Matches what the fund actually holds.",
+       "sop": "a style-correct primary index"
+      },
+      {
+       "id": "g5b",
+       "label": "Peer group",
+       "rating": "rec",
+       "desc": "Shows standing against realistic alternatives.",
+       "sop": "the peer group"
+      },
+      {
+       "id": "g5c",
+       "label": "Passive anchor (investable ETF)",
+       "rating": "rec",
+       "desc": "The thing you would actually own instead.",
+       "sop": "the investable passive anchor the model would otherwise hold"
+      },
+      {
+       "id": "g5d",
+       "label": "Prospectus benchmark only",
+       "rating": "cau",
+       "desc": "Often mismatched to style.",
+       "sop": "the prospectus benchmark only"
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "title": "Documentation standard",
+     "type": "multi",
+     "prompt": "What gets recorded for every review?",
+     "why": "Fiduciary prudence is judged on process, not outcomes. Documentation is also what makes the process marketable.",
+     "lead": "Each review records:",
+     "options": [
+      {
+       "id": "g6a",
+       "label": "Scorecards retained",
+       "rating": "rec",
+       "desc": "",
+       "sop": "scorecards"
+      },
+      {
+       "id": "g6b",
+       "label": "Decision memo",
+       "rating": "rec",
+       "desc": "",
+       "sop": "a one-page decision memo"
+      },
+      {
+       "id": "g6c",
+       "label": "Committee minutes",
+       "rating": "rec",
+       "desc": "",
+       "sop": "committee minutes"
+      },
+      {
+       "id": "g6d",
+       "label": "Shortlist worksheet (the cut)",
+       "rating": "rec",
+       "desc": "Answers 'why didn't you look at fund X?'",
+       "sop": "the shortlist worksheet"
+      },
+      {
+       "id": "g6e",
+       "label": "Retention period",
+       "rating": "rec",
+       "desc": "",
+       "sop": "all records retained for {y} years",
+       "params": [
+        {
+         "id": "y",
+         "label": "Years",
+         "type": "number",
+         "default": 5
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m",
+   "num": "01",
+   "title": "Monitoring & review triggers",
+   "when": "CONTINUOUS · SCORECARD AT QTR-END",
+   "intro": "What moves a holding from good standing to review. In simulation, the classic 3-strike rule removes a strong manager (IR +0.5) 57% of the time within five years and a zero-skill manager 79% of the time, so it barely separates skill from luck. Use triggers that do.",
+   "questions": [
+    {
+     "id": "m1",
+     "title": "Trigger framework",
+     "type": "single",
+     "prompt": "How are holdings escalated?",
+     "why": "Goyal & Wahal (2008): sponsors fired managers after poor results, and the fired managers then did about as well as their replacements. Rules that react to short-term noise cause Type II errors (firing managers who would have delivered).",
+     "options": [
+      {
+       "id": "m1a",
+       "label": "Four-tier watch list (strikes = Watch flag)",
+       "rating": "rec",
+       "desc": "Good standing → Watch → Formal review → Terminate. Strikes stay visible but only put a fund on watch.",
+       "sop": "Holdings are assigned one of four tiers each quarter: Good Standing, Watch, Formal Review, Terminate. Quarterly strikes (underperformance vs. the primary benchmark) are recorded and place a fund on Watch. Escalation to Formal Review requires a quantitative or qualitative trigger below. Termination requires a documented thesis break or a challenger that clears the hurdle for change."
+      },
+      {
+       "id": "m1b",
+       "label": "Classic 3-strike removal rule",
+       "rating": "cau",
+       "desc": "Three consecutive lagging quarters opens the sleeve and usually removes the incumbent.",
+       "sop": "A holding that underperforms its benchmark for three consecutive quarters is removed unless the committee votes to retain.",
+       "children": [
+        {
+         "id": "m1b1",
+         "title": "Soften the 3-strike rule?",
+         "type": "single",
+         "prompt": "If you keep strikes as an exit rule, what guardrail applies?",
+         "why": "A guardrail keeps the rule's simplicity and cuts false alarms caused by style cycles.",
+         "options": [
+          {
+           "id": "m1b1a",
+           "label": "Require factor/style explanation check before removal",
+           "rating": "rec",
+           "desc": "Strikes caused by style/regime (not selection) don't count.",
+           "sop": "Before removal, factor attribution must show the underperformance is not explained by the fund's stated style exposure."
+          },
+          {
+           "id": "m1b1b",
+           "label": "Measure strikes vs. a style-correct benchmark",
+           "rating": "ok",
+           "desc": "Reduces style-driven false strikes.",
+           "sop": "Strikes are measured against the style-correct benchmark rather than the broad market index."
+          },
+          {
+           "id": "m1b1c",
+           "label": "No guardrail",
+           "rating": "no",
+           "desc": "",
+           "sop": "No additional guardrail applies."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m1c",
+       "label": "Peer-percentile rule (fi360-style)",
+       "rating": "ok",
+       "desc": "Watch/review when 3- and 5-yr peer rank falls below a threshold.",
+       "sop": "Holdings move to Watch when the 3-yr peer percentile rank (1 = best) is worse than {p}, and to Formal Review when both the 3- and 5-yr ranks are.",
+       "params": [
+        {
+         "id": "p",
+         "label": "Rank worse than",
+         "type": "number",
+         "default": 50
+        }
+       ]
+      },
+      {
+       "id": "m1d",
+       "label": "Composite score threshold",
+       "rating": "ok",
+       "desc": "Fiduciary-score-style points across criteria.",
+       "sop": "Holdings receive a composite due-diligence score each quarter. Scores below {s} trigger Watch, and two consecutive quarters below trigger Formal Review.",
+       "params": [
+        {
+         "id": "s",
+         "label": "Threshold",
+         "type": "number",
+         "default": 50
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "title": "Quantitative triggers (escalate to Formal Review)",
+     "type": "multi",
+     "prompt": "Which tests open a formal review?",
+     "why": "Several horizons and style-adjusted tests separate skill from noise much better than single quarters. A rolling 3-yr IR < −0.5 confirmed over 2 quarters flags 8% of skilled managers vs. 50% of negative-skill managers in simulation.",
+     "lead": "A holding moves to Formal Review on any of:",
+     "options": [
+      {
+       "id": "m2a",
+       "label": "Rolling IR below threshold",
+       "rating": "rec",
+       "desc": "Information ratio vs. style benchmark over a rolling window, confirmed over consecutive quarters.",
+       "sop": "Rolling {w}-month information ratio vs. the style benchmark below {t}, confirmed for {c} consecutive quarters.",
+       "params": [
+        {
+         "id": "w",
+         "label": "Window (mo)",
+         "type": "number",
+         "default": 36
+        },
+        {
+         "id": "t",
+         "label": "IR below",
+         "type": "number",
+         "default": -0.5
+        },
+        {
+         "id": "c",
+         "label": "Confirm qtrs",
+         "type": "number",
+         "default": 2
+        }
+       ]
+      },
+      {
+       "id": "m2b",
+       "label": "3- and 5-yr peer rank both bottom quartile",
+       "rating": "rec",
+       "desc": "Two horizons must agree.",
+       "sop": "3-year and 5-year peer percentile ranks (1 = best, 100 = worst) both worse than {p}.",
+       "params": [
+        {
+         "id": "p",
+         "label": "Rank worse than",
+         "type": "number",
+         "default": 75
+        }
+       ]
+      },
+      {
+       "id": "m2c",
+       "label": "Unexplained underperformance",
+       "rating": "rec",
+       "desc": "Lag not explained by known factor/style exposures (attribution).",
+       "sop": "Underperformance not explained by the fund's known factor and style exposures (returns-based or holdings-based attribution)."
+      },
+      {
+       "id": "m2d",
+       "label": "Risk outside the expected band",
+       "rating": "rec",
+       "desc": "Drawdown or tracking error outside the job-description range.",
+       "sop": "Drawdown or tracking error outside the range set in the sleeve job description."
+      },
+      {
+       "id": "m2e",
+       "label": "Style drift",
+       "rating": "rec",
+       "desc": "R² drop, style-box move, non-benchmark exposure creep.",
+       "sop": "Style drift: R² vs. the sleeve benchmark falls by more than {r}, the fund moves style box, or non-benchmark exposure creeps up.",
+       "params": [
+        {
+         "id": "r",
+         "label": "R² drop",
+         "type": "number",
+         "default": 0.1
+        }
+       ]
+      },
+      {
+       "id": "m2f",
+       "label": "Single-quarter strikes count toward Watch",
+       "rating": "ok",
+       "desc": "Keeps the familiar strike language.",
+       "sop": "{k} quarterly strike(s) place a holding on Watch (not removal).",
+       "params": [
+        {
+         "id": "k",
+         "label": "Strikes → Watch",
+         "type": "number",
+         "default": 1
+        }
+       ]
+      },
+      {
+       "id": "m2g",
+       "label": "Trailing 1-yr return in bottom decile",
+       "rating": "cau",
+       "desc": "Very noisy and momentum-driven.",
+       "sop": "Trailing 1-year return in the bottom decile of peers."
+      }
+     ]
+    },
+    {
+     "id": "m3",
+     "title": "Qualitative triggers (immediate Formal Review)",
+     "type": "multi",
+     "prompt": "Which events open a review regardless of performance?",
+     "why": "Qualitative events change the future fund. Lagging quarters describe the past. Morningstar's Medalist rating puts People and Parent ahead of past performance.",
+     "lead": "Any of the following triggers an immediate Formal Review regardless of performance:",
+     "options": [
+      {
+       "id": "m3a",
+       "label": "Lead PM departure or role change",
+       "rating": "rec",
+       "desc": "",
+       "sop": "lead portfolio manager departure or role change"
+      },
+      {
+       "id": "m3b",
+       "label": "Firm ownership change / M&A",
+       "rating": "rec",
+       "desc": "",
+       "sop": "firm ownership change, merger or acquisition"
+      },
+      {
+       "id": "m3c",
+       "label": "Asset growth beyond capacity",
+       "rating": "rec",
+       "desc": "Fast inflows erode alpha (Berk & Green 2004; Chen et al. 2004).",
+       "sop": "strategy asset growth above {g}% in 12 months or beyond stated capacity",
+       "params": [
+        {
+         "id": "g",
+         "label": "Growth %",
+         "type": "number",
+         "default": 50,
+         "unit": "%"
+        }
+       ]
+      },
+      {
+       "id": "m3d",
+       "label": "Fee increase or share-class change",
+       "rating": "rec",
+       "desc": "",
+       "sop": "a fee increase or adverse share-class change"
+      },
+      {
+       "id": "m3e",
+       "label": "Regulatory action",
+       "rating": "rec",
+       "desc": "",
+       "sop": "a material regulatory action or examination finding"
+      },
+      {
+       "id": "m3f",
+       "label": "Strategy / prospectus change",
+       "rating": "rec",
+       "desc": "",
+       "sop": "a material change to strategy, objective or prospectus"
+      },
+      {
+       "id": "m3g",
+       "label": "Key analyst / team turnover",
+       "rating": "ok",
+       "desc": "",
+       "sop": "key analyst or team turnover"
+      },
+      {
+       "id": "m3h",
+       "label": "Platform / vehicle availability change",
+       "rating": "ok",
+       "desc": "",
+       "sop": "platform or vehicle availability changes"
+      }
+     ]
+    },
+    {
+     "id": "m4",
+     "title": "Formal review deadline",
+     "type": "single",
+     "prompt": "How fast must a formal review reach a decision?",
+     "why": "A deadline stops reviews from drifting indefinitely, without forcing a rushed call.",
+     "options": [
+      {
+       "id": "m4a",
+       "label": "Written decision within N quarters",
+       "rating": "rec",
+       "desc": "",
+       "sop": "Every Formal Review ends with a written Retain, Retain-on-Watch or Replace decision within {n} quarter(s).",
+       "params": [
+        {
+         "id": "n",
+         "label": "Quarters",
+         "type": "number",
+         "default": 2
+        }
+       ]
+      },
+      {
+       "id": "m4b",
+       "label": "Immediate decision at next meeting",
+       "rating": "ok",
+       "desc": "Faster; less time for diligence.",
+       "sop": "Formal Reviews are decided at the next scheduled committee meeting."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a",
+   "num": "02",
+   "title": "Agenda setting: how comparisons arise",
+   "when": "WEEK −6",
+   "intro": "Model needs set the agenda. Wholesale day is one input to it, not what drives it.",
+   "questions": [
+    {
+     "id": "a1",
+     "title": "Sources of comparisons",
+     "type": "multi",
+     "prompt": "What can open a sleeve for comparison this quarter?",
+     "why": "An agenda driven by pitches leans toward recent winners. An agenda driven by needs starts from what the model requires.",
+     "lead": "A sleeve may be opened for comparison by:",
+     "options": [
+      {
+       "id": "a1a",
+       "label": "Holdings in Formal Review",
+       "rating": "rec",
+       "desc": "",
+       "sop": "holdings in Formal Review"
+      },
+      {
+       "id": "a1b",
+       "label": "Model-driven needs",
+       "rating": "rec",
+       "desc": "Allocation changes, new sleeves, risk or fee budget pressure.",
+       "sop": "model-driven needs (allocation changes, new sleeves, risk or fee budget pressure)"
+      },
+      {
+       "id": "a1c",
+       "label": "Rotating annual deep-dive",
+       "rating": "rec",
+       "desc": "",
+       "sop": "the rotating annual deep-dive"
+      },
+      {
+       "id": "a1d",
+       "label": "Vetted proposals (passed intake screens)",
+       "rating": "rec",
+       "desc": "",
+       "sop": "external proposals that passed intake screens"
+      },
+      {
+       "id": "a1e",
+       "label": "Bench alternates that improved materially",
+       "rating": "rec",
+       "desc": "",
+       "sop": "bench alternates that have improved materially"
+      },
+      {
+       "id": "a1f",
+       "label": "Fee / share-class / vehicle opportunities",
+       "rating": "ok",
+       "desc": "",
+       "sop": "fee, share-class or vehicle opportunities"
+      },
+      {
+       "id": "a1g",
+       "label": "Any wholesaler pitch",
+       "rating": "cau",
+       "desc": "Lets flow incentives set the agenda.",
+       "sop": "any wholesaler pitch"
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "title": "Prioritization",
+     "type": "single",
+     "prompt": "When time is short, what gets done first?",
+     "why": "Working by materiality spends limited time where the money is. Deferred items are recorded so they carry forward instead of being dropped.",
+     "options": [
+      {
+       "id": "a2a",
+       "label": "Materiality = model weight × severity",
+       "rating": "rec",
+       "desc": "",
+       "sop": "Open sleeves are ranked by materiality (aggregate model weight × severity of the trigger). Items cut for time are recorded and carried to the next quarter's agenda."
+      },
+      {
+       "id": "a2b",
+       "label": "Order received",
+       "rating": "ok",
+       "desc": "",
+       "sop": "Open sleeves are addressed in the order they arise."
+      },
+      {
+       "id": "a2c",
+       "label": "Everything every quarter",
+       "rating": "cau",
+       "desc": "Leads to shallow work.",
+       "sop": "All open sleeves are reviewed every quarter regardless of capacity."
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "title": "Wholesaler intake",
+     "type": "single",
+     "prompt": "How do external proposals enter?",
+     "why": "A standard form makes pitches comparable, filters out mismatches early, and creates a conflicts record.",
+     "options": [
+      {
+       "id": "a3a",
+       "label": "Standard proposal form with deadline",
+       "rating": "rec",
+       "desc": "Sent N weeks before quarter-end; pre-screened against hard criteria.",
+       "sop": "External proposals are submitted on the standard proposal form, sent {w} weeks before the decision meeting with a deadline {d} weeks before. Proposals failing hard screens are declined with a criteria-based reason and do not receive a meeting slot. Every proposal is logged.",
+       "params": [
+        {
+         "id": "w",
+         "label": "Form sent (wks before)",
+         "type": "number",
+         "default": 8
+        },
+        {
+         "id": "d",
+         "label": "Deadline (wks before)",
+         "type": "number",
+         "default": 6
+        }
+       ]
+      },
+      {
+       "id": "a3b",
+       "label": "Open pitches at wholesale day",
+       "rating": "ok",
+       "desc": "Flexible; less comparable; more anchoring risk.",
+       "sop": "Wholesalers present at wholesale day; proposals are logged afterwards."
+      },
+      {
+       "id": "a3c",
+       "label": "No external proposals",
+       "rating": "ok",
+       "desc": "Avoids bias but loses access to PMs, data and ideas.",
+       "sop": "External proposals are not accepted; ideas originate internally."
+      }
+     ]
+    },
+    {
+     "id": "a4",
+     "title": "Wholesale day timing",
+     "type": "single",
+     "prompt": "When in the cycle does wholesale day happen?",
+     "why": "Proposals need time to go through screening, analysis and diligence before the decision meeting.",
+     "options": [
+      {
+       "id": "a4a",
+       "label": "Around Week −5",
+       "rating": "rec",
+       "desc": "Leaves 4–5 weeks for the full process.",
+       "sop": "Wholesale day is held about {w} weeks before the decision meeting.",
+       "params": [
+        {
+         "id": "w",
+         "label": "Weeks before",
+         "type": "number",
+         "default": 5
+        }
+       ]
+      },
+      {
+       "id": "a4b",
+       "label": "At quarter-end / same week as decisions",
+       "rating": "cau",
+       "desc": "No time for proper analysis. Encourages pitch-driven decisions.",
+       "sop": "Wholesale day is held in the same week as decisions."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u",
+   "num": "03",
+   "title": "Universe & peer-group definition",
+   "when": "WEEK −5",
+   "intro": "Define the field before reading any pitch. This step largely decides whether the comparison is fair.",
+   "questions": [
+    {
+     "id": "u1",
+     "title": "Peer-group definition",
+     "type": "single",
+     "prompt": "Who competes for the sleeve?",
+     "why": "Categories are broad and sometimes misclassify funds. An R² and style filter keeps the comparison to funds that could actually do the sleeve's job.",
+     "options": [
+      {
+       "id": "u1a",
+       "label": "Category + R² + style filter",
+       "rating": "rec",
+       "desc": "Category members with R² vs. the sleeve benchmark above a threshold and a matching style box or duration.",
+       "sop": "The peer universe is the Morningstar category filtered to funds with R² vs. the sleeve benchmark of at least {eq} (equity) / {fi} (fixed income and alternatives) and a style box or duration matching the sleeve job description.",
+       "params": [
+        {
+         "id": "eq",
+         "label": "R² equity",
+         "type": "number",
+         "default": 0.8
+        },
+        {
+         "id": "fi",
+         "label": "R² FI/alts",
+         "type": "number",
+         "default": 0.6
+        }
+       ]
+      },
+      {
+       "id": "u1b",
+       "label": "Category only",
+       "rating": "ok",
+       "desc": "Simple; may include style misfits.",
+       "sop": "The peer universe is the Morningstar category."
+      },
+      {
+       "id": "u1c",
+       "label": "Custom holdings-based peer group",
+       "rating": "ok",
+       "desc": "Most precise; most work.",
+       "sop": "The peer universe is built from holdings-based style similarity to the sleeve mandate."
+      },
+      {
+       "id": "u1d",
+       "label": "Proposed fund vs. incumbent only",
+       "rating": "no",
+       "desc": "Anchors on the pitch; ignores the field.",
+       "sop": "Only the proposed fund and the incumbent are compared."
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "title": "Passive anchor",
+     "type": "single",
+     "prompt": "Is the index alternative in every comparison?",
+     "why": "The real decision is usually active vs. index. A common anchor also lets you compare results across 10-fund export batches.",
+     "options": [
+      {
+       "id": "u2a",
+       "label": "Always include the passive anchor",
+       "rating": "rec",
+       "desc": "",
+       "sop": "The sleeve's passive anchor (the index ETF or fund the model would otherwise hold) is included in every universe, shortlist and export batch."
+      },
+      {
+       "id": "u2b",
+       "label": "Only for core sleeves",
+       "rating": "ok",
+       "desc": "",
+       "sop": "A passive anchor is included for core sleeves."
+      },
+      {
+       "id": "u2c",
+       "label": "Never",
+       "rating": "cau",
+       "desc": "Hides the 'could we just index it?' question.",
+       "sop": "No passive anchor is used."
+      }
+     ]
+    },
+    {
+     "id": "u3",
+     "title": "Share-class handling",
+     "type": "single",
+     "prompt": "How are multiple share classes treated?",
+     "why": "Duplicate share classes crowd out the 10 export slots and double-count one strategy.",
+     "options": [
+      {
+       "id": "u3a",
+       "label": "One per strategy: platform-available, cheapest",
+       "rating": "rec",
+       "desc": "Note when history is extended using an older share class.",
+       "sop": "One share class per strategy is kept: the class available on our platform, or the cheapest available. Where history is extended using an older share class, this is noted."
+      },
+      {
+       "id": "u3b",
+       "label": "Oldest share class (longest history)",
+       "rating": "ok",
+       "desc": "Longer record; fee mismatch to adjust for.",
+       "sop": "The oldest share class is used for history, with fee differences noted."
+      },
+      {
+       "id": "u3c",
+       "label": "All share classes",
+       "rating": "cau",
+       "desc": "Duplicates crowd the shortlist.",
+       "sop": "All share classes are included."
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "title": "Universe constraints applied before scoring",
+     "type": "multi",
+     "prompt": "What is filtered out up front?",
+     "why": "Removing funds you can't use before scoring saves analysis time.",
+     "lead": "Before scoring, the universe excludes or records:",
+     "options": [
+      {
+       "id": "u4a",
+       "label": "Platform availability",
+       "rating": "rec",
+       "desc": "",
+       "sop": "platform availability"
+      },
+      {
+       "id": "u4b",
+       "label": "Vehicle constraints",
+       "rating": "rec",
+       "desc": "",
+       "sop": "vehicle constraints"
+      },
+      {
+       "id": "u4c",
+       "label": "Investment minimums",
+       "rating": "rec",
+       "desc": "",
+       "sop": "investment minimums"
+      },
+      {
+       "id": "u4d",
+       "label": "Closed / merging / liquidating funds",
+       "rating": "rec",
+       "desc": "",
+       "sop": "funds closed to new investors, merging or liquidating"
+      },
+      {
+       "id": "u4e",
+       "label": "Survivorship note recorded",
+       "rating": "ok",
+       "desc": "Category screens show only live funds (Elton, Gruber & Blake 1996).",
+       "sop": "a survivorship-bias note recorded in the memo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s",
+   "num": "04",
+   "title": "Screening & the 10-slot shortlist",
+   "when": "WEEK −5/−4",
+   "intro": "Only 10 funds fit in one rolling-return export. Filling them by eye from annualized returns decides the outcome before the analysis starts. Pre-commit the funnel.",
+   "questions": [
+    {
+     "id": "s1",
+     "title": "Hard screens (pass/fail)",
+     "type": "multi",
+     "prompt": "Which minimum standards must every candidate meet?",
+     "why": "Pass/fail screens set in advance are the fi360-style basis of procedural prudence. They remove funds that could never be chosen.",
+     "lead": "Every candidate must pass these hard screens:",
+     "options": [
+      {
+       "id": "s1a",
+       "label": "Minimum track record",
+       "rating": "rec",
+       "desc": "Exception allowed for a PM with a verifiable prior record.",
+       "sop": "track record of at least {y} years (or {x} years where the PM has a verifiable prior record)",
+       "params": [
+        {
+         "id": "y",
+         "label": "Years",
+         "type": "number",
+         "default": 5
+        },
+        {
+         "id": "x",
+         "label": "Exception yrs",
+         "type": "number",
+         "default": 3
+        }
+       ]
+      },
+      {
+       "id": "s1b",
+       "label": "Manager tenure",
+       "rating": "rec",
+       "desc": "",
+       "sop": "longest-tenured portfolio manager of at least {t} years",
+       "params": [
+        {
+         "id": "t",
+         "label": "Years",
+         "type": "number",
+         "default": 3
+        }
+       ]
+      },
+      {
+       "id": "s1c",
+       "label": "Minimum strategy assets",
+       "rating": "rec",
+       "desc": "Plus a capacity check in small cap, EM and high yield.",
+       "sop": "strategy assets of at least ${a}M across share classes, with a capacity check for capacity-constrained sleeves",
+       "params": [
+        {
+         "id": "a",
+         "label": "$M",
+         "type": "number",
+         "default": 250
+        }
+       ]
+      },
+      {
+       "id": "s1d",
+       "label": "Expense ratio vs. peers",
+       "rating": "rec",
+       "desc": "",
+       "sop": "net expense ratio at or below the {p}th percentile of the peer group",
+       "params": [
+        {
+         "id": "p",
+         "label": "Percentile",
+         "type": "number",
+         "default": 50
+        }
+       ]
+      },
+      {
+       "id": "s1e",
+       "label": "Style fit (R²)",
+       "rating": "rec",
+       "desc": "Inherited from the universe definition.",
+       "sop": "style fit as defined in the universe (R² and style box)"
+      },
+      {
+       "id": "s1f",
+       "label": "No material regulatory actions",
+       "rating": "rec",
+       "desc": "",
+       "sop": "no material regulatory actions"
+      },
+      {
+       "id": "s1g",
+       "label": "Minimum analyst rating",
+       "rating": "ok",
+       "desc": "Morningstar Medalist or equivalent.",
+       "sop": "a minimum analyst rating of {r}",
+       "params": [
+        {
+         "id": "r",
+         "label": "Rating",
+         "type": "text",
+         "default": "Neutral"
+        }
+       ]
+      },
+      {
+       "id": "s1h",
+       "label": "Minimum star rating",
+       "rating": "cau",
+       "desc": "Stars are based on past performance.",
+       "sop": "a minimum star rating of {r}",
+       "params": [
+        {
+         "id": "r",
+         "label": "Stars",
+         "type": "number",
+         "default": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "title": "Ranking method",
+     "type": "single",
+     "prompt": "How are eligible funds ranked for the shortlist?",
+     "why": "Persistence of past winners is weak and short-lived (Carhart 1997; SPIVA). Ranking on trailing annualized return builds momentum and end-point bias into the shortlist.",
+     "options": [
+      {
+       "id": "s2a",
+       "label": "Composite: multi-metric, multi-horizon",
+       "rating": "rec",
+       "desc": "Percentile ranks on 5–7 metrics, averaged over several windows, weighted by sleeve job.",
+       "sop": "Eligible funds are percentile-ranked within the eligible set on the metrics below, each averaged across the horizons below, and combined using the weights in the sleeve job description. Trailing return is excluded from the score.",
+       "children": [
+        {
+         "id": "s2a1",
+         "title": "Composite metrics & weights",
+         "type": "multi",
+         "prompt": "Which metrics enter the score? Set each weight.",
+         "why": "A mix of consistency, risk, cost and selectivity measures is more stable than any single return figure.",
+         "lead": "Composite metrics and weights:",
+         "options": [
+          {
+           "id": "m_ir",
+           "label": "Information ratio vs. style benchmark",
+           "rating": "rec",
+           "desc": "",
+           "sop": "information ratio vs. the style benchmark ({w}%)",
+           "params": [
+            {
+             "id": "w",
+             "label": "Weight %",
+             "type": "number",
+             "default": 20
+            }
+           ]
+          },
+          {
+           "id": "m_bat",
+           "label": "Batting average (rolling 12-mo windows beating benchmark)",
+           "rating": "rec",
+           "desc": "",
+           "sop": "consistency: % of rolling 12-month windows beating the benchmark ({w}%)",
+           "params": [
+            {
+             "id": "w",
+             "label": "Weight %",
+             "type": "number",
+             "default": 20
+            }
+           ]
+          },
+          {
+           "id": "m_dc",
+           "label": "Downside capture",
+           "rating": "rec",
+           "desc": "",
+           "sop": "downside capture ({w}%)",
+           "params": [
+            {
+             "id": "w",
+             "label": "Weight %",
+             "type": "number",
+             "default": 15
+            }
+           ]
+          },
+          {
+           "id": "m_er",
+           "label": "Net expense ratio",
+           "rating": "rec",
+           "desc": "Fees: the most reliable predictor.",
+           "sop": "net expense ratio ({w}%)",
+           "params": [
+            {
+             "id": "w",
+             "label": "Weight %",
+             "type": "number",
+             "default": 20
+            }
+           ]
+          },
+          {
+           "id": "m_dd",
+           "label": "Max drawdown relative to benchmark",
+           "rating": "rec",
+           "desc": "",
+           "sop": "relative maximum drawdown ({w}%)",
+           "params": [
+            {
+             "id": "w",
+             "label": "Weight %",
+             "type": "number",
+             "default": 10
+            }
+           ]
+          },
+          {
+           "id": "m_sel",
+           "label": "Selectivity: 1 − R² or active share",
+           "rating": "rec",
+           "desc": "Amihud & Goyenko 2013; Cremers & Petajisto 2009.",
+           "sop": "selectivity, 1 − R² or active share ({w}%)",
+           "params": [
+            {
+             "id": "w",
+             "label": "Weight %",
+             "type": "number",
+             "default": 15
+            }
+           ]
+          },
+          {
+           "id": "m_sh",
+           "label": "Sharpe ratio",
+           "rating": "ok",
+           "desc": "Overlaps with IR. Less informative in credit and alternatives.",
+           "sop": "Sharpe ratio ({w}%)",
+           "params": [
+            {
+             "id": "w",
+             "label": "Weight %",
+             "type": "number",
+             "default": 0
+            }
+           ]
+          },
+          {
+           "id": "m_ret",
+           "label": "Trailing annualized return",
+           "rating": "cau",
+           "desc": "Noisy; momentum-driven.",
+           "sop": "trailing annualized return ({w}%)",
+           "params": [
+            {
+             "id": "w",
+             "label": "Weight %",
+             "type": "number",
+             "default": 0
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "s2a2",
+         "title": "Horizons averaged",
+         "type": "multi",
+         "prompt": "Which windows are averaged?",
+         "why": "Averaging several horizons reduces sensitivity to the start and end dates.",
+         "lead": "Horizons averaged:",
+         "options": [
+          {
+           "id": "h3",
+           "label": "3-year",
+           "rating": "rec",
+           "desc": "",
+           "sop": "3-year"
+          },
+          {
+           "id": "h5",
+           "label": "5-year",
+           "rating": "rec",
+           "desc": "",
+           "sop": "5-year"
+          },
+          {
+           "id": "h10",
+           "label": "10-year (where available)",
+           "rating": "rec",
+           "desc": "",
+           "sop": "10-year (where available)"
+          },
+          {
+           "id": "h1",
+           "label": "1-year",
+           "rating": "cau",
+           "desc": "Mostly noise.",
+           "sop": "1-year"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "s2b",
+       "label": "Fiduciary-score points (fi360-style)",
+       "rating": "ok",
+       "desc": "Points for failed criteria, ranked within peers.",
+       "sop": "Eligible funds are ranked by a fiduciary-score-style points total across due-diligence criteria (lower is better)."
+      },
+      {
+       "id": "s2c",
+       "label": "Analyst rating as primary sort",
+       "rating": "ok",
+       "desc": "Outsources judgment; good as a cross-check.",
+       "sop": "Eligible funds are ranked primarily by analyst rating, then by composite metrics."
+      },
+      {
+       "id": "s2d",
+       "label": "Single metric: trailing annualized return",
+       "rating": "no",
+       "desc": "Builds in momentum and end-point bias.",
+       "sop": "Eligible funds are ranked by trailing annualized return."
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "title": "Slot allocation (10 per export)",
+     "type": "single",
+     "prompt": "How are the 10 slots filled?",
+     "why": "Reserved slots make sure the right comparisons happen. A diversity cap stops the list from being one strategy repeated.",
+     "options": [
+      {
+       "id": "s3a",
+       "label": "Reserved slots + composite leaders + diversity cap",
+       "rating": "rec",
+       "desc": "Anchor · incumbent · ≤2 screened proposals · composite leaders · optional wild card.",
+       "sop": "Shortlist slots: (1) the passive anchor; (2) the incumbent; (3) up to {p} proposed funds that passed the hard screens; (4) the remaining slots go to composite leaders, with at most {f} funds per fund family and per sub-style; (5) optionally {w} wild card chosen on a different lens (lowest excess-return correlation with other sleeves, cheapest credible active fund, or strongest bench alternate).",
+       "params": [
+        {
+         "id": "p",
+         "label": "Max proposals",
+         "type": "number",
+         "default": 2
+        },
+        {
+         "id": "f",
+         "label": "Max per family",
+         "type": "number",
+         "default": 2
+        },
+        {
+         "id": "w",
+         "label": "Wild cards",
+         "type": "number",
+         "default": 1
+        }
+       ]
+      },
+      {
+       "id": "s3b",
+       "label": "Pure composite top-N (+ anchor)",
+       "rating": "ok",
+       "desc": "Simple and objective; may exclude proposals and the incumbent.",
+       "sop": "The passive anchor plus the top 9 composite-ranked funds form the shortlist."
+      },
+      {
+       "id": "s3c",
+       "label": "Manual selection",
+       "rating": "cau",
+       "desc": "Lets bias back in at the final step.",
+       "sop": "The analyst selects the shortlist manually."
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "title": "More than 10 candidates?",
+     "type": "single",
+     "prompt": "What happens when the eligible set is larger than one export?",
+     "why": "Several batches that each contain the same anchor can be compared like-for-like.",
+     "options": [
+      {
+       "id": "s4a",
+       "label": "Batches with a common anchor",
+       "rating": "rec",
+       "desc": "Each 10-fund export contains the same anchor (and the incumbent); batch winners go to a final round.",
+       "sop": "When more than 10 funds merit review, exports are run in batches of 10, each containing the same passive anchor (and the incumbent where possible). Batch leaders advance to a final comparison round."
+      },
+      {
+       "id": "s4b",
+       "label": "Strict top-10 only",
+       "rating": "ok",
+       "desc": "",
+       "sop": "Only the top-ranked 10 funds are analysed."
+      },
+      {
+       "id": "s4c",
+       "label": "Compute rolling statistics from your own return data",
+       "rating": "ok",
+       "desc": "Removes the cap; needs a data source you are licensed to use.",
+       "sop": "Rolling statistics are computed in-house from licensed monthly return data, removing the export cap."
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "title": "Record the cut",
+     "type": "multi",
+     "prompt": "What does the shortlist worksheet document?",
+     "why": "Six months later this answers 'why didn't you look at fund X?'",
+     "lead": "The shortlist worksheet records:",
+     "options": [
+      {
+       "id": "s5a",
+       "label": "Universe and eligible counts",
+       "rating": "rec",
+       "desc": "",
+       "sop": "universe and eligible counts"
+      },
+      {
+       "id": "s5b",
+       "label": "Screen thresholds used",
+       "rating": "rec",
+       "desc": "",
+       "sop": "screen thresholds used"
+      },
+      {
+       "id": "s5c",
+       "label": "Composite rank of every eligible fund",
+       "rating": "rec",
+       "desc": "",
+       "sop": "the composite rank of every eligible fund"
+      },
+      {
+       "id": "s5d",
+       "label": "Reason for every slot and any override",
+       "rating": "rec",
+       "desc": "",
+       "sop": "the reason for every slot and any override of the ranking"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n",
+   "num": "05",
+   "title": "Comparative analysis: the six lenses",
+   "when": "WEEK −4/−2",
+   "intro": "Quantitative and qualitative are the familiar stems. Institutional processes add holdings, operational, portfolio-fit and governance lenses. Select the lenses that are mandatory, then the techniques within each.",
+   "questions": [
+    {
+     "id": "n1",
+     "title": "Mandatory lenses",
+     "type": "multi",
+     "prompt": "Which lenses must every comparison pass?",
+     "why": "Each lens answers a different question. A fund that looks good through one lens can fail another, for example a strong fund that duplicates a tilt already in the model.",
+     "lead": "Every comparison must pass these lenses:",
+     "options": [
+      {
+       "id": "L_q",
+       "label": "Quantitative",
+       "rating": "rec",
+       "desc": "Has it added value, consistently, for the risk taken?",
+       "sop": "Quantitative: has the fund added value, consistently, for the risk taken?",
+       "children": [
+        {
+         "id": "nq",
+         "title": "Quantitative techniques",
+         "type": "multi",
+         "prompt": "Which analyses are required?",
+         "why": "Analyze rolling excess returns, not raw. Overlapping windows are not independent: 36-month windows over 10 years are only about 3.3 independent observations.",
+         "lead": "Required quantitative analyses:",
+         "options": [
+          {
+           "id": "q1",
+           "label": "Rolling excess returns vs. anchor",
+           "rating": "rec",
+           "desc": "Several window lengths.",
+           "sop": "rolling excess returns vs. the passive anchor over {w}-month windows",
+           "params": [
+            {
+             "id": "w",
+             "label": "Windows (mo)",
+             "type": "text",
+             "default": "12, 36, 60"
+            }
+           ]
+          },
+          {
+           "id": "q2",
+           "label": "Rolling risk-adjusted (IR, Sharpe, Sortino)",
+           "rating": "rec",
+           "desc": "",
+           "sop": "rolling risk-adjusted returns (IR, Sharpe, Sortino)"
+          },
+          {
+           "id": "q3",
+           "label": "Up/down capture over full cycles",
+           "rating": "rec",
+           "desc": "",
+           "sop": "up/down capture over full market cycles"
+          },
+          {
+           "id": "q4",
+           "label": "Drawdown depth & recovery",
+           "rating": "rec",
+           "desc": "",
+           "sop": "maximum drawdown and recovery time"
+          },
+          {
+           "id": "q5",
+           "label": "Stress windows",
+           "rating": "rec",
+           "desc": "",
+           "sop": "behavior in named stress windows ({s})",
+           "params": [
+            {
+             "id": "s",
+             "label": "Windows",
+             "type": "text",
+             "default": "Q4-2018, Feb–Mar 2020, 2022"
+            }
+           ]
+          },
+          {
+           "id": "q6",
+           "label": "Factor regression",
+           "rating": "rec",
+           "desc": "Market, size, value, momentum, quality; for bonds, duration and credit.",
+           "sop": "factor regression (equity: market, size, value, momentum, quality; bonds: duration, credit spread)"
+          },
+          {
+           "id": "q7",
+           "label": "Returns-based style analysis",
+           "rating": "ok",
+           "desc": "Sharpe (1992).",
+           "sop": "returns-based style analysis"
+          },
+          {
+           "id": "q8",
+           "label": "Statistical confidence (t ≈ IR√T, PSR)",
+           "rating": "rec",
+           "desc": "Shows how little a short record proves.",
+           "sop": "statistical confidence (t-stat of IR, probabilistic Sharpe ratio)"
+          },
+          {
+           "id": "q9",
+           "label": "Common-period alignment",
+           "rating": "rec",
+           "desc": "Compare all funds over the same dates.",
+           "sop": "all statistics computed over the common period"
+          },
+          {
+           "id": "q10",
+           "label": "Raw rolling returns only",
+           "rating": "cau",
+           "desc": "Mostly measures beta.",
+           "sop": "raw rolling returns only"
+          },
+          {
+           "id": "q11",
+           "label": "Point-to-point trailing returns only",
+           "rating": "no",
+           "desc": "End-point sensitive.",
+           "sop": "point-to-point trailing returns only"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "L_h",
+       "label": "Holdings & composition",
+       "rating": "rec",
+       "desc": "What does it actually own, and is it really active?",
+       "sop": "Holdings & composition: what does it own, and is it truly active?",
+       "children": [
+        {
+         "id": "nh",
+         "title": "Holdings techniques",
+         "type": "multi",
+         "prompt": "Which holdings analyses are required?",
+         "why": "Holdings show what returns alone can't: closet indexing, hidden bets, and drift.",
+         "lead": "Required holdings analyses:",
+         "options": [
+          {
+           "id": "h_as",
+           "label": "Active share",
+           "rating": "rec",
+           "desc": "",
+           "sop": "active share"
+          },
+          {
+           "id": "h_con",
+           "label": "Concentration (top-10, names)",
+           "rating": "rec",
+           "desc": "",
+           "sop": "concentration (top-10 weight, number of holdings)"
+          },
+          {
+           "id": "h_dev",
+           "label": "Sector / country / cap deviations",
+           "rating": "rec",
+           "desc": "",
+           "sop": "sector, country and market-cap deviations"
+          },
+          {
+           "id": "h_dr",
+           "label": "Style-box drift over time",
+           "rating": "rec",
+           "desc": "",
+           "sop": "style-box drift over time"
+          },
+          {
+           "id": "h_to",
+           "label": "Turnover",
+           "rating": "ok",
+           "desc": "",
+           "sop": "turnover"
+          },
+          {
+           "id": "h_fi",
+           "label": "Bonds: duration, credit, non-index share, derivatives",
+           "rating": "rec",
+           "desc": "",
+           "sop": "for bonds: duration, credit quality, non-index share and derivatives use"
+          },
+          {
+           "id": "h_ov",
+           "label": "Overlap with other model holdings",
+           "rating": "rec",
+           "desc": "",
+           "sop": "overlap with other model holdings"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "L_ql",
+       "label": "Qualitative",
+       "rating": "rec",
+       "desc": "Is there a durable, explainable edge?",
+       "sop": "Qualitative: is there a durable, explainable edge? (executed in Stage 06)",
+       "children": [
+        {
+         "id": "nl",
+         "title": "Qualitative pillars",
+         "type": "multi",
+         "prompt": "Which pillars are scored?",
+         "why": "Morningstar's analyst framework rests on People, Process and Parent, alongside Price.",
+         "lead": "Qualitative pillars scored:",
+         "options": [
+          {
+           "id": "p_pe",
+           "label": "People",
+           "rating": "rec",
+           "desc": "",
+           "sop": "People"
+          },
+          {
+           "id": "p_ph",
+           "label": "Philosophy",
+           "rating": "rec",
+           "desc": "",
+           "sop": "Philosophy"
+          },
+          {
+           "id": "p_pr",
+           "label": "Process",
+           "rating": "rec",
+           "desc": "",
+           "sop": "Process"
+          },
+          {
+           "id": "p_pa",
+           "label": "Parent / stewardship",
+           "rating": "rec",
+           "desc": "",
+           "sop": "Parent and stewardship"
+          },
+          {
+           "id": "p_co",
+           "label": "Coherence: returns match the story",
+           "rating": "rec",
+           "desc": "",
+           "sop": "Coherence: does the return pattern match the stated process?"
+          },
+          {
+           "id": "p_al",
+           "label": "Alignment (manager ownership, incentives)",
+           "rating": "rec",
+           "desc": "Khorana, Servaes & Wedge 2007.",
+           "sop": "Alignment: manager ownership and incentives"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "L_o",
+       "label": "Operational & vehicle",
+       "rating": "rec",
+       "desc": "Can we own it efficiently and safely?",
+       "sop": "Operational & vehicle: can we own it efficiently and safely?",
+       "children": [
+        {
+         "id": "no",
+         "title": "Operational checks",
+         "type": "multi",
+         "prompt": "Which checks are required?",
+         "why": "Costs and implementation frictions are certain. Alpha is not.",
+         "lead": "Required operational checks:",
+         "options": [
+          {
+           "id": "o_c",
+           "label": "Net cost & tracking difference",
+           "rating": "rec",
+           "desc": "",
+           "sop": "net cost and tracking difference"
+          },
+          {
+           "id": "o_t",
+           "label": "Tax efficiency (distribution history)",
+           "rating": "rec",
+           "desc": "",
+           "sop": "tax efficiency (capital-gains distribution history)"
+          },
+          {
+           "id": "o_cap",
+           "label": "Capacity vs. AUM",
+           "rating": "rec",
+           "desc": "",
+           "sop": "capacity vs. assets"
+          },
+          {
+           "id": "o_v",
+           "label": "Vehicle & liquidity terms",
+           "rating": "rec",
+           "desc": "",
+           "sop": "vehicle structure and liquidity terms"
+          },
+          {
+           "id": "o_etf",
+           "label": "ETF trading liquidity & spreads",
+           "rating": "ok",
+           "desc": "",
+           "sop": "ETF trading liquidity and spreads"
+          },
+          {
+           "id": "o_reg",
+           "label": "Regulatory history",
+           "rating": "rec",
+           "desc": "",
+           "sop": "regulatory history"
+          },
+          {
+           "id": "o_sl",
+           "label": "Securities lending policy",
+           "rating": "ok",
+           "desc": "",
+           "sop": "securities lending policy and revenue split"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "L_f",
+       "label": "Portfolio fit",
+       "rating": "rec",
+       "desc": "Does it make the model better?",
+       "sop": "Portfolio fit: does it make the model better?",
+       "children": [
+        {
+         "id": "nf",
+         "title": "Portfolio-fit checks",
+         "type": "multi",
+         "prompt": "Which model-level checks are required?",
+         "why": "A fund that is better on its own can make the model worse.",
+         "lead": "Required portfolio-fit checks:",
+         "options": [
+          {
+           "id": "f_c",
+           "label": "Excess-return correlation with other sleeves",
+           "rating": "rec",
+           "desc": "",
+           "sop": "excess-return correlation with other sleeves"
+          },
+          {
+           "id": "f_fx",
+           "label": "Model-level factor exposures after the swap",
+           "rating": "rec",
+           "desc": "",
+           "sop": "model-level factor exposures after the swap"
+          },
+          {
+           "id": "f_ov",
+           "label": "Model holdings overlap",
+           "rating": "rec",
+           "desc": "",
+           "sop": "model holdings overlap"
+          },
+          {
+           "id": "f_te",
+           "label": "Contribution to active-risk budget",
+           "rating": "ok",
+           "desc": "",
+           "sop": "contribution to model tracking error / active-risk budget"
+          },
+          {
+           "id": "f_fee",
+           "label": "Model fee-budget impact",
+           "rating": "rec",
+           "desc": "",
+           "sop": "model fee-budget impact"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "L_g",
+       "label": "Behavioral & governance",
+       "rating": "rec",
+       "desc": "Did we decide well, and can we prove it?",
+       "sop": "Behavioral & governance: did we decide well, and can we prove it?",
+       "children": [
+        {
+         "id": "ng",
+         "title": "Governance controls",
+         "type": "multi",
+         "prompt": "Which controls apply to every comparison?",
+         "why": "Structured judgment beats unstructured holistic judgment (Kahneman, Lovallo & Sibony 2019).",
+         "lead": "Governance controls:",
+         "options": [
+          {
+           "id": "b_pc",
+           "label": "Pre-committed criteria",
+           "rating": "rec",
+           "desc": "",
+           "sop": "pre-committed criteria"
+          },
+          {
+           "id": "b_is",
+           "label": "Independent scoring before discussion",
+           "rating": "rec",
+           "desc": "",
+           "sop": "independent scoring before discussion"
+          },
+          {
+           "id": "b_bc",
+           "label": "Bias checklist",
+           "rating": "rec",
+           "desc": "",
+           "sop": "a bias checklist (recency, anchoring, survivorship, halo, status quo, action, confirmation)"
+          },
+          {
+           "id": "b_cl",
+           "label": "Conflicts log",
+           "rating": "rec",
+           "desc": "",
+           "sop": "a conflicts log (revenue sharing, platform fees, gifts)"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "title": "Finalists",
+     "type": "single",
+     "prompt": "How many funds go to qualitative diligence?",
+     "why": "Deep diligence takes time. 3–4 finalists plus the incumbent keeps it thorough.",
+     "options": [
+      {
+       "id": "n2a",
+       "label": "3–4 finalists (+ incumbent)",
+       "rating": "rec",
+       "desc": "",
+       "sop": "The shortlist is narrowed to {n} finalists, plus the incumbent, for qualitative diligence.",
+       "params": [
+        {
+         "id": "n",
+         "label": "Finalists",
+         "type": "text",
+         "default": "3–4"
+        }
+       ]
+      },
+      {
+       "id": "n2b",
+       "label": "2 finalists",
+       "rating": "ok",
+       "desc": "",
+       "sop": "The shortlist is narrowed to 2 finalists plus the incumbent."
+      },
+      {
+       "id": "n2c",
+       "label": "All 10",
+       "rating": "cau",
+       "desc": "Diligence becomes shallow.",
+       "sop": "All shortlisted funds proceed to diligence."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "num": "06",
+   "title": "Qualitative & operational due diligence",
+   "when": "WEEK −3/−1",
+   "intro": "Explain why the return pattern exists and whether it will continue. The coherence test is the core of this stage.",
+   "questions": [
+    {
+     "id": "d1",
+     "title": "Interview protocol",
+     "type": "single",
+     "prompt": "How are managers interviewed?",
+     "why": "Structured interviews with the same questions for every manager, including the incumbent, give more comparable answers and less halo effect.",
+     "options": [
+      {
+       "id": "d1a",
+       "label": "Structured: same core questions for all, incl. incumbent",
+       "rating": "rec",
+       "desc": "",
+       "sop": "Each finalist and the incumbent is interviewed using the standard question bank (people, philosophy, process, portfolio, parent, operations). The same core questions are asked of every manager."
+      },
+      {
+       "id": "d1b",
+       "label": "Document review only",
+       "rating": "ok",
+       "desc": "Cheaper; misses people risk.",
+       "sop": "Diligence is based on documents and data; interviews are optional."
+      },
+      {
+       "id": "d1c",
+       "label": "Unstructured conversations",
+       "rating": "cau",
+       "desc": "Persuasive presenters win.",
+       "sop": "Managers are interviewed informally."
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "title": "Coherence test",
+     "type": "single",
+     "prompt": "Must the return pattern match the stated process?",
+     "why": "If factor exposures, capture asymmetry and periods of lagging don't match the manager's description, the track record isn't evidence of the stated skill.",
+     "options": [
+      {
+       "id": "d2a",
+       "label": "Mandatory",
+       "rating": "rec",
+       "desc": "",
+       "sop": "A coherence test is mandatory: the fund's factor exposures, capture asymmetry, drawdowns and periods of underperformance must be consistent with the manager's stated philosophy and process. Inconsistencies must be resolved or the fund is not recommended."
+      },
+      {
+       "id": "d2b",
+       "label": "Optional",
+       "rating": "ok",
+       "desc": "",
+       "sop": "A coherence check is performed where data allows."
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "title": "Operational diligence depth",
+     "type": "single",
+     "prompt": "How deep is operational review?",
+     "why": "'40 Act funds and ETFs carry regulatory protections. Interval funds, alternatives and private vehicles need full operational due diligence.",
+     "options": [
+      {
+       "id": "d3a",
+       "label": "Tiered by vehicle",
+       "rating": "rec",
+       "desc": "Light for '40 Act funds and ETFs; full ODD for alts, interval and private funds.",
+       "sop": "Operational diligence is tiered: light review for '40 Act mutual funds and ETFs (regulatory history, liquidity risk program, securities lending, board); full operational due diligence for interval funds, liquid alternatives with complex structures, and private vehicles."
+      },
+      {
+       "id": "d3b",
+       "label": "Same depth for all",
+       "rating": "ok",
+       "desc": "",
+       "sop": "The same operational review applies to every vehicle."
+      }
+     ]
+    },
+    {
+     "id": "d4",
+     "title": "Evidence sources",
+     "type": "multi",
+     "prompt": "Which sources are required?",
+     "why": "Use several independent sources. Wholesaler materials are hypotheses to test, not conclusions.",
+     "lead": "Diligence evidence includes:",
+     "options": [
+      {
+       "id": "e1",
+       "label": "PM / team call",
+       "rating": "rec",
+       "desc": "",
+       "sop": "a portfolio manager or team call"
+      },
+      {
+       "id": "e2",
+       "label": "Prospectus, SAI, shareholder reports",
+       "rating": "rec",
+       "desc": "",
+       "sop": "prospectus, SAI and shareholder reports"
+      },
+      {
+       "id": "e3",
+       "label": "Holdings history",
+       "rating": "rec",
+       "desc": "",
+       "sop": "holdings history"
+      },
+      {
+       "id": "e4",
+       "label": "Performance attribution",
+       "rating": "rec",
+       "desc": "",
+       "sop": "performance attribution"
+      },
+      {
+       "id": "e5",
+       "label": "Regulatory search (Form ADV, enforcement)",
+       "rating": "rec",
+       "desc": "",
+       "sop": "a regulatory search (Form ADV, enforcement actions)"
+      },
+      {
+       "id": "e6",
+       "label": "Independent analyst research",
+       "rating": "ok",
+       "desc": "",
+       "sop": "independent analyst research"
+      },
+      {
+       "id": "e7",
+       "label": "Wholesaler materials (as hypotheses)",
+       "rating": "ok",
+       "desc": "",
+       "sop": "wholesaler materials, treated as hypotheses"
+      }
+     ]
+    },
+    {
+     "id": "d5",
+     "title": "Reviewers",
+     "type": "single",
+     "prompt": "How many people score independently?",
+     "why": "Averaging independent judgments reduces noise (Kahneman, Sibony & Sunstein 2021).",
+     "options": [
+      {
+       "id": "d5a",
+       "label": "2+ independent reviewers",
+       "rating": "rec",
+       "desc": "",
+       "sop": "At least {n} reviewers score each finalist independently before any discussion.",
+       "params": [
+        {
+         "id": "n",
+         "label": "Reviewers",
+         "type": "number",
+         "default": 2
+        }
+       ]
+      },
+      {
+       "id": "d5b",
+       "label": "Single reviewer",
+       "rating": "ok",
+       "desc": "Use the structured scorecard to compensate.",
+       "sop": "One reviewer scores finalists using the structured scorecard."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x",
+   "num": "07",
+   "title": "Decision: picking 1–2 winners",
+   "when": "WEEK 0",
+   "intro": "Ruling funds out is quantitative. Picking a winner is judgment. Structure the judgment: score independently, form the holistic view last, apply a hurdle, run a premortem.",
+   "questions": [
+    {
+     "id": "x1",
+     "title": "Decision method",
+     "type": "single",
+     "prompt": "How is the final choice made?",
+     "why": "The Mediating Assessments Protocol: define attributes in advance, score each independently, and form the overall judgment only at the end (Kahneman, Lovallo & Sibony 2019).",
+     "options": [
+      {
+       "id": "x1a",
+       "label": "Weighted scorecard + mediating assessments",
+       "rating": "rec",
+       "desc": "Score one dimension at a time across all funds; holistic view last.",
+       "sop": "Finalists and the incumbent are scored 1–5 on each pre-set dimension, one dimension at a time across all funds, with an evidence note for each score. The holistic judgment is formed only after scoring. Where it departs from the scorecard, the reason is recorded.",
+       "children": [
+        {
+         "id": "x1a1",
+         "title": "Scorecard weights (active sleeves)",
+         "type": "multi",
+         "prompt": "Dimensions and weights. Passive sleeves use tracking difference, index method, liquidity, cost and provider instead.",
+         "why": "Weights set in Stage 00 stop the criteria being changed after the data is seen.",
+         "lead": "Scorecard dimensions and weights:",
+         "options": [
+          {
+           "id": "w1",
+           "label": "People & organization",
+           "rating": "rec",
+           "desc": "",
+           "sop": "People & organization {w}%",
+           "params": [
+            {
+             "id": "w",
+             "label": "Weight %",
+             "type": "number",
+             "default": 20
+            }
+           ]
+          },
+          {
+           "id": "w2",
+           "label": "Philosophy & process (incl. coherence)",
+           "rating": "rec",
+           "desc": "",
+           "sop": "Philosophy & process {w}%",
+           "params": [
+            {
+             "id": "w",
+             "label": "Weight %",
+             "type": "number",
+             "default": 25
+            }
+           ]
+          },
+          {
+           "id": "w3",
+           "label": "Risk-adjusted consistency",
+           "rating": "rec",
+           "desc": "",
+           "sop": "Risk-adjusted consistency {w}%",
+           "params": [
+            {
+             "id": "w",
+             "label": "Weight %",
+             "type": "number",
+             "default": 20
+            }
+           ]
+          },
+          {
+           "id": "w4",
+           "label": "Cost & implementation",
+           "rating": "rec",
+           "desc": "",
+           "sop": "Cost & implementation {w}%",
+           "params": [
+            {
+             "id": "w",
+             "label": "Weight %",
+             "type": "number",
+             "default": 15
+            }
+           ]
+          },
+          {
+           "id": "w5",
+           "label": "Portfolio fit",
+           "rating": "rec",
+           "desc": "",
+           "sop": "Portfolio fit {w}%",
+           "params": [
+            {
+             "id": "w",
+             "label": "Weight %",
+             "type": "number",
+             "default": 15
+            }
+           ]
+          },
+          {
+           "id": "w6",
+           "label": "Parent & stewardship (with veto)",
+           "rating": "rec",
+           "desc": "A low score caps the total.",
+           "sop": "Parent & stewardship {w}% (a low score vetoes the recommendation)",
+           "params": [
+            {
+             "id": "w",
+             "label": "Weight %",
+             "type": "number",
+             "default": 5
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "x1b",
+       "label": "Committee discussion and vote on narrative",
+       "rating": "ok",
+       "desc": "Discretionary; noisier.",
+       "sop": "The committee discusses the analyst narrative and votes."
+      },
+      {
+       "id": "x1c",
+       "label": "Quantitative rank decides",
+       "rating": "no",
+       "desc": "Ignores the evidence that performance alone predicts poorly.",
+       "sop": "The top-ranked fund by quantitative score is selected."
+      },
+      {
+       "id": "x1d",
+       "label": "Gut call",
+       "rating": "no",
+       "desc": "",
+       "sop": "The decision-maker chooses at their discretion."
+      }
+     ]
+    },
+    {
+     "id": "x2",
+     "title": "Hurdle for change",
+     "type": "single",
+     "prompt": "How much better must a challenger be?",
+     "why": "You know the incumbent's flaws, while a challenger's are less visible (winner's curse). Switching also has real costs. A hurdle stops churn driven by noise.",
+     "options": [
+      {
+       "id": "x2a",
+       "label": "Explicit hurdle (score margin + costs)",
+       "rating": "rec",
+       "desc": "",
+       "sop": "A challenger replaces the incumbent only if (a) its weighted score exceeds the incumbent's by at least {m} points on the 5-point scale, or the incumbent's thesis is broken; (b) the expected improvement exceeds switching costs (taxes, trading, operations, communication); and (c) it has no unresolved red flag in any lens.",
+       "params": [
+        {
+         "id": "m",
+         "label": "Score margin",
+         "type": "number",
+         "default": 0.5
+        }
+       ]
+      },
+      {
+       "id": "x2b",
+       "label": "Costs only",
+       "rating": "ok",
+       "desc": "",
+       "sop": "A challenger replaces the incumbent if expected improvement exceeds switching costs."
+      },
+      {
+       "id": "x2c",
+       "label": "No hurdle",
+       "rating": "cau",
+       "desc": "Encourages churn.",
+       "sop": "The higher-scoring fund is selected."
+      }
+     ]
+    },
+    {
+     "id": "x3",
+     "title": "Tie-break hierarchy",
+     "type": "single",
+     "prompt": "When finalists are within the hurdle of each other?",
+     "why": "Put trailing performance last on purpose. It is the least reliable signal.",
+     "options": [
+      {
+       "id": "x3a",
+       "label": "Fit → explainability → cost → portfolio fit → stability → performance",
+       "rating": "rec",
+       "desc": "",
+       "sop": "Ties are broken in this order: (1) fit to the sleeve job, (2) explainability of returns by a credible process, (3) cost, (4) portfolio fit, (5) organizational stability, (6) trailing performance. If still tied, consider pairing two complementary managers, or choose the cheaper one."
+      },
+      {
+       "id": "x3b",
+       "label": "Cost first",
+       "rating": "ok",
+       "desc": "",
+       "sop": "Ties are broken by cost, then by fit."
+      },
+      {
+       "id": "x3c",
+       "label": "Recent performance first",
+       "rating": "cau",
+       "desc": "",
+       "sop": "Ties are broken by recent performance."
+      }
+     ]
+    },
+    {
+     "id": "x4",
+     "title": "Allowed outcomes",
+     "type": "multi",
+     "prompt": "What can the committee decide?",
+     "why": "'Retain' and 'move to passive' must be legitimate outcomes, or the process leans toward action for its own sake.",
+     "lead": "The committee may decide to:",
+     "options": [
+      {
+       "id": "o1",
+       "label": "Retain",
+       "rating": "rec",
+       "desc": "",
+       "sop": "Retain"
+      },
+      {
+       "id": "o2",
+       "label": "Retain on Watch (re-test date)",
+       "rating": "rec",
+       "desc": "",
+       "sop": "Retain on Watch with a dated re-test"
+      },
+      {
+       "id": "o3",
+       "label": "Replace",
+       "rating": "rec",
+       "desc": "",
+       "sop": "Replace"
+      },
+      {
+       "id": "o4",
+       "label": "Pair / blend two managers",
+       "rating": "rec",
+       "desc": "",
+       "sop": "Pair two complementary managers"
+      },
+      {
+       "id": "o5",
+       "label": "Move to passive",
+       "rating": "rec",
+       "desc": "",
+       "sop": "Move to passive"
+      },
+      {
+       "id": "o6",
+       "label": "Defer → add to bench",
+       "rating": "rec",
+       "desc": "",
+       "sop": "Defer and add to the bench"
+      }
+     ]
+    },
+    {
+     "id": "x5",
+     "title": "What is presented",
+     "type": "single",
+     "prompt": "How many names go to the committee per open sleeve?",
+     "why": "Presenting one recommendation and one alternate makes you take a position while keeping a fallback.",
+     "options": [
+      {
+       "id": "x5a",
+       "label": "One recommendation + one alternate",
+       "rating": "rec",
+       "desc": "",
+       "sop": "For each open sleeve the specialist presents one recommendation and one alternate, with the scorecard and a one-page decision memo."
+      },
+      {
+       "id": "x5b",
+       "label": "Ranked top 3",
+       "rating": "ok",
+       "desc": "",
+       "sop": "For each open sleeve the top 3 finalists are presented in rank order."
+      },
+      {
+       "id": "x5c",
+       "label": "Full shortlist",
+       "rating": "cau",
+       "desc": "Hands the choice to the room without a position.",
+       "sop": "The full shortlist is presented."
+      }
+     ]
+    },
+    {
+     "id": "x6",
+     "title": "Premortem & kill criteria",
+     "type": "single",
+     "prompt": "How are failure modes surfaced?",
+     "why": "A premortem ('it's two years later and this failed; why?') surfaces risks that groups otherwise keep quiet about (Klein 2007).",
+     "options": [
+      {
+       "id": "x6a",
+       "label": "Premortem → kill criteria in the memo",
+       "rating": "rec",
+       "desc": "",
+       "sop": "Before approval, the committee runs a premortem. The most likely failure modes become kill criteria in the decision memo, along with an expected-behavior statement (when the fund should lag, expected TE range)."
+      },
+      {
+       "id": "x6b",
+       "label": "Named devil's advocate",
+       "rating": "ok",
+       "desc": "",
+       "sop": "A named devil's advocate argues the case against each recommendation."
+      },
+      {
+       "id": "x6c",
+       "label": "None",
+       "rating": "cau",
+       "desc": "",
+       "sop": "No formal challenge step."
+      }
+     ]
+    },
+    {
+     "id": "x7",
+     "title": "Fallback when no challenger qualifies",
+     "type": "single",
+     "prompt": "If the incumbent's thesis is broken but nothing clears the bar?",
+     "why": "The least-bad active fund is not a good default. The index is.",
+     "options": [
+      {
+       "id": "x7a",
+       "label": "Passive anchor",
+       "rating": "rec",
+       "desc": "",
+       "sop": "If the incumbent's thesis is broken and no challenger clears the bar, the sleeve moves to its passive anchor until a qualified challenger emerges."
+      },
+      {
+       "id": "x7b",
+       "label": "Retain on Watch with re-test",
+       "rating": "ok",
+       "desc": "",
+       "sop": "The incumbent is retained on Watch with a re-test date."
+      },
+      {
+       "id": "x7c",
+       "label": "Best available active fund",
+       "rating": "cau",
+       "desc": "",
+       "sop": "The best-scoring active challenger is selected."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i",
+   "num": "08",
+   "title": "Implementation",
+   "when": "WEEK +1/+4",
+   "intro": "Turn the decision into model changes with a record behind them.",
+   "questions": [
+    {
+     "id": "i1",
+     "title": "Implementation steps",
+     "type": "multi",
+     "prompt": "Which steps are required for every change?",
+     "why": "A complete implementation record is part of procedural prudence and protects the firm.",
+     "lead": "Every change requires:",
+     "options": [
+      {
+       "id": "i1a",
+       "label": "Compliance sign-off & minutes filed",
+       "rating": "rec",
+       "desc": "",
+       "sop": "compliance sign-off and minutes filed"
+      },
+      {
+       "id": "i1b",
+       "label": "Transition plan",
+       "rating": "rec",
+       "desc": "",
+       "sop": "a written transition plan"
+      },
+      {
+       "id": "i1c",
+       "label": "Share class & trade timing confirmed",
+       "rating": "rec",
+       "desc": "",
+       "sop": "share class and trade timing confirmed"
+      },
+      {
+       "id": "i1d",
+       "label": "Model & tracking-software update",
+       "rating": "rec",
+       "desc": "",
+       "sop": "model weights and tracking software updated (benchmark updated if the sleeve job changed)"
+      },
+      {
+       "id": "i1e",
+       "label": "Advisor communication",
+       "rating": "rec",
+       "desc": "What changed, why, expected behavior.",
+       "sop": "advisor communication (what changed, why, expected behavior, what would make us reconsider)"
+      },
+      {
+       "id": "i1f",
+       "label": "Decision-log entry (date, prices, kill criteria)",
+       "rating": "rec",
+       "desc": "",
+       "sop": "a decision-log entry recording date, prices, scorecards, memo and kill criteria"
+      }
+     ]
+    },
+    {
+     "id": "i2",
+     "title": "Tax-aware transition",
+     "type": "single",
+     "prompt": "How are taxable models handled?",
+     "why": "A small expected improvement can be wiped out by realized gains.",
+     "options": [
+      {
+       "id": "i2a",
+       "label": "Tax-aware: phase-in, harvest losses, hold legacy where justified",
+       "rating": "rec",
+       "desc": "",
+       "sop": "For taxable models the transition is tax-aware: positions may be phased, losses harvested, and legacy positions retained where the tax cost exceeds the expected benefit."
+      },
+      {
+       "id": "i2b",
+       "label": "Immediate for all models",
+       "rating": "ok",
+       "desc": "Appropriate for tax-deferred-only platforms.",
+       "sop": "Changes are implemented immediately across all models."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z",
+   "num": "09",
+   "title": "Post-decision audit & bench",
+   "when": "ONGOING · ANNUAL REPORT",
+   "intro": "Close the loop. Measure whether your decisions add value, and keep pre-vetted alternates ready so each season doesn't start from zero.",
+   "questions": [
+    {
+     "id": "z1",
+     "title": "Standing bench",
+     "type": "single",
+     "prompt": "Do you keep pre-vetted alternates per sleeve?",
+     "why": "A bench addresses the time pressure of the review window. Deep work happens during the year instead of in one week.",
+     "options": [
+      {
+       "id": "z1a",
+       "label": "N alternates per sleeve, refreshed quarterly",
+       "rating": "rec",
+       "desc": "",
+       "sop": "A bench of {n} pre-vetted alternates is kept for each sleeve and lightly refreshed each quarter (scorecard metrics, qualitative events).",
+       "params": [
+        {
+         "id": "n",
+         "label": "Alternates",
+         "type": "number",
+         "default": 3
+        }
+       ]
+      },
+      {
+       "id": "z1b",
+       "label": "Ad hoc",
+       "rating": "cau",
+       "desc": "",
+       "sop": "Alternates are identified when needed."
+      }
+     ]
+    },
+    {
+     "id": "z2",
+     "title": "Audit & KPIs",
+     "type": "multi",
+     "prompt": "What is measured?",
+     "why": "A published record of your own hire/fire decisions is rare among advisor-model teams and is what institutional due-diligence teams look for.",
+     "lead": "The annual audit measures:",
+     "options": [
+      {
+       "id": "k1",
+       "label": "Hire-vs-fire spread at 1 and 3 years",
+       "rating": "rec",
+       "desc": "",
+       "sop": "hire-vs-fire performance spread at 1 and 3 years, net of costs"
+      },
+      {
+       "id": "k2",
+       "label": "Hit rate vs. passive anchor",
+       "rating": "rec",
+       "desc": "",
+       "sop": "hit rate of active hires vs. the passive anchor at 3 years"
+      },
+      {
+       "id": "k3",
+       "label": "Manager turnover & median holding period",
+       "rating": "rec",
+       "desc": "",
+       "sop": "manager turnover and median holding period"
+      },
+      {
+       "id": "k4",
+       "label": "Model fee drift",
+       "rating": "rec",
+       "desc": "",
+       "sop": "model fee drift"
+      },
+      {
+       "id": "k5",
+       "label": "Rotation coverage",
+       "rating": "rec",
+       "desc": "",
+       "sop": "rotation coverage (% of sleeves re-underwritten in 12 months)"
+      },
+      {
+       "id": "k6",
+       "label": "Proposal conversion by source",
+       "rating": "ok",
+       "desc": "",
+       "sop": "proposal conversion by source"
+      },
+      {
+       "id": "k7",
+       "label": "Annual threshold recalibration",
+       "rating": "rec",
+       "desc": "",
+       "sop": "annual recalibration of thresholds and weights"
+      }
+     ]
+    },
+    {
+     "id": "z3",
+     "title": "Annual process report",
+     "type": "single",
+     "prompt": "Is there an annual review of the process itself?",
+     "why": "Reviewing the process each year keeps it improving instead of hardening into ritual.",
+     "options": [
+      {
+       "id": "z3a",
+       "label": "Annual report to committee",
+       "rating": "rec",
+       "desc": "",
+       "sop": "An annual process report to the Investment Committee covers KPIs, the decision audit, threshold calibration and proposed policy changes."
+      },
+      {
+       "id": "z3b",
+       "label": "None",
+       "rating": "cau",
+       "desc": "",
+       "sop": "No formal process review."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
