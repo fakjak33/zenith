@@ -1,28 +1,28 @@
 {
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-19",
   "trends": {
     "SPY": {
-      "trend_3m": -0.0703,
+      "trend_3m": -0.0564,
       "direction": "down"
     },
     "TLT": {
-      "trend_3m": -0.0028,
+      "trend_3m": -0.0011,
       "direction": "down"
     },
     "GLD": {
-      "trend_3m": -0.1486,
+      "trend_3m": -0.1652,
       "direction": "down"
     },
     "DBC": {
-      "trend_3m": -0.1041,
+      "trend_3m": -0.1008,
       "direction": "down"
     },
     "UUP": {
-      "trend_3m": 0.0653,
+      "trend_3m": 0.0706,
       "direction": "up"
     },
     "IWM": {
-      "trend_3m": -0.0686,
+      "trend_3m": -0.0673,
       "direction": "down"
     }
   },
@@ -44,8 +44,8 @@
       {
         "check": "Small-cap vs Large-cap (risk appetite proxy)",
         "expects": "small-caps outperforming",
-        "observed": "small-caps outperforming",
-        "confirms": true
+        "observed": "large-caps outperforming",
+        "confirms": false
       },
       {
         "check": "Gold trend (inflation-hedge proxy)",
@@ -60,15 +60,21 @@
         "confirms": false
       }
     ],
-    "n_confirming": 2,
+    "n_confirming": 1,
     "n_total": 4,
-    "confirmation_ratio": 0.5
+    "confirmation_ratio": 0.25
   },
   "divergences": [
     {
       "flag": "Cyclicals vs Defensives (MOMENTUM sector breadth)",
       "classifier_expects": "cyclicals leading",
       "market_shows": "defensives leading",
+      "note": "Independent evidence disagrees with the classifier's read here — worth investigating why (market anticipation, a false signal, or a genuine transition the slower-moving macro data hasn't caught up to yet)."
+    },
+    {
+      "flag": "Small-cap vs Large-cap (risk appetite proxy)",
+      "classifier_expects": "small-caps outperforming",
+      "market_shows": "large-caps outperforming",
       "note": "Independent evidence disagrees with the classifier's read here — worth investigating why (market anticipation, a false signal, or a genuine transition the slower-moving macro data hasn't caught up to yet)."
     },
     {
