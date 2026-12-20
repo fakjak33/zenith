@@ -57,17 +57,23 @@ def test_statistics_charts_and_workbooks(kind, period, with_bench, tmp_path):
     assert all(" (Market Return)" not in k and " (NAV Return)" not in k for k in r.labels)
     # every chart builds into a valid Vega-Lite spec
     for w in r.windows:
-        for how in ("input", "median"):
+        for how in ch.ORDERS:
             for c in (ch.ridgeline(r, w, how), ch.ladder(r, w, how)):
                 assert c is None or c.to_dict()
         assert ch.overlay(r, w, r.labels[:4]) is None or ch.overlay(r, w, r.labels[:4]).to_dict()
-        assert ch.h2h_chart(r, w) is None or ch.h2h_chart(r, w).to_dict()
+        for order, top in (("input", 0), ("score", 0), ("score", 3), ("input", 5)):
+            assert ch.h2h_chart(r, w, order, top) is None or ch.h2h_chart(r, w, order, top).to_dict()
+        for mode in ("blocks", "monthly"):
+            for color in ("fund", "return"):
+                q = ch.quilt_parts(r, w, mode, "calendar", color, r.peers[0])
+                assert q is None or (q[0].to_dict() and q[1].to_dict())
+            assert ch.scoreboard_chart(r, w, mode) is None or ch.scoreboard_chart(r, w, mode).to_dict()
         assert ch.path_chart(r, w, "path") is None or ch.path_chart(r, w, "path").to_dict()
     assert ch.grid(r, r.labels).to_dict() and ch.correlation_chart(r).to_dict()
     assert ch.path_chart(r, None, "drawdown").to_dict()
     # rolling-only workbook
     wb = openpyxl.load_workbook(write_rolling_workbook(r, tmp_path / "roll"))
-    assert {"Rolling Returns", "Rolling Series", "Monthly Returns (input)", "Rolling Comparison",
+    assert {"Rolling Returns", "Rolling Series", "Monthly Returns (input)", "Rolling Comparison", "Rolling Rankings",
             "Rolling Methodology", "Data Quality"} == set(wb.sheetnames)
     labels = [wb["Rolling Returns"].cell(i, 2).value for i in range(1, wb["Rolling Returns"].max_row + 1)]
     assert f"Sharpe ratio {CALC_MARK}" in labels
@@ -129,9 +135,15 @@ def test_tab_renders_every_view_without_errors(kind):
         at.run()
         _clean(at)
     at.session_state["fl_roll_path"] = "drawdown"
-    at.session_state["fl_roll_do"] = "median"
+    at.session_state["fl_roll_do"] = "std"
+    at.session_state["fl_roll_ro"] = "width"
+    at.session_state["fl_roll_ho"] = "input"
+    at.session_state["fl_roll_ht"] = 5
+    at.session_state["fl_roll_rm"] = "monthly"
+    at.session_state["fl_roll_rc"] = "return"
     at.run()
     _clean(at)
+    assert any("Rankings through time" in m.value for m in at.markdown)
     if kind == "mixed":
         assert any("Return bases differ" in c.value for c in at.caption)
 
