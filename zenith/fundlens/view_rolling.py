@@ -20,6 +20,9 @@ import pandas as pd
 import requests
 import streamlit as st
 
+from ..config import THEME as T
+from . import report as rp
+from . import rolling_rank as rr
 from . import view_rolling_charts as ch
 from .render_xlsx import CALC_NOTE, rolling_cols, rolling_output_name, write_rolling_workbook
 from .rolling import DEFAULT_WINDOWS, Hypo, Rolling, analyse, load_hypo, match_tickers
@@ -28,6 +31,7 @@ from .view_shortlists import _add as add_shortlist, metrics_down_frame, show_met
 
 FILES, MAP, WINDOWS, PERIOD = "fl_roll_files", "fl_roll_map", "fl_roll_windows", "fl_roll_period"
 BENCH, RF_MODE, RF_FIXED = "fl_roll_bench", "fl_roll_rf", "fl_roll_rf_fixed"
+FOCUS, REPORT = "fl_roll_focus", "fl_roll_report"
 WINDOW_CHOICES = [12, 24, 36, 60, 120]
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 FRED_ID = "TB3MS"
@@ -94,10 +98,16 @@ def _bench(h: Hypo) -> str | None:
     return b if b in {f.name for f in h.funds} else None
 
 
+def _focus(h: Hypo) -> list[str]:
+    """Fund names the user chose to focus on (empty = all), limited to funds in the current upload."""
+    names = {f.name for f in h.funds} - {_bench(h)}
+    return [n for n in st.session_state.get(FOCUS, []) if n in names]
+
+
 def _analyse(h: Hypo, c, windows) -> tuple[Rolling, str | None]:
     rf, fixed, src, warn = risk_free()
     r = analyse(h, _tickers(h, c), windows, st.session_state.get(PERIOD, "common"), rf=rf, rf_fixed=fixed,
-                rf_source=src, bench=_bench(h))
+                rf_source=src, bench=_bench(h), only=_focus(h) or None)
     return r, warn
 
 
@@ -113,8 +123,13 @@ def current(c) -> Rolling | None:
 
 
 def _cb_clear() -> None:
-    for k in (FILES, MAP, BENCH):
+    for k in (FILES, MAP, BENCH, FOCUS, REPORT, "fl_roll_f"):
         st.session_state.pop(k, None)
+
+
+def _cb_focus_all() -> None:
+    st.session_state[FOCUS] = []
+    st.session_state["fl_roll_f"] = []
 
 
 def _cb_sync(src: str, dst: str) -> None:
@@ -236,8 +251,23 @@ def render_rolling(c, palette: str, heat_css) -> None:
     b3.number_input("Fixed rate (% a year)", min_value=-5.0, max_value=25.0, step=0.25, key="fl_roll_rfx",
                     on_change=_cb_sync, args=("fl_roll_rfx", RF_FIXED),
                     help="Used when 'Fixed' is chosen, or if FRED cannot be reached.")
+    peers = [n for n in names if n != st.session_state[BENCH]]
+    st.session_state[FOCUS] = [n for n in st.session_state.get(FOCUS, []) if n in peers]
+    if st.session_state.get("fl_roll_f") is None or any(n not in peers for n in st.session_state.get("fl_roll_f", [])):
+        st.session_state["fl_roll_f"] = list(st.session_state[FOCUS])
+    if len(peers) > 2:
+        st.pills("Focus on (optional)", peers, selection_mode="multi", key="fl_roll_f", on_change=_cb_sync,
+                 args=("fl_roll_f", FOCUS), format_func=lambda n: label_of[n],
+                 help="Pick two or more funds to compare just those: every chart, table, rank and download below is "
+                      "recomputed as if only they (plus the benchmark) had been uploaded. With 'Common period' the "
+                      "period can get longer when a fund with a short history is left out. Pick none to show all.")
     windows = tuple(sorted(st.session_state[WINDOWS])) or (12,)
     r, warn = _analyse(h, c, windows)
+    if r.focus:
+        f1, f2 = st.columns([5, 1])
+        f1.info(f"Focused on {len(r.peers)} of {len(peers)} funds"
+                + (" (+ benchmark)" if r.bench else "") + " - everything below is recomputed for just these.")
+        f2.button("Show all funds", key="fl_roll_fall", on_click=_cb_focus_all, type="tertiary")
     if warn:
         st.warning(warn)
     for n in r.notes:
@@ -245,11 +275,13 @@ def render_rolling(c, palette: str, heat_css) -> None:
     st.caption(f"Risk-free: {r.rf_source}. :violet[{CALC_NOTE}]")
 
     avail = [w for w in windows if not r.series[w].empty]
+    cfg: dict = {}
     if not avail:
         st.info("No window fits the period - pick a shorter window or 'Each fund's full history'.")
     else:
-        _distributions(r, avail)
-        _comparisons(r, avail)
+        cfg.update(_distributions(r, avail))
+        cfg.update(_comparisons(r, avail))
+        cfg.update(_rankings(r, avail, palette, heat_css))
 
     # ---- statistics (same values and colours as the workbook tab)
     st.markdown("##### Statistics")
@@ -265,13 +297,15 @@ def render_rolling(c, palette: str, heat_css) -> None:
                      hide_index=True, width="stretch",
                      column_config={"How FundLens calculates it": st.column_config.TextColumn(width="large")})
 
+    _report(r, cfg, palette, heat_css)
+
     d1, d2 = st.columns([1, 1])
     with tempfile.TemporaryDirectory(prefix="fundlens_") as tmp:
-        data = write_rolling_workbook(r, tmp, palette).read_bytes()
+        data = write_rolling_workbook(r, tmp, palette, cfg.get("rank_anchor", "latest")).read_bytes()
     d1.download_button("Download rolling workbook (.xlsx)", data, file_name=rolling_output_name(r),
                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", key="fl_roll_dl",
-                       help="Statistics, rolling series, inputs, correlation and head-to-head matrices, methodology "
-                            "and the accuracy check. With a comparison loaded, the Export tab adds these tabs to the "
+                       help="Statistics, rolling series, inputs, correlation and head-to-head matrices, rankings, "
+                            "methodology and the accuracy check. With a comparison loaded, the Export tab adds these tabs to the "
                             "full workbooks too.")
     mapped = [t for t in (tick.get(f.name) for f in h.funds if f.name != _bench(h)) if t]
     if mapped and c is not None:
@@ -279,7 +313,7 @@ def render_rolling(c, palette: str, heat_css) -> None:
                   on_click=add_shortlist, args=("Rolling returns funds", mapped))
 
 
-def _distributions(r: Rolling, avail: list[int]) -> None:
+def _distributions(r: Rolling, avail: list[int]) -> dict:
     st.markdown("##### Distribution of rolling returns")
     st.caption("Every window the fund has had, as a histogram (bars, shared bins) and a smoothed density (curve). "
                "Solid tick = mean, dashed tick = median; the thin bar under each row spans the 5th-95th percentile "
@@ -290,8 +324,7 @@ def _distributions(r: Rolling, avail: list[int]) -> None:
                              format_func=lambda x: f"{x}M") or avail[0]
     mode = c2.segmented_control("View", ["Ridgeline", "Overlay", "Grid"], default="Ridgeline", key="fl_roll_dv") \
         or "Ridgeline"
-    how = c3.segmented_control("Order", ["input", "median"], default="input", key="fl_roll_do",
-                               format_func={"input": "As uploaded", "median": "By median"}.get) or "input"
+    how = c3.selectbox("Order", list(ch.ORDERS), key="fl_roll_do", format_func=lambda k: ch.ORDERS[k][0])
     if mode == "Ridgeline":
         chart = ch.ridgeline(r, w, how)
     elif mode == "Overlay":
@@ -306,24 +339,37 @@ def _distributions(r: Rolling, avail: list[int]) -> None:
         st.caption("Nothing to draw for this selection.")
     else:
         st.altair_chart(chart, width="stretch" if mode != "Grid" else "content")
+    return {"dist_w": w, "dist_order": how}
 
 
-def _comparisons(r: Rolling, avail: list[int]) -> None:
+def _comparisons(r: Rolling, avail: list[int]) -> dict:
     st.markdown("##### Comparisons")
     w = st.segmented_control("Window ", avail, default=avail[min(1, len(avail) - 1)], key="fl_roll_cw",
                              format_func=lambda x: f"{x}M") or avail[0]
     a, b = st.columns([1.15, 1])
     with a:
-        st.markdown(f"**Range of {w}-month returns**")
+        t1, t2 = st.columns([1.4, 1])
+        t1.markdown(f"**Range of {w}-month returns**")
+        ro = t2.selectbox("Sort by", [k for k in ch.ORDERS], key="fl_roll_ro", format_func=lambda k: ch.ORDERS[k][0],
+                          label_visibility="collapsed")
         st.caption("Line = 5th-95th percentile of the window returns, bar = 25th-75th, dot = median, tick = mean; "
-                   "σ = standard deviation of the windows. Best median at the top.")
-        lad = ch.ladder(r, w)
+                   "σ = standard deviation of the windows. " + ch.ORDER_NOTE[ro])
+        lad = ch.ladder(r, w, ro)
         if lad is not None:
             st.altair_chart(lad, width="stretch")
     with b:
         st.markdown(f"**Head-to-head · {w}M**")
-        st.caption("% of the window ends two funds share at which the row fund was ahead of the column fund.")
-        hh = ch.h2h_chart(r, w)
+        h1, h2 = st.columns([1, 1.25])
+        ho = h1.segmented_control("Order", ["score", "input"], default="score", key="fl_roll_ho",
+                                  format_func={"score": "Best first", "input": "Uploaded"}.get,
+                                  label_visibility="collapsed") or "score"
+        top = h2.segmented_control("Highlight", [0, 1, 3, 5], default=3, key="fl_roll_ht",
+                                   format_func=lambda n: "None" if not n else f"Top {n}",
+                                   label_visibility="collapsed")
+        top = 0 if top is None else top
+        st.caption("% of the window ends two funds share at which the row fund was ahead of the column fund. "
+                   "Avg = its average against the other peers (benchmark column left out), with the rank.")
+        hh = ch.h2h_chart(r, w, ho, top)
         if hh is not None:
             st.altair_chart(hh, width="content")
         else:
@@ -344,3 +390,126 @@ def _comparisons(r: Rolling, avail: list[int]) -> None:
             st.altair_chart(cc, width="content")
         else:
             st.caption("Needs two or more funds with 12+ shared months.")
+    return {"cmp_w": w, "range_order": ro, "h2h_order": ho, "h2h_top": top, "path_kind": kind}
+
+
+def _rankings(r: Rolling, avail: list[int], palette: str, heat_css) -> dict:
+    st.markdown("##### Rankings through time")
+    st.caption("Each column is one window; the funds stack from best (top) to worst, so you can see who led in which "
+               "period. The strip above shows how far apart the peers were in that window (box = 25th-75th "
+               "percentile, whiskers = best and worst, tick = median, Δ = best minus worst in points; grey diamond = "
+               "benchmark, shown where its return would place it but never ranked). Hover for the dates; click a tile "
+               "to follow that fund across periods (double-click clears).")
+    c1, c2, c3, c4 = st.columns([1.2, 1.7, 1.1, 1.6])
+    w = c1.segmented_control("Window  ", avail, default=avail[0], key="fl_roll_rw", format_func=lambda x: f"{x}M") \
+        or avail[0]
+    mode = c2.segmented_control("Columns", list(rr.MODES), default="blocks", key="fl_roll_rm",
+                                format_func=rr.MODES.get) or "blocks"
+    color = c3.segmented_control("Tile colour", ["fund", "return"], default="fund", key="fl_roll_rc",
+                                 format_func={"fund": "Fund", "return": "Return"}.get) or "fund"
+    labs = ch.order_labels(r, w)
+    focus = c4.selectbox("Follow a fund", [""] + [k for k in labs if k != r.bench], key="fl_roll_rf",
+                         format_func=lambda k: k or "None") or None
+    anchor = "latest"
+    if mode == "blocks":
+        if w % 12 == 0:
+            anchor = st.radio("Periods", list(rr.ANCHORS), key="fl_roll_ra", horizontal=True,
+                              format_func=rr.ANCHORS.get,
+                              help="Back-to-back windows counted back from the latest month in the data, or ending "
+                                   "each December (months after the last December are then left out).")
+        ends = rr.period_ends(r, w, "blocks", anchor)
+        first = r.series[w].dropna(how="all").index.min() if not r.series[w].empty else None
+        if ends and first is not None and (ends[0] - (w - 1)) > first - (w - 1):
+            lead = (ends[0] - (w - 1) - (first - (w - 1))).n
+            if lead:
+                st.caption(f"The first {lead} month(s) of data do not fill a whole {w}-month period, so they are not "
+                           "a column.")
+    parts = ch.quilt_parts(r, w, mode, anchor, color, focus)
+    if parts is None:
+        st.caption("Needs at least one fund with a full window.")
+        return {"rank_w": w, "rank_mode": mode, "rank_anchor": anchor, "rank_color": color, "rank_focus": focus}
+    st.altair_chart(parts[0], width="stretch")
+    st.altair_chart(parts[1], width="stretch")
+
+    s1, s2 = st.columns([1.6, 1])
+    with s1:
+        top = st.segmented_control("Scoreboard counts the top", [1, 3, 5], default=3, key="fl_roll_rt",
+                                   format_func=lambda n: f"Top {n}") or 3
+        sc = ch.scoreboard_chart(r, w, mode, anchor, top)
+        if sc is not None:
+            st.markdown("**Rank scoreboard**")
+            st.caption("How often each fund finished at each rank (teal = 1st ... coral = last); best average rank "
+                       "at the top." + (" Month-end windows overlap, so neighbouring columns share most of their "
+                                        "months." if mode == "monthly" else ""))
+            st.altair_chart(sc, width="stretch")
+    with s2:
+        df = rr.rank_frame(r, w, mode, anchor)
+        sb = rr.scoreboard(df, top, r.labels)
+        if not sb.empty:
+            st.markdown("**Most often on top**")
+            for _, x in sb.head(3).iterrows():
+                st.markdown(f"`{x['Fund']}` · avg rank **{x['avg_rank']:.1f}** · 1st in {x['first']:.0f}% · "
+                            f"top-{top} in {x['top']:.0f}% of {int(x['periods'])} periods")
+            box = rr.period_box(df)
+            if len(box) > 1 and box["spread"].notna().any():
+                wide, narrow = box.loc[box["spread"].idxmax()], box.loc[box["spread"].idxmin()]
+                st.caption(f"Widest dispersion: {wide['Window']} ({wide['spread']:.1f} pts best to worst). "
+                           f"Narrowest: {narrow['Window']} ({narrow['spread']:.1f} pts). "
+                           f"Median spread {box['spread'].median():.1f} pts.")
+    with st.expander("Period returns table (colour-coded by rank in each period)"):
+        ret, scr = rr.period_table(df, r.labels)
+        if not ret.empty:
+            css = pd.DataFrame([[("" if pd.isna(v) else
+                                  (f"background-color:{T.raised};color:{T.muted}" if k == r.bench or pd.isna(s_)
+                                   else heat_css(s_, palette)))
+                                 for v, s_ in zip(ret.loc[k], scr.loc[k])] for k in ret.index],
+                               index=ret.index, columns=ret.columns)
+            st.dataframe(ret.style.apply(lambda _: css, axis=None).format("{:.2f}", na_rep="—"), width="stretch")
+            st.caption("Return in each window (%), shaded by rank within that window (benchmark grey, not ranked). "
+                       "The workbook's Rolling Rankings tab has the same table for every window.")
+    return {"rank_w": w, "rank_mode": mode, "rank_anchor": anchor, "rank_color": color, "rank_focus": focus,
+            "rank_top": top}
+
+
+FORMATS = {"pdf": "PDF", "html": "HTML (interactive)", "xlsx": "Excel workbook + chart pictures"}
+
+
+def _report(r: Rolling, cfg: dict, palette: str, heat_css) -> None:
+    st.markdown("##### Save a report")
+    st.caption("Pick what to include and build one file to keep a record of this comparison: the charts use the "
+               "windows, sorting and highlights chosen above. Built in memory on this page; nothing is stored. "
+               "The HTML keeps hover and prints cleanly to PDF from the browser.")
+    secs = st.pills("Include", list(rp.SECTIONS), default=rp.DEFAULT_SECTIONS, selection_mode="multi",
+                    key="fl_roll_rep_secs", format_func=rp.SECTIONS.get) or []
+    a, b, c_ = st.columns([1.6, 1.3, 1])
+    fmt = a.segmented_control("Format", list(FORMATS), default="pdf", key="fl_roll_rep_fmt",
+                              format_func=FORMATS.get) or "pdf"
+    theme = b.segmented_control("Theme", list(rp.THEMES), default="dark", key="fl_roll_rep_theme",
+                                format_func=rp.THEMES.get, disabled=fmt == "xlsx") or "dark"
+    sig = hashlib.sha1(repr((secs, fmt, theme, sorted(cfg.items(), key=str), r.labels, r.windows, r.period,
+                             str(r.end), r.bench, r.rf_source, palette)).encode()).hexdigest()
+    if c_.button("Build report", key="fl_roll_rep_go", type="primary", disabled=not secs):
+        try:
+            with st.spinner("building the report (charts are drawn one by one)…"):
+                items = rp.build_items(r, cfg, secs, heat_css, palette)
+                stem = rp.file_stem(r)
+                if fmt == "pdf":
+                    data, name, mime = rp.pdf_report(r, items, theme), stem + ".pdf", "application/pdf"
+                elif fmt == "html":
+                    data, name, mime = rp.html_report(r, items, theme).encode("utf-8"), stem + ".html", "text/html"
+                else:
+                    charts = [(i.title, rp.png(i.chart, "light")) for i in items if i.chart is not None]
+                    with tempfile.TemporaryDirectory(prefix="fundlens_") as tmp:
+                        data = write_rolling_workbook(r, tmp, palette, cfg.get("rank_anchor", "latest"),
+                                                      charts).read_bytes()
+                    name = stem + ".xlsx"
+                    mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            st.session_state[REPORT] = (sig, data, name, mime)
+        except Exception as exc:                   # noqa: BLE001  (shown; the rest of the tab keeps working)
+            st.error(f"The report could not be built: {exc}")
+    got = st.session_state.get(REPORT)
+    if got and got[0] == sig:
+        st.download_button(f"Download {got[2]}", got[1], file_name=got[2], mime=got[3], key="fl_roll_rep_dl",
+                           type="secondary")
+    elif got:
+        st.caption("Settings changed since the last build - build again to include them.")

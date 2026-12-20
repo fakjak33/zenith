@@ -287,6 +287,7 @@ class Rolling:
     corr: pd.DataFrame | None = None           # correlation of monthly returns (label x label)
     h2h: dict[int, pd.DataFrame] = field(default_factory=dict)   # window -> % of shared windows row beat column
     drawdown: pd.DataFrame | None = None       # PeriodIndex x label, drawdown from running peak (%)
+    focus: list[str] | None = None             # fund names kept when the user focused on a subset, else None
 
     @property
     def peers(self) -> list[str]:
@@ -492,11 +493,19 @@ def stat_rows(windows, bench: str | None = None) -> list[tuple[str, str, str, st
 
 def analyse(h: Hypo, tickers: dict[str, str | None] | None = None, windows=DEFAULT_WINDOWS,
             period: str = "common", rf: pd.Series | None = None, rf_fixed: float = 0.0, rf_source: str = "",
-            bench: str | None = None) -> Rolling:
+            bench: str | None = None, only: list[str] | None = None) -> Rolling:
     """Rolling statistics for a parsed export, labelled by ticker where one is assigned. ``bench`` is a fund name
-    from the export (see ``compute_rolling`` for ``rf``)."""
+    from the export (see ``compute_rolling`` for ``rf``). ``only``: fund names to focus on - the analysis is then
+    recomputed as if just those funds (plus the benchmark) had been uploaded, so ranks, head-to-head and the
+    common period cover only them."""
+    keep = set(only or []) | ({bench} if bench else set())
+    pick = [f for f in h.funds if not only or f.name in keep]
     funds = [FundSeries(f.name, f.file, f.monthly, f.years, f.quarters, (tickers or {}).get(f.name) or None)
-             for f in h.funds]
+             for f in pick]
     r = compute_rolling(funds, windows, period, rf, rf_fixed, rf_source, bench)
     r.log, r.checks = h.log, h.checks
+    if only and len(pick) < len(h.funds):
+        r.focus = [f.name for f in pick]
+        r.notes.insert(0, f"Focused on {len(pick)} of {len(h.funds)} uploaded series - every figure is recomputed "
+                          "for just these, as if only they had been uploaded.")
     return r

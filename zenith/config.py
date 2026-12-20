@@ -1042,3 +1042,12 @@ class Theme:
 
 
 THEME = Theme()
+
+# Light ("print") version of the chart chrome, used only when a FUNDLENS report or workbook image is exported in
+# the light theme: dark chrome tokens -> light equivalents. Data colours (teal, amber, ...) are kept.
+LIGHT_CHROME = {
+    "#000000": "#ffffff", "#050608": "#f7f8fa", "#07090c": "#f4f6f8", "#0c1015": "#eef1f4",
+    "#11161c": "#e3e7ec", "#1b222b": "#cfd5dc", "#e6edf3": "#1b222b", "#7d8794": "#4f5965",
+    "#4a525c": "#8a939d", "#151a20": "#eef1f4", "#7a2e22": "#f5b5a8", "#16615b": "#a6ddd7",
+    "#0b1a1a": "#e8f5f3", "#145a55": "#9fd8d1",
+}

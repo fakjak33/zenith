@@ -29,6 +29,8 @@ from .dictionary import load_codes, norm_label
 from .ingest import to_date
 from .quality import QualityLog
 from .scoring import effective_direction, pct_rank
+from ..config import THEME as _THEME
+from . import rolling_rank as rr
 from .rolling import Rolling, stat_rows
 from .rolling_stats import METHOD as ROLLING_METHOD
 from .shortlists import SCORE_FIELDS, Shortlist, normalise as normalise_shortlists, sheet_title
@@ -40,6 +42,7 @@ PALETTES = {
 }
 NEUTRAL = ((0xFF, 0xFF, 0xFF), (0xDD, 0xEB, 0xF7), (0x9D, 0xC3, 0xE6))
 NAVY, INK, MUTED, GRID = "1F2A44", "1F2937", "6B7280", "D9DDE3"
+T_CAT = _THEME.cat              # fund colours on the Rolling Rankings tab (same order as the app)
 MISSING_FILL = "F2F2F2"
 BAND_COLORS = {"identity": "1F2A44", "composite": "0F4C5C", "returns": "2E5E8C", "risk_adjusted": "2F7D6B",
                "downside": "8C4A3A", "consistency": "6B5B95", "cost": "8A6D2F", "fit": "4A6274",
@@ -1075,7 +1078,135 @@ class Writer:
         ws.freeze_panes = "B3"
         self._print_setup(ws)
         self.rolling_matrices()
+        self.rolling_rankings()
+        if self.chart_images:
+            self.rolling_charts()
         self.rolling_method()
+
+    rank_opts = {"mode": "blocks", "anchor": "latest"}     # Rolling Rankings tab: back-to-back windows
+    chart_images: tuple = ()                               # (title, PNG bytes) for the Rolling Charts tab
+
+    def rolling_rankings(self):
+        """Per window: the rankings quilt (best at the top, cells in each fund's colour), the spread of the peers'
+        returns per period, every fund's return per period shaded by its rank in that period, and the scoreboard."""
+        r, st = self.rolling, self.st
+        mode = "blocks"                                     # every month-end would be ~100+ columns wide
+        anchor = self.rank_opts.get("anchor", "latest")
+        frames = {w: rr.rank_frame(r, w, mode, anchor) for w in r.windows}
+        if all(f.empty for f in frames.values()):
+            return
+        ws = self._ws("Rolling Rankings", "2E5E8C")
+        ws.column_dimensions["A"].width = 30
+        self.note(ws, 1, f"{CALC_MARK} How the funds ranked in each back-to-back window "
+                         f"({rr.ANCHORS.get(anchor, anchor).lower()}; windows over 12 months annualised). Rank 1 = "
+                         "best among the peers; the benchmark is shown in grey where its return would place it but "
+                         "is never ranked. Shading in the return table = rank within that period (best = darkest).")
+        cat = [c.lstrip("#").upper() for c in T_CAT]
+        fill_of, i = {}, 0
+        for k in r.labels:
+            if k == r.bench:
+                fill_of[k] = "D9D9D9"
+            else:
+                fill_of[k] = cat[i % len(cat)]
+                i += 1
+        hdr = lambda cc: (setattr(cc, "font", st.font(bold=True, color="FFFFFF", size=9)),   # noqa: E731
+                          setattr(cc, "fill", st.fill(NAVY)), setattr(cc, "alignment", HDR_ALIGN))
+        row = 3
+        for w, df in frames.items():
+            if df.empty:
+                continue
+            periods = list(dict.fromkeys(df.sort_values("col")["Period"]))
+            ws.cell(row, 1, f"{w}-month windows{' (annualised)' if w > 12 else ''} {CALC_MARK}").font = \
+                st.font(bold=True, color=NAVY, size=11)
+            row += 1
+            hdr(ws.cell(row, 1, "Position (best at top)"))
+            for j, p_ in enumerate(periods, start=2):
+                hdr(ws.cell(row, j, p_))
+                ws.column_dimensions[get_column_letter(j)].width = max(ws.column_dimensions[get_column_letter(j)].width
+                                                                       or 0, 16)
+            nslot = int(df["slot"].max())
+            for s_ in range(1, nslot + 1):
+                rr_ = row + s_
+                ws.cell(rr_, 1, s_).font = st.font(size=9, color="7F7F7F")
+                for j, p_ in enumerate(periods, start=2):
+                    hit = df[(df["Period"] == p_) & (df["slot"] == s_)]
+                    if hit.empty:
+                        continue
+                    x = hit.iloc[0]
+                    tag = "bm" if x["bench"] else f"#{int(x['rank'])}"
+                    cc = ws.cell(rr_, j, f"{tag} {x['Fund']}  {x['ret']:.1f}%")
+                    cc.fill, cc.font, cc.alignment = st.fill(fill_of[x["Fund"]]), st.font(size=8), CENTER
+            row += nslot + 2
+            bx = rr.period_box(df)
+            hdr(ws.cell(row, 1, "Spread of the peers' returns"))
+            for j, p_ in enumerate(periods, start=2):
+                hdr(ws.cell(row, j, p_))
+            labels = [("max", "Best"), ("q3", "75th percentile"), ("median", "Median"), ("q1", "25th percentile"),
+                      ("min", "Worst"), ("spread", "Best - worst (pts)")] + \
+                ([("bench_ret", f"Benchmark ({r.bench})")] if r.bench else [])
+            for i_, (key, lab) in enumerate(labels, start=row + 1):
+                ws.cell(i_, 1, lab).font = st.font(size=9, bold=key in ("median", "spread"))
+                for j, (_, b) in enumerate(bx.iterrows(), start=2):
+                    v = _clean(b[key])
+                    cc = ws.cell(i_, j, v if v is not None else "—")
+                    cc.alignment, cc.font = CENTER, st.font(size=9)
+                    if v is not None:
+                        cc.number_format = FORMATS["pct"] if key != "spread" else "0.00"
+            row += len(labels) + 2
+            ret, sc = rr.period_table(df, r.labels)
+            hdr(ws.cell(row, 1, "Return by fund (%)"))
+            for j, p_ in enumerate(ret.columns, start=2):
+                hdr(ws.cell(row, j, p_))
+            for i_, k in enumerate(ret.index, start=row + 1):
+                ws.cell(i_, 1, k + (" (benchmark)" if k == r.bench else "")).font = st.font(size=9, bold=True)
+                for j, p_ in enumerate(ret.columns, start=2):
+                    v, s_ = _clean(ret.at[k, p_]), _clean(sc.at[k, p_])
+                    cc = ws.cell(i_, j)
+                    cc.alignment = CENTER
+                    if v is None:
+                        cc.value, cc.fill, cc.font = "—", st.fill(MISSING_FILL), st.font(color="A0A6B0", size=9)
+                        continue
+                    cc.value, cc.number_format, cc.font = v, FORMATS["pct"], st.font(size=9)
+                    cc.fill = st.heat(s_) if s_ is not None and k != r.bench else st.fill(MISSING_FILL)
+            row += len(ret.index) + 2
+            sb = rr.scoreboard(df, 3, r.labels)
+            if not sb.empty:
+                heads = ["Scoreboard", "Periods", "Avg rank", "Median rank", "1st %", "Top-3 %", "Last %", "Best",
+                         "Worst"]
+                for j, h in enumerate(heads, start=1):
+                    hdr(ws.cell(row, j, h))
+                for i_, (_, x) in enumerate(sb.iterrows(), start=row + 1):
+                    vals = [x["Fund"], int(x["periods"]), x["avg_rank"], x["median_rank"], x["first"], x["top"],
+                            x["last"], int(x["best"]), int(x["worst"])]
+                    fmts = [None, "0", "0.00", "0.0", '0"%"', '0"%"', '0"%"', "0", "0"]
+                    for j, (v, f) in enumerate(zip(vals, fmts), start=1):
+                        cc = ws.cell(i_, j, v)
+                        cc.font, cc.alignment = st.font(size=9, bold=j == 1), (CENTER if j > 1 else LEFT)
+                        if f:
+                            cc.number_format = f
+                    ws.cell(i_, 3).fill = st.heat(x["avg_score"])
+                row += len(sb) + 3
+        ws.freeze_panes = "B3"
+        self._print_setup(ws)
+
+    def rolling_charts(self):
+        """The report's charts as pictures, one under the other."""
+        from openpyxl.drawing.image import Image as XLImage
+        from PIL import Image as PILImage
+        import io
+        st = self.st
+        ws = self._ws("Rolling Charts", "2E5E8C")
+        self.note(ws, 1, f"{CALC_MARK} Charts as shown in FundLens when the workbook was built (pictures; the numbers "
+                         "behind them are on the other Rolling tabs).")
+        row = 3
+        for title, data in self.chart_images:
+            ws.cell(row, 1, title).font = st.font(bold=True, color=NAVY, size=11)
+            pic = PILImage.open(io.BytesIO(data))
+            wpx, hpx = pic.size
+            img = XLImage(io.BytesIO(data))
+            img.width, img.height = 900, int(900 * hpx / wpx)
+            ws.add_image(img, f"A{row + 1}")
+            row += int(img.height / 20) + 4
 
     def _matrix(self, ws: Worksheet, top: int, title: str, m: pd.DataFrame, fmt: str, lo: float, hi: float,
                 neutral: bool) -> int:
@@ -1112,9 +1243,32 @@ class Writer:
             row = self._matrix(ws, row, f"Correlation of monthly returns {CALC_MARK}", r.corr, "ratio", -1.0, 1.0, True)
         for w, m in r.h2h.items():
             if m is not None and not m.empty:
+                order = rr.h2h_order(m, r.bench, "score")
+                m = m.reindex(index=order, columns=order)
+                top = row
                 row = self._matrix(ws, row, f"Head-to-head: % of {w}-month windows the row fund beat the column fund "
-                                            f"{CALC_MARK}", m, "pct", 0.0, 100.0, False)
+                                            f"{CALC_MARK} (best average first)", m, "pct", 0.0, 100.0, False)
+                self._h2h_avg(ws, top, m, r.bench)
         self._print_setup(ws)
+
+    def _h2h_avg(self, ws: Worksheet, top: int, m: pd.DataFrame, bench: str | None):
+        """'Avg vs peers' and 'Rank' columns to the right of a head-to-head matrix."""
+        st = self.st
+        score = rr.h2h_scores(m, bench)
+        ranked = [k for k in m.index if k != bench and pd.notna(score.get(k))]
+        c0 = len(m.columns) + 3
+        for j, h in ((c0, f"Avg vs peers {CALC_MARK}"), (c0 + 1, "Rank")):
+            cc = ws.cell(top + 1, j, h)
+            cc.font, cc.fill, cc.alignment = st.font(bold=True, color="FFFFFF", size=9), st.fill(NAVY), HDR_ALIGN
+            ws.column_dimensions[get_column_letter(j)].width = 12
+        for i, k in enumerate(m.index, start=top + 2):
+            v = _clean(score.get(k))
+            cc = ws.cell(i, c0, v if v is not None else "—")
+            cc.alignment = CENTER
+            if v is not None:
+                cc.number_format, cc.font, cc.fill = FORMATS["pct"], st.font(size=9, bold=True), st.heat(v)
+            rk = ws.cell(i, c0 + 1, ranked.index(k) + 1 if k in ranked else ("benchmark" if k == bench else "—"))
+            rk.alignment, rk.font = CENTER, st.font(size=9, bold=k in ranked[:3])
 
     def rolling_method(self):
         st = self.st
@@ -1901,10 +2055,13 @@ def rolling_output_name(r: Rolling) -> str:
     return f"FundLens - Rolling Returns - {len(r.labels)} funds - {end}.xlsx"
 
 
-def write_rolling_workbook(r: Rolling, out_dir: str | Path, palette: str = "standard") -> Path:
+def write_rolling_workbook(r: Rolling, out_dir: str | Path, palette: str = "standard", anchor: str = "latest",
+                           charts: list[tuple[str, bytes]] | None = None) -> Path:
     """Rolling returns on their own (no comparison export needed): statistics, series, inputs, comparison
-    matrices, methodology and the accuracy-check log."""
+    matrices, rankings, methodology and the accuracy-check log; ``charts`` (title, PNG) adds a Rolling Charts tab."""
     w = Writer(None, palette, rolling=r)
+    w.rank_opts = {"mode": "blocks", "anchor": anchor}
+    w.chart_images = tuple(charts or ())
     w.rolling_tabs()
     st = w.st
     ws = w._ws("Data Quality", "8C4A3A")
