@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-19",
+  "as_of": "2026-12-21",
   "themes": {
     "dollar": {
       "signal_score": 67.0,
       "composite_z": 1.36,
-      "real_yield_z": null,
+      "real_yield_z": 1.797,
       "context": "The dollar's trade-weighted level and its trend versus real US yield differentials are the quantitative core of this theme. The Triffin dilemma argument — that the dollar's reserve-currency role structurally requires persistent US current-account deficits, which are themselves eventually destabilizing — is a real and long-standing academic thesis, but BIS and NBER research has also documented meaningful nuance and counter-evidence: reserve currency status has proven durable across many predicted 'dollar crisis' episodes, and simplified Triffin narratives often understate the dollar's network-effect advantages (deep capital markets, rule of law, no close substitute) and the difference between a SLOW multi-decade reserve-diversification trend and an acute depreciation event. This score reflects only the market-based trend, not a judgment on which narrative is correct."
     },
     "fiscal": {
@@ -20,7 +20,7 @@
       "intervention_risk": "Moderate",
       "usdjpy_z": 1.63,
       "usdjpy_pct_move_3m": 0.0259,
-      "us_real_yield_z": null,
+      "us_real_yield_z": 1.797,
       "note": "Intervention-risk tier is a PROXY based on the magnitude/speed of the USD/JPY move alone (large, fast one-directional moves have historically preceded MOF/BOJ intervention) — it is not a probability of intervention. Japan-side real yield data is not freely available, so only the US side of the rate differential is shown; this is an acknowledged, one-sided gap, not a claim the JP side doesn't matter."
     },
     "ai": {
@@ -28,21 +28,21 @@
       "note": "Market-based context only (semiconductor sector vs SPY relative strength) — this repo does not have a free source for hyperscaler capex, GPU shipment, or data-center construction data, so those go through the evidence board below rather than being fabricated as a quantitative reading.",
       "evidence": [
         {
-          "title": "Animal Spirits: The Biggest Losers of the Year",
-          "source": "A Wealth of Common Sense",
-          "link": "https://awealthofcommonsense.com/2026/11/animal-spirits-the-biggest-losers-of-the-year/",
-          "published": "Wed, 18 Nov 2026 13:00:17 +0000",
-          "archive_date": "2026-11-19",
-          "summary": "On today’s show we discuss Jensen’s resignation, what this means for Nvidia, why the stock market isn’t down more, hubris is a risk, the end of the AI bubble, semiconductor valuations, hedge fund herding is getting worse, how to bring inflation down, the crypto crash, we need to build more small houses, Bogleheads in V…",
-          "category": "Interpretation"
-        },
-        {
           "title": "Power Markets 2026: Weather, Thinner Margins, and Load Growth in Review",
           "source": "FactSet Insight",
           "link": "https://insight.factset.com/power-markets-2026-weather-thinner-margins-and-load-growth-in-review",
           "published": "Wed, 16 Dec 2026 15:11:42 GMT",
           "archive_date": "2026-12-17",
           "summary": "It was an eventful year for power markets, which experienced many of the same shocks as the broader domestic and global markets while contending with storms, geopolitical tensions, and rapid data center buildouts. Now as we head into 2027 with the strongest El Niño on record and a new Congress convening next month, we …",
+          "category": "Interpretation"
+        },
+        {
+          "title": "Top Links 1317 Where does AI capex go? Starving Cuba. Hunting Lisa Cook & laying tram tracks in Bucharest.",
+          "source": "Chartbook (Adam Tooze)",
+          "link": "https://adamtooze.substack.com/p/top-links-1317-where-does-ai-capex",
+          "published": "Wed, 16 Dec 2026 11:01:58 GMT",
+          "archive_date": "2026-12-21",
+          "summary": "Great links, images, and reading from Chartbook Newsletter by Adam Tooze",
           "category": "Interpretation"
         },
         {
@@ -64,15 +64,6 @@
           "category": "Interpretation"
         },
         {
-          "title": "Hyperscalers’ Financing of the AI Investment Boom",
-          "source": "St. Louis Fed (On the Economy)",
-          "link": "https://www.stlouisfed.org/on-the-economy/2026/nov/hyperscalers-financing-ai-investment-boom",
-          "published": "Thu, 19 Nov 2026 16:00:00 -0600",
-          "archive_date": "2026-11-20",
-          "summary": "A look at debt, shareholder payouts, operating income and cash flow reveals differences in how data center builders and semiconductor producers fund investment.",
-          "category": "Interpretation"
-        },
-        {
           "title": "The Development Bank Europe Needs",
           "source": "Project Syndicate (Economics)",
           "link": "https://www.project-syndicate.org/commentary/eib-can-catalyze-europe-economic-transformation-by-giulio-boccaletti-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
@@ -80,6 +71,15 @@
           "archive_date": "2026-12-18",
           "summary": "Europe’s economic transformation will require new homes, data centers, and interconnected power networks, but most national and local authorities lack the capacity to develop such projects. The European Investment Bank can fill this gap by embracing its role as a development bank rather than merely acting as a lender.",
           "category": "Fact"
+        },
+        {
+          "title": "Chartbook 486 Speedball capitalism comes home: Why the bursting of the AI bubble risks a generational shock for younger investors.",
+          "source": "Chartbook (Adam Tooze)",
+          "link": "https://adamtooze.substack.com/p/chartbook-486-speedball-capitalism",
+          "published": "Sat, 19 Dec 2026 11:52:52 GMT",
+          "archive_date": "2026-12-21",
+          "summary": "“I feel like the whole economy is dependent on AI,” said Priya Misra, a portfolio manager at JPMorgan Asset Management interviewed by the FT.",
+          "category": "Interpretation"
         },
         {
           "title": "If the AI Bubble Is Bursting, the Fallout Will Be Severe",
@@ -120,21 +120,12 @@
       ]
     },
     "crypto": {
-      "btc_trend_3m": -0.4269,
+      "btc_trend_3m": -0.4571,
       "note": "Market reaction context (BTC price trend) only — regulatory developments themselves are tracked through the evidence board, not scored.",
       "evidence": []
     },
     "geopolitical": {
       "evidence": [
-        {
-          "title": "When Export Restraints Are the Lesser Evil",
-          "source": "Project Syndicate (Economics)",
-          "link": "https://www.project-syndicate.org/commentary/why-voluntary-export-restraints-make-more-economic-sense-than-tariffs-by-shang-jin-wei-2026-11?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
-          "published": "Wed, 18 Nov 2026 10:26:57 GMT",
-          "archive_date": "2026-11-19",
-          "summary": "Governments face pressure to protect domestic industries while preserving access to cheaper foreign goods. The recent EU-China car-export deal offers an uneasy compromise that protects European automakers while keeping Chinese cars available to consumers, making it preferable to prohibitive tariffs.",
-          "category": "Fact"
-        },
         {
           "title": "D&C Cost Trends: How Operators Tool Efficiency to Manage Market Headwinds",
           "source": "FactSet Insight",
@@ -181,15 +172,6 @@
           "category": "Fact"
         },
         {
-          "title": "China Ratchets Up Its Weaponization of Trade",
-          "source": "Project Syndicate (Economics)",
-          "link": "https://www.project-syndicate.org/commentary/china-export-control-regime-threatens-to-upend-global-trade-by-brahma-chellaney-2026-11?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
-          "published": "Thu, 19 Nov 2026 11:48:08 GMT",
-          "archive_date": "2026-11-20",
-          "summary": "Just as the US has been leveraging its large market and technological leadership for geopolitical ends, China is now using its dominance in critical minerals, industrial inputs, and specialized manufacturing machinery to coerce and punish other countries. The consequences, both economic and geopolitical, are far-reachi…",
-          "category": "Fact"
-        },
-        {
           "title": "Why Are Countries Still Cutting Trade Deals with Trump?",
           "source": "Project Syndicate (Economics)",
           "link": "https://www.project-syndicate.org/commentary/trump-has-less-leverage-over-his-trading-partners-than-they-think-by-jayati-ghosh-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
@@ -232,6 +214,24 @@
           "published": "Fri, 11 Dec 2026 18:46:13 +0000",
           "archive_date": "2026-12-12",
           "summary": "The NY Times asks whether the trade war can be restricted under a Democratic congress. In the Dispatch, Scott Lincicome recaps the state of play and discusses “How the incoming Democratic majority might scale back Donald Trump’s trade war.” What ‘tariff reform’ might look like. If there’s a bright side to the Trump tar…",
+          "category": "Interpretation"
+        },
+        {
+          "title": "FEDS Note: Consumer Sentiment Still Matters: How Consumers Responded to the 2025 Tariffs",
+          "source": "Federal Reserve (FEDS Notes)",
+          "link": "https://www.federalreserve.gov/econres/notes/feds-notes/consumer-sentiment-still-matters-how-consumers-responded-to-the-2025-tariffs-20261211.html",
+          "published": "Fri, 11 Dec 2026 18:00:00 GMT",
+          "archive_date": "2026-12-11",
+          "summary": "Sinem Hacıoğlu-Hoke and Leo FelerThe announcement and implementation of tariffs in 2025 raise several important questions: (1) did tariffs lead to higher prices for consumers, and (2) how did consumers respond to tariffs and how did responses differ depending on the consumer?",
+          "category": "Interpretation"
+        },
+        {
+          "title": "EconoFact on “Trade, Tariffs, and Global Imbalances”",
+          "source": "Econbrowser",
+          "link": "https://econbrowser.com/archives/2026/12/econofact-on-trade-tariffs-and-global-imbalances",
+          "published": "Fri, 04 Dec 2026 00:19:54 +0000",
+          "archive_date": "2026-12-05",
+          "summary": "Some internationally oriented selections from the indispensable EconoFact. Last week, on the day before Thanksgiving, the United States Trade Representative proposed tariffs ranging from 15% to 40% on imports from 14 different countries. These represent an effort to circumvent the Supreme Court ruling that struck down …",
           "category": "Interpretation"
         }
       ],
