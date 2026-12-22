@@ -1,11 +1,101 @@
 {
-  "date": "2026-12-19",
-  "is_trading_day": false,
+  "date": "2026-12-22",
+  "is_trading_day": true,
+  "reaction_days_processed": [
+    "2026-12-21",
+    "2026-12-22"
+  ],
+  "n_history_rows": 5061,
+  "n_active": 494,
+  "universe": {
+    "n": 1007,
+    "source": "stale:vanguard_vone"
+  },
+  "calendar_check": "ok",
   "segments": [
     {
-      "segment": "gate",
+      "segment": "universe",
       "ok": true,
-      "note": "non-trading day"
+      "source": "stale:vanguard_vone",
+      "n": 1007,
+      "weights_source": "vone"
+    },
+    {
+      "segment": "nasdaq(2026-12-18)",
+      "ok": false,
+      "n": 0
+    },
+    {
+      "segment": "nasdaq(2026-12-19)",
+      "ok": true,
+      "n": 0
+    },
+    {
+      "segment": "nasdaq(2026-12-20)",
+      "ok": true,
+      "n": 0
+    },
+    {
+      "segment": "nasdaq(2026-12-21)",
+      "ok": false,
+      "n": 0
+    },
+    {
+      "segment": "nasdaq(2026-12-21)",
+      "ok": false,
+      "n": 0
+    },
+    {
+      "segment": "nasdaq(2026-12-22)",
+      "ok": false,
+      "n": 0
+    },
+    {
+      "segment": "upcoming_calendar",
+      "ok": true,
+      "n": 0
+    },
+    {
+      "segment": "prices",
+      "ok": true,
+      "n": 503,
+      "requested": 504,
+      "error": ""
+    },
+    {
+      "segment": "sheet(2026-12-21)",
+      "ok": true,
+      "n": 0,
+      "eligible": 0,
+      "picks_added": 0
+    },
+    {
+      "segment": "sheet(2026-12-22)",
+      "ok": true,
+      "n": 0,
+      "eligible": 0,
+      "picks_added": 0
+    },
+    {
+      "segment": "evaluate",
+      "ok": true,
+      "n": 16
+    },
+    {
+      "segment": "eap_evaluate",
+      "ok": true,
+      "n": 0
+    },
+    {
+      "segment": "next_earn_refresh",
+      "ok": true,
+      "n": 7
+    },
+    {
+      "segment": "eap_refresh",
+      "ok": true,
+      "n": 0,
+      "tracked": 9929
     }
   ]
 }
