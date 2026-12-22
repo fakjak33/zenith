@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "disclaimer": "Multivariate Trend scores every instrument against ALL of its peers (not just its own history) across six horizons, using both a raw vol-normalized spread and a residual spread with common market/sector factors removed. The residual score is genuinely less redundant with cross-sectional momentum than the raw one (measured, not assumed) and is what feeds the Momentum composite. New, unproven signal (evidence tier C+) -- decision-support and a research monitor, not investment advice.",
   "segments": [
     {
       "segment": "mvt_equities",
       "ok": true,
-      "n": 973,
-      "history_added": 973,
+      "n": 971,
+      "history_added": 971,
       "universe": "equities",
-      "n_priced": 991,
+      "n_priced": 989,
       "panel": {
-        "n_in": 991,
-        "n_kept": 978,
+        "n_in": 989,
+        "n_kept": 976,
         "dropped": {
           "CBC": "insufficient_history(<280d)",
           "CBRS": "insufficient_history(<280d)",
@@ -30,17 +30,17 @@
         "n_days": 1254
       },
       "empirical_excluded": 2,
-      "n_scored": 973,
+      "n_scored": 971,
       "k_factors": 15,
-      "explained_variance_ratio": 0.5562,
-      "effective_factor_count": 66.622,
+      "explained_variance_ratio": 0.5567,
+      "effective_factor_count": 66.437,
       "erc_horizon_weights": {
-        "12_1": 0.1777,
-        "12m": 0.1512,
-        "9m": 0.1552,
-        "6m": 0.1571,
-        "3m": 0.1643,
-        "1m": 0.1946
+        "12_1": 0.1773,
+        "12m": 0.1519,
+        "9m": 0.1549,
+        "6m": 0.1575,
+        "3m": 0.1646,
+        "1m": 0.1939
       }
     },
     {
@@ -56,7 +56,7 @@
     {
       "segment": "mvt_etf_prices",
       "ok": true,
-      "n": 874,
+      "n": 873,
       "requested": 912,
       "source": "yfinance",
       "error": ""
@@ -67,10 +67,10 @@
       "n": 757,
       "history_added": 757,
       "universe": "etfs",
-      "n_priced": 874,
+      "n_priced": 873,
       "panel": {
-        "n_in": 874,
-        "n_kept": 863,
+        "n_in": 873,
+        "n_kept": 862,
         "dropped": {
           "INDQ": "insufficient_history(<280d)",
           "KPHO": "insufficient_history(<280d)",
@@ -84,20 +84,20 @@
           "VDG": "insufficient_history(<280d)",
           "VDV": "insufficient_history(<280d)"
         },
-        "n_days": 753
+        "n_days": 751
       },
-      "empirical_excluded": 106,
+      "empirical_excluded": 105,
       "n_scored": 757,
       "k_factors": 3,
-      "explained_variance_ratio": 0.6811,
-      "effective_factor_count": 10.837,
+      "explained_variance_ratio": 0.682,
+      "effective_factor_count": 10.78,
       "erc_horizon_weights": {
-        "12_1": 0.2023,
-        "12m": 0.1521,
-        "9m": 0.15,
-        "6m": 0.1635,
-        "3m": 0.158,
-        "1m": 0.1741
+        "12_1": 0.1911,
+        "12m": 0.1555,
+        "9m": 0.1516,
+        "6m": 0.1636,
+        "3m": 0.1615,
+        "1m": 0.1767
       }
     }
   ]
