@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "dimensions": {
     "monetary": {
-      "composite_z": -0.504,
+      "composite_z": -0.501,
       "coverage_n": 3,
       "min_coverage": 3,
       "state": "Restrictive",
@@ -30,8 +30,8 @@
         {
           "id": "T10Y3M",
           "label": "10y-3m Curve",
-          "raw_value": 0.56,
-          "z": 0.22,
+          "raw_value": 0.57,
+          "z": 0.231,
           "direction": 1,
           "rising": false,
           "lag_days": 0,
@@ -40,7 +40,7 @@
       ]
     },
     "liquidity": {
-      "composite_z": 0.038,
+      "composite_z": 0.064,
       "coverage_n": 2,
       "min_coverage": 3,
       "state": "Insufficient coverage",
@@ -48,8 +48,8 @@
         {
           "id": "NET_LIQ",
           "label": "Fed Net Liquidity (WALCL - RRP - TGA)",
-          "raw_value": 121.327,
-          "z": 0.192,
+          "raw_value": 140.533,
+          "z": 0.243,
           "direction": 1,
           "rising": true,
           "lag_days": 0,
@@ -68,7 +68,7 @@
       ]
     },
     "credit": {
-      "composite_z": 0.62,
+      "composite_z": 0.725,
       "coverage_n": 5,
       "min_coverage": 3,
       "state": "Easy / Expansionary",
@@ -76,8 +76,8 @@
         {
           "id": "BAA10Y",
           "label": "Baa Corporate - 10y Treasury Spread",
-          "raw_value": 1.65,
-          "z": 0.851,
+          "raw_value": 1.57,
+          "z": 1.053,
           "direction": -1,
           "rising": false,
           "lag_days": 0,
@@ -86,8 +86,8 @@
         {
           "id": "AAA10Y",
           "label": "Aaa Corporate - 10y Treasury Spread",
-          "raw_value": 1.15,
-          "z": 0.005,
+          "raw_value": 1.09,
+          "z": 0.239,
           "direction": -1,
           "rising": false,
           "lag_days": 0,
@@ -96,8 +96,8 @@
         {
           "id": "TOTCI",
           "label": "Commercial & Industrial Loans",
-          "raw_value": 11.728,
-          "z": 1.002,
+          "raw_value": 12.2659,
+          "z": 1.069,
           "direction": 1,
           "rising": true,
           "lag_days": 10,
@@ -116,8 +116,8 @@
         {
           "id": "BUSLOANS",
           "label": "Commercial & Industrial Loans (H.8)",
-          "raw_value": 11.2865,
-          "z": 0.943,
+          "raw_value": 11.4658,
+          "z": 0.964,
           "direction": 1,
           "rising": true,
           "lag_days": 20,
@@ -126,7 +126,7 @@
       ]
     },
     "financial_conditions": {
-      "composite_z": -0.265,
+      "composite_z": -0.036,
       "coverage_n": 4,
       "min_coverage": 3,
       "state": "Neutral",
@@ -164,8 +164,8 @@
         {
           "id": "VIXCLS",
           "label": "VIX",
-          "raw_value": 23.77,
-          "z": -0.715,
+          "raw_value": 17.39,
+          "z": 0.202,
           "direction": -1,
           "rising": false,
           "lag_days": 0,
@@ -174,7 +174,7 @@
       ]
     },
     "dollar": {
-      "composite_z": 1.36,
+      "composite_z": 1.484,
       "coverage_n": 4,
       "min_coverage": 3,
       "state": "Strong / Appreciating",
@@ -182,8 +182,8 @@
         {
           "id": "DTWEXBGS",
           "label": "Broad Trade-Weighted Dollar",
-          "raw_value": 125.1602,
-          "z": 1.504,
+          "raw_value": 125.8799,
+          "z": 1.647,
           "direction": 1,
           "rising": true,
           "lag_days": 0,
@@ -192,8 +192,8 @@
         {
           "id": "DTWEXAFEGS",
           "label": "Advanced Foreign Economies Dollar",
-          "raw_value": 118.3467,
-          "z": 1.457,
+          "raw_value": 119.1666,
+          "z": 1.62,
           "direction": 1,
           "rising": true,
           "lag_days": 0,
@@ -202,8 +202,8 @@
         {
           "id": "DEXUSEU",
           "label": "USD per EUR",
-          "raw_value": 1.079,
-          "z": 0.848,
+          "raw_value": 1.0693,
+          "z": 1.023,
           "direction": -1,
           "rising": true,
           "lag_days": 0,
@@ -212,8 +212,8 @@
         {
           "id": "DEXJPUS",
           "label": "JPY per USD",
-          "raw_value": 161.33,
-          "z": 1.63,
+          "raw_value": 161.67,
+          "z": 1.646,
           "direction": 1,
           "rising": true,
           "lag_days": 0,
@@ -222,16 +222,16 @@
       ]
     },
     "volatility": {
-      "composite_z": 0.582,
+      "composite_z": 0.448,
       "coverage_n": 3,
       "min_coverage": 3,
-      "state": "Elevated / Expansion",
+      "state": "Neutral",
       "indicators": [
         {
           "id": "OVXCLS",
           "label": "Oil Volatility (OVX)",
-          "raw_value": 38.91,
-          "z": -0.116,
+          "raw_value": 37.86,
+          "z": -0.174,
           "direction": 1,
           "rising": false,
           "lag_days": 0,
@@ -240,8 +240,8 @@
         {
           "id": "GVZCLS",
           "label": "Gold Volatility (GVZ)",
-          "raw_value": 29.34,
-          "z": 2.061,
+          "raw_value": 27.12,
+          "z": 1.699,
           "direction": 1,
           "rising": true,
           "lag_days": 0,
@@ -250,8 +250,8 @@
         {
           "id": "TLT_RVOL",
           "label": "TLT Realized Volatility (MOVE proxy)",
-          "raw_value": 12.1528,
-          "z": -0.199,
+          "raw_value": 12.2641,
+          "z": -0.181,
           "direction": 1,
           "rising": true,
           "lag_days": 0,
