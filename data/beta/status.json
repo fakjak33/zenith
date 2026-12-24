@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-23",
-  "checked": "2026-12-23",
+  "date": "2026-12-24",
+  "checked": "2026-12-24",
   "is_trading_day": true,
   "action": "auto",
   "screened": false,
@@ -10,17 +10,30 @@
     {
       "segment": "hedge_prices",
       "ok": true,
-      "n": 4,
+      "n": 5,
       "requested": 5,
-      "missing": [
-        "SPY"
-      ],
+      "missing": [],
       "error": ""
     },
     {
-      "segment": "hedge",
+      "segment": "basket_prices",
+      "ok": true,
+      "n": 23,
+      "requested": 23,
+      "missing": [],
+      "error": ""
+    },
+    {
+      "segment": "options",
       "ok": false,
-      "error": "RuntimeError: no SPY prices"
+      "n_expiries": 11
+    },
+    {
+      "segment": "hedge",
+      "ok": true,
+      "as_of": "2026-12-23",
+      "trend": "ON",
+      "n_alerts": 2
     }
   ]
 }
