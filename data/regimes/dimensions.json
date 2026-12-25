@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "dimensions": {
     "monetary": {
-      "composite_z": -0.501,
+      "composite_z": -0.497,
       "coverage_n": 3,
       "min_coverage": 3,
-      "state": "Restrictive",
+      "state": "Neutral",
       "indicators": [
         {
           "id": "DFF",
@@ -30,8 +30,8 @@
         {
           "id": "T10Y3M",
           "label": "10y-3m Curve",
-          "raw_value": 0.57,
-          "z": 0.231,
+          "raw_value": 0.58,
+          "z": 0.241,
           "direction": 1,
           "rising": false,
           "lag_days": 0,
@@ -40,7 +40,7 @@
       ]
     },
     "liquidity": {
-      "composite_z": 0.062,
+      "composite_z": 0.063,
       "coverage_n": 2,
       "min_coverage": 3,
       "state": "Insufficient coverage",
@@ -48,8 +48,8 @@
         {
           "id": "NET_LIQ",
           "label": "Fed Net Liquidity (WALCL - RRP - TGA)",
-          "raw_value": 139.414,
-          "z": 0.24,
+          "raw_value": 139.979,
+          "z": 0.242,
           "direction": 1,
           "rising": true,
           "lag_days": 0,
@@ -126,7 +126,7 @@
       ]
     },
     "financial_conditions": {
-      "composite_z": -0.036,
+      "composite_z": 0.024,
       "coverage_n": 4,
       "min_coverage": 3,
       "state": "Neutral",
@@ -164,10 +164,10 @@
         {
           "id": "VIXCLS",
           "label": "VIX",
-          "raw_value": 17.35,
-          "z": 0.208,
+          "raw_value": 15.68,
+          "z": 0.448,
           "direction": -1,
-          "rising": false,
+          "rising": true,
           "lag_days": 0,
           "freq": "D"
         }
@@ -222,7 +222,7 @@
       ]
     },
     "volatility": {
-      "composite_z": 0.461,
+      "composite_z": 0.384,
       "coverage_n": 3,
       "min_coverage": 3,
       "state": "Neutral",
@@ -230,8 +230,8 @@
         {
           "id": "OVXCLS",
           "label": "Oil Volatility (OVX)",
-          "raw_value": 39.74,
-          "z": -0.071,
+          "raw_value": 38.04,
+          "z": -0.164,
           "direction": 1,
           "rising": false,
           "lag_days": 0,
@@ -240,8 +240,8 @@
         {
           "id": "GVZCLS",
           "label": "Gold Volatility (GVZ)",
-          "raw_value": 27.8,
-          "z": 1.811,
+          "raw_value": 26.96,
+          "z": 1.673,
           "direction": 1,
           "rising": true,
           "lag_days": 0,
@@ -250,8 +250,8 @@
         {
           "id": "TLT_RVOL",
           "label": "TLT Realized Volatility (MOVE proxy)",
-          "raw_value": 11.1743,
-          "z": -0.358,
+          "raw_value": 11.181,
+          "z": -0.357,
           "direction": 1,
           "rising": true,
           "lag_days": 0,

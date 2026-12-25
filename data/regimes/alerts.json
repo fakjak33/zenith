@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "alerts": [
     {
       "id": "regime_changed",
@@ -8,6 +8,14 @@
       "description": "The declared regime has changed over the trailing 30 days.",
       "what_changed": "Goldilocks / Reflation → Overheating",
       "watch_next": "Confirm via the Growth & Inflation tab which axis breadth actually flipped."
+    },
+    {
+      "id": "confidence_crossed_30",
+      "severity": "medium",
+      "title": "Confidence crossed above 30",
+      "description": "Regime confidence moved from 21 to 30 over 30 days.",
+      "what_changed": "21 → 30",
+      "watch_next": "Check whether breadth is genuinely broadening or concentrated in a few indicators."
     },
     {
       "id": "momentum_sign_flip",
