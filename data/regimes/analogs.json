@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-26",
   "analogs": [
     {
       "month": "2026-06-30",
-      "distance": 0.346,
+      "distance": 0.344,
       "n_shared_dimensions": 8,
       "forward": {
         "3": 0.0238,
@@ -12,18 +12,8 @@
       }
     },
     {
-      "month": "2024-10-31",
-      "distance": 0.403,
-      "n_shared_dimensions": 8,
-      "forward": {
-        "3": 0.0619,
-        "6": -0.0186,
-        "12": 0.214
-      }
-    },
-    {
       "month": "2025-03-31",
-      "distance": 0.406,
+      "distance": 0.414,
       "n_shared_dimensions": 8,
       "forward": {
         "3": 0.1078,
@@ -32,53 +22,63 @@
       }
     },
     {
-      "month": "2024-11-30",
-      "distance": 0.41,
+      "month": "2016-04-30",
+      "distance": 0.418,
       "n_shared_dimensions": 8,
       "forward": {
-        "3": -0.0106,
-        "6": -0.0156,
-        "12": 0.148
+        "3": 0.0578,
+        "6": 0.0407,
+        "12": 0.1777
       }
     },
     {
       "month": "2016-06-30",
-      "distance": 0.423,
+      "distance": 0.42,
       "n_shared_dimensions": 8,
       "forward": {
         "3": 0.0378,
         "6": 0.0788,
         "12": 0.1777
       }
+    },
+    {
+      "month": "2024-10-31",
+      "distance": 0.42,
+      "n_shared_dimensions": 8,
+      "forward": {
+        "3": 0.0619,
+        "6": -0.0186,
+        "12": 0.214
+      }
     }
   ],
   "distributions": {
     "3": {
       "n": 5,
-      "median": 0.0378,
-      "q25": 0.0238,
+      "median": 0.0578,
+      "q25": 0.0378,
       "q75": 0.0619,
-      "win_rate": 0.8,
+      "win_rate": 1.0,
       "best": 0.1078,
-      "worst": -0.0106
+      "worst": 0.0238
     },
     "6": {
       "n": 5,
-      "median": -0.0031,
-      "q25": -0.0156,
+      "median": 0.0407,
+      "q25": -0.0031,
       "q75": 0.0788,
-      "win_rate": 0.4,
+      "win_rate": 0.6,
       "best": 0.1977,
       "worst": -0.0186
     },
     "12": {
       "n": 4,
-      "median": 0.1768,
-      "q25": 0.1689,
+      "median": 0.1777,
+      "q25": 0.1772,
       "q75": 0.1868,
       "win_rate": 1.0,
       "best": 0.214,
-      "worst": 0.148
+      "worst": 0.1759
     }
   },
   "note": "5 nearest historical months by 8-dimension macro similarity; forward SPY returns are historical outcomes, NOT a forecast."
