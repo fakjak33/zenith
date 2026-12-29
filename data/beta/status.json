@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-24",
-  "checked": "2026-12-26",
-  "is_trading_day": false,
+  "date": "2026-12-29",
+  "checked": "2026-12-29",
+  "is_trading_day": true,
   "action": "auto",
   "screened": false,
   "rebalanced": false,
@@ -10,9 +10,11 @@
     {
       "segment": "hedge_prices",
       "ok": true,
-      "n": 5,
+      "n": 4,
       "requested": 5,
-      "missing": [],
+      "missing": [
+        "KMLM"
+      ],
       "error": ""
     },
     {
@@ -25,13 +27,13 @@
     },
     {
       "segment": "options",
-      "ok": false,
-      "n_expiries": 11
+      "ok": true,
+      "n_expiries": 12
     },
     {
       "segment": "hedge",
       "ok": true,
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-28",
       "trend": "ON",
       "n_alerts": 2
     }
