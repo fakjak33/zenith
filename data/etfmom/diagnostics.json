@@ -1,56 +1,56 @@
 {
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "disclaimer": "ETF MOMENTUM scores Zenith's curated ETF universe on the same six documented momentum dimensions as the Russell 1000 engine (time-series, breakout, cross-sectional, trend speed, momentum strength, multivariate trend), blended with the same weights into the same transparent -20..+20 composite, so the two tabs are directly comparable. Cross-sectional momentum is weaker evidence across mixed asset classes than within one, and overlapping funds make breadth readings softer than they look. Decision-support and a research monitor, not investment advice.",
   "benchmark": "equal-weight ETF universe index (not SPY) -- see compute.universe_benchmark for why",
   "correlation": {
-    "n": 853,
+    "n": 854,
     "matrix": {
       "ts": {
         "ts": 1.0,
-        "breakout": 0.67,
+        "breakout": 0.799,
         "xsec": 0.999,
-        "speed": 0.797,
-        "strength": 0.762,
-        "mvt": 0.34
+        "speed": 0.792,
+        "strength": 0.78,
+        "mvt": 0.369
       },
       "breakout": {
-        "ts": 0.67,
+        "ts": 0.799,
         "breakout": 1.0,
-        "xsec": 0.663,
-        "speed": 0.838,
-        "strength": 0.853,
-        "mvt": 0.612
+        "xsec": 0.797,
+        "speed": 0.878,
+        "strength": 0.858,
+        "mvt": 0.586
       },
       "xsec": {
         "ts": 0.999,
-        "breakout": 0.663,
+        "breakout": 0.797,
         "xsec": 1.0,
         "speed": 0.794,
-        "strength": 0.761,
-        "mvt": 0.338
+        "strength": 0.782,
+        "mvt": 0.369
       },
       "speed": {
-        "ts": 0.797,
-        "breakout": 0.838,
+        "ts": 0.792,
+        "breakout": 0.878,
         "xsec": 0.794,
         "speed": 1.0,
-        "strength": 0.804,
-        "mvt": 0.551
+        "strength": 0.808,
+        "mvt": 0.522
       },
       "strength": {
-        "ts": 0.762,
-        "breakout": 0.853,
-        "xsec": 0.761,
-        "speed": 0.804,
+        "ts": 0.78,
+        "breakout": 0.858,
+        "xsec": 0.782,
+        "speed": 0.808,
         "strength": 1.0,
-        "mvt": 0.532
+        "mvt": 0.544
       },
       "mvt": {
-        "ts": 0.34,
-        "breakout": 0.612,
-        "xsec": 0.338,
-        "speed": 0.551,
-        "strength": 0.532,
+        "ts": 0.369,
+        "breakout": 0.586,
+        "xsec": 0.369,
+        "speed": 0.522,
+        "strength": 0.544,
         "mvt": 1.0
       }
     },
@@ -62,24 +62,29 @@
       },
       {
         "a": "breakout",
+        "b": "speed",
+        "corr": 0.878
+      },
+      {
+        "a": "breakout",
         "b": "strength",
-        "corr": 0.853
+        "corr": 0.858
       }
     ]
   },
   "distribution": {
-    "n": 853,
-    "mean": 0.2,
-    "median": 0.215,
-    "std": 4.793,
-    "pct_bullish": 0.1477,
-    "pct_bearish": 0.1301,
+    "n": 854,
+    "mean": 0.078,
+    "median": 0.006,
+    "std": 4.83,
+    "pct_bullish": 0.1429,
+    "pct_bearish": 0.1311,
     "n_extreme_bullish": 2,
     "n_extreme_bearish": 0
   },
   "ic_by_horizon": {
-    "20": 0.0598,
-    "60": 0.1505,
+    "20": 0.0603,
+    "60": 0.1388,
     "126": null
   },
   "factor_ic_by_horizon": {
@@ -116,31 +121,31 @@
         "win_rate": 0.5683
       },
       "short": {
-        "n": 3339,
-        "avg": 0.00954,
-        "win_rate": 0.5238
+        "n": 3341,
+        "avg": 0.00952,
+        "win_rate": 0.5235
       },
       "all": {
-        "n": 6672,
-        "avg": 0.006934,
-        "win_rate": 0.546
+        "n": 6674,
+        "avg": 0.006925,
+        "win_rate": 0.5458
       }
     },
     "60": {
       "long": {
-        "n": 1536,
-        "avg": -0.006033,
-        "win_rate": 0.5143
+        "n": 1621,
+        "avg": -0.009271,
+        "win_rate": 0.5065
       },
       "short": {
-        "n": 1534,
-        "avg": -0.012645,
-        "win_rate": 0.292
+        "n": 1621,
+        "avg": -0.013094,
+        "win_rate": 0.2906
       },
       "all": {
-        "n": 3070,
-        "avg": -0.009337,
-        "win_rate": 0.4033
+        "n": 3242,
+        "avg": -0.011183,
+        "win_rate": 0.3985
       }
     }
   }
