@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "available": true,
   "lead_lag": {
     "n_nber_recessions": 4,
     "n_matched": 3,
     "n_false_negatives": 1,
-    "n_our_signal_episodes": 14,
-    "n_false_positives": 10,
+    "n_our_signal_episodes": 15,
+    "n_false_positives": 11,
     "avg_lead_months": 6.3,
     "matches": [
       {
@@ -27,8 +27,8 @@
     ]
   },
   "brier": {
-    "n": 397,
-    "brier": 0.1734,
+    "n": 398,
+    "brier": 0.1746,
     "in_sample": true,
     "horizon_months": 6,
     "note": "IN-SAMPLE: evaluated against the same historical months that generated the probability table. A lower score is better (0=perfect, 0.25=no-skill coin-flip baseline at p=0.5, higher=worse than that). Not a held-out/walk-forward test."

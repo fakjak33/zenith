@@ -1,30 +1,30 @@
 {
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "themes": {
     "dollar": {
-      "signal_score": 67.9,
-      "composite_z": 1.436,
-      "real_yield_z": 1.806,
+      "signal_score": 67.7,
+      "composite_z": 1.412,
+      "real_yield_z": 1.781,
       "context": "The dollar's trade-weighted level and its trend versus real US yield differentials are the quantitative core of this theme. The Triffin dilemma argument — that the dollar's reserve-currency role structurally requires persistent US current-account deficits, which are themselves eventually destabilizing — is a real and long-standing academic thesis, but BIS and NBER research has also documented meaningful nuance and counter-evidence: reserve currency status has proven durable across many predicted 'dollar crisis' episodes, and simplified Triffin narratives often understate the dollar's network-effect advantages (deep capital markets, rule of law, no close substitute) and the difference between a SLOW multi-decade reserve-diversification trend and an acute depreciation event. This score reflects only the market-based trend, not a judgment on which narrative is correct."
     },
     "fiscal": {
-      "signal_score": 72.1,
+      "signal_score": 71.7,
       "components": {
-        "DGS30": 1.754,
-        "THREEFYTP10": 1.896,
-        "GFDEBTN": 1.659
+        "DGS30": 1.731,
+        "THREEFYTP10": 1.857,
+        "GFDEBTN": 1.629
       },
       "context": "This theme distinguishes two DIFFERENT things that both increase Treasury buyback activity: (1) LIQUIDITY OPERATIONS — the Treasury smoothing the maturity profile of outstanding debt, which is routine market-structure management and not obviously yield-suppressive; versus (2) actual FINANCIAL REPRESSION — policy that holds real yields below their market-clearing level to erode the real value of debt. The August 2026 increase in long-duration buybacks (to at least $4bn, following the 30y yield reaching a multi-year high) has been read both ways by market participants; this score does not adjudicate which interpretation is correct, it tracks the term premium and long-yield trend components that either interpretation would move."
     },
     "yen": {
       "intervention_risk": "Moderate",
-      "usdjpy_z": 1.654,
-      "usdjpy_pct_move_3m": 0.0291,
-      "us_real_yield_z": 1.806,
+      "usdjpy_z": 1.619,
+      "usdjpy_pct_move_3m": 0.0277,
+      "us_real_yield_z": 1.781,
       "note": "Intervention-risk tier is a PROXY based on the magnitude/speed of the USD/JPY move alone (large, fast one-directional moves have historically preceded MOF/BOJ intervention) — it is not a probability of intervention. Japan-side real yield data is not freely available, so only the US side of the rate differential is shown; this is an acknowledged, one-sided gap, not a claim the JP side doesn't matter."
     },
     "ai": {
-      "semis_relative_strength_3m": -0.2373,
+      "semis_relative_strength_3m": -0.2484,
       "note": "Market-based context only (semiconductor sector vs SPY relative strength) — this repo does not have a free source for hyperscaler capex, GPU shipment, or data-center construction data, so those go through the evidence board below rather than being fabricated as a quantitative reading.",
       "evidence": [
         {
@@ -62,6 +62,15 @@
           "archive_date": "2026-12-09",
           "summary": "1. AI-driven growth and the change in the primary deficit? 2. A Matt Clancy scenario for semi-explosive growth. 3. Fertility and status correlations, across the American decades. 4. Latin America embraces data centers (WSJ). 5. “AURA is physical AI brought into the IVF lab, a system that perceives, reasons, and execute…",
           "category": "Fact"
+        },
+        {
+          "title": "U.S. Hyperscalers’ Cash Flow and Capex",
+          "source": "ISABELNET (bank chart-of-the-day mirror)",
+          "link": "https://www.isabelnet.com/cash-flows/",
+          "published": "Thu, 31 Dec 2026 09:30:41 +0000",
+          "archive_date": "2026-12-31",
+          "summary": "U.S. Hyperscalers’ Cash Flow and Capex U.S. hyperscalers’ AI spending is set to keep free cash flow negative through 2027. Relief may not come until 2028. For now, spending is what it takes to stay in the race. Image: J.P. Morgan Asset Management",
+          "category": "Forecast"
         },
         {
           "title": "Contributions to MSCI AC World Returns, Earnings, and Risk",
@@ -107,20 +116,11 @@
           "archive_date": "2026-12-22",
           "summary": "Owing to the pace of investment in AI infrastructure, hyperscalers have an opportunity to make a major contribution to the fight against climate change—and win back some public trust. By using their outsize demand for power, they could substantially reduce emissions of a global \"super pollutant.\"",
           "category": "Forecast"
-        },
-        {
-          "title": "Hyperscaler valuations are not OK",
-          "source": "FT Alphaville",
-          "link": "https://www.ft.com/content/3e9d5554-0c97-4af5-99f5-a051fc6078ff",
-          "published": "Mon, 14 Dec 2026 06:00:10 GMT",
-          "archive_date": "2026-12-14",
-          "summary": "The depreciation illusion that suppresses big-tech’s PE ratios",
-          "category": "Fact"
         }
       ]
     },
     "crypto": {
-      "btc_trend_3m": -0.3742,
+      "btc_trend_3m": -0.3405,
       "note": "Market reaction context (BTC price trend) only — regulatory developments themselves are tracked through the evidence board, not scored.",
       "evidence": []
     },

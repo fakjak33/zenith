@@ -1,4 +1,21 @@
 {
-  "as_of": "2026-12-30",
-  "alerts": []
+  "as_of": "2026-12-31",
+  "alerts": [
+    {
+      "id": "regime_changed",
+      "severity": "high",
+      "title": "Regime changed: Overheating → Deflation / Slowdown",
+      "description": "The declared regime has changed over the trailing 30 days.",
+      "what_changed": "Overheating → Deflation / Slowdown",
+      "watch_next": "Confirm via the Growth & Inflation tab which axis breadth actually flipped."
+    },
+    {
+      "id": "momentum_sign_flip",
+      "severity": "low",
+      "title": "Regime momentum flipped sign: -0 → +3",
+      "description": "The forces defining the current regime have reversed direction.",
+      "what_changed": "-0 → +3",
+      "watch_next": "Watch for the raw regime call to follow if this persists."
+    }
+  ]
 }
