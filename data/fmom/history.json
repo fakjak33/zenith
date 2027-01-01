@@ -308277,8 +308277,32 @@
         ]
       },
       "degenerate": false,
-      "evaluated": false,
-      "realized": {}
+      "evaluated": true,
+      "realized": {
+        "model_ret": -0.1039,
+        "long_ret": 0.0076,
+        "short_ret": 0.1115,
+        "hit": false,
+        "per_factor": {
+          "MOM": -0.0616,
+          "LTR": -0.0025,
+          "STR": 0.0697,
+          "BAB": 0.0301,
+          "ASSETG": 0.0753,
+          "HMLDEV": 0.0664,
+          "IVOL": 0.2276,
+          "DP": 0.1383,
+          "EP": 0.0518,
+          "SMB": 0.0107,
+          "BM": 0.0658,
+          "CP": 0.0976,
+          "ACC": -0.0121,
+          "ISSUE12": 0.095,
+          "QMJ": 0.0918,
+          "GRPROF": 0.0171
+        },
+        "eval_date": "2027-01-01"
+      }
     },
     {
       "month": "2026-09",
@@ -308355,8 +308379,32 @@
         ]
       },
       "degenerate": false,
-      "evaluated": false,
-      "realized": {}
+      "evaluated": true,
+      "realized": {
+        "model_ret": -0.1083,
+        "long_ret": -0.0267,
+        "short_ret": 0.0816,
+        "hit": false,
+        "per_factor": {
+          "MOM": -0.0616,
+          "LTR": -0.0025,
+          "STR": 0.0697,
+          "ASSETG": 0.0753,
+          "IVOL": 0.2276,
+          "DP": 0.1383,
+          "ACC": -0.0121,
+          "EP": 0.0518,
+          "BM": 0.0658,
+          "SMB": 0.0107,
+          "CP": 0.0976,
+          "QMJ": 0.0918,
+          "ISSUE12": 0.095,
+          "GRPROF": 0.0171,
+          "HMLDEV": 0.0664,
+          "BAB": 0.0301
+        },
+        "eval_date": "2027-01-01"
+      }
     },
     {
       "month": "2026-09",
@@ -308433,8 +308481,32 @@
         ]
       },
       "degenerate": false,
-      "evaluated": false,
-      "realized": {}
+      "evaluated": true,
+      "realized": {
+        "model_ret": -0.055,
+        "long_ret": -0.0136,
+        "short_ret": 0.0414,
+        "hit": false,
+        "per_factor": {
+          "MOM": -0.0616,
+          "LTR": -0.0025,
+          "STR": 0.0697,
+          "ASSETG": 0.0753,
+          "IVOL": 0.2276,
+          "DP": 0.1383,
+          "ACC": -0.0121,
+          "EP": 0.0518,
+          "BM": 0.0658,
+          "SMB": 0.0107,
+          "CP": 0.0976,
+          "QMJ": 0.0918,
+          "ISSUE12": 0.095,
+          "GRPROF": 0.0171,
+          "HMLDEV": 0.0664,
+          "BAB": 0.0301
+        },
+        "eval_date": "2027-01-01"
+      }
     },
     {
       "month": "2026-09",
@@ -308987,6 +309059,240 @@
         },
         "eval_date": "2026-11-01"
       }
+    },
+    {
+      "month": "2026-10",
+      "model": "aqr_csfm",
+      "backfilled": false,
+      "picks": {
+        "long": [
+          {
+            "factor": "IVOL",
+            "w": 0.2728
+          },
+          {
+            "factor": "DP",
+            "w": 0.2195
+          },
+          {
+            "factor": "QMJ",
+            "w": 0.1283
+          },
+          {
+            "factor": "CP",
+            "w": 0.1222
+          },
+          {
+            "factor": "ISSUE12",
+            "w": 0.0978
+          },
+          {
+            "factor": "ASSETG",
+            "w": 0.0636
+          },
+          {
+            "factor": "STR",
+            "w": 0.0435
+          },
+          {
+            "factor": "HMLDEV",
+            "w": 0.03
+          },
+          {
+            "factor": "BM",
+            "w": 0.0224
+          }
+        ],
+        "short": [
+          {
+            "factor": "MOM",
+            "w": -0.2717
+          },
+          {
+            "factor": "LTR",
+            "w": -0.2118
+          },
+          {
+            "factor": "ACC",
+            "w": -0.1862
+          },
+          {
+            "factor": "BAB",
+            "w": -0.1107
+          },
+          {
+            "factor": "SMB",
+            "w": -0.1069
+          },
+          {
+            "factor": "GRPROF",
+            "w": -0.0962
+          },
+          {
+            "factor": "EP",
+            "w": -0.0165
+          }
+        ]
+      },
+      "degenerate": false,
+      "evaluated": false,
+      "realized": {}
+    },
+    {
+      "month": "2026-10",
+      "model": "aqr_tsfm",
+      "backfilled": false,
+      "picks": {
+        "long": [
+          {
+            "factor": "DP",
+            "w": 0.1144
+          },
+          {
+            "factor": "QMJ",
+            "w": 0.1094
+          },
+          {
+            "factor": "IVOL",
+            "w": 0.1093
+          },
+          {
+            "factor": "CP",
+            "w": 0.0937
+          },
+          {
+            "factor": "HMLDEV",
+            "w": 0.0933
+          },
+          {
+            "factor": "STR",
+            "w": 0.0927
+          },
+          {
+            "factor": "ASSETG",
+            "w": 0.0927
+          },
+          {
+            "factor": "ISSUE12",
+            "w": 0.0784
+          },
+          {
+            "factor": "BM",
+            "w": 0.0758
+          },
+          {
+            "factor": "BAB",
+            "w": 0.0564
+          },
+          {
+            "factor": "EP",
+            "w": 0.0525
+          },
+          {
+            "factor": "GRPROF",
+            "w": 0.0195
+          },
+          {
+            "factor": "SMB",
+            "w": 0.0118
+          }
+        ],
+        "short": [
+          {
+            "factor": "MOM",
+            "w": -0.7761
+          },
+          {
+            "factor": "ACC",
+            "w": -0.1762
+          },
+          {
+            "factor": "LTR",
+            "w": -0.0477
+          }
+        ]
+      },
+      "degenerate": false,
+      "evaluated": false,
+      "realized": {}
+    },
+    {
+      "month": "2026-10",
+      "model": "aqr_tsfm_vs",
+      "backfilled": false,
+      "picks": {
+        "long": [
+          {
+            "factor": "DP",
+            "w": 0.0572
+          },
+          {
+            "factor": "QMJ",
+            "w": 0.0547
+          },
+          {
+            "factor": "IVOL",
+            "w": 0.0546
+          },
+          {
+            "factor": "CP",
+            "w": 0.0469
+          },
+          {
+            "factor": "HMLDEV",
+            "w": 0.0466
+          },
+          {
+            "factor": "STR",
+            "w": 0.0464
+          },
+          {
+            "factor": "ASSETG",
+            "w": 0.0464
+          },
+          {
+            "factor": "ISSUE12",
+            "w": 0.0392
+          },
+          {
+            "factor": "BM",
+            "w": 0.0379
+          },
+          {
+            "factor": "BAB",
+            "w": 0.0282
+          },
+          {
+            "factor": "EP",
+            "w": 0.0262
+          },
+          {
+            "factor": "GRPROF",
+            "w": 0.0097
+          },
+          {
+            "factor": "SMB",
+            "w": 0.0059
+          }
+        ],
+        "short": [
+          {
+            "factor": "MOM",
+            "w": -0.3881
+          },
+          {
+            "factor": "ACC",
+            "w": -0.0881
+          },
+          {
+            "factor": "LTR",
+            "w": -0.0238
+          }
+        ]
+      },
+      "degenerate": false,
+      "evaluated": false,
+      "realized": {}
     },
     {
       "month": "2026-10",
@@ -309611,8 +309917,31 @@
         ]
       },
       "degenerate": false,
-      "evaluated": false,
-      "realized": {}
+      "evaluated": true,
+      "realized": {
+        "model_ret": -0.0224,
+        "long_ret": -0.0083,
+        "short_ret": 0.0141,
+        "hit": false,
+        "per_factor": {
+          "Dividend Growth": -0.0185,
+          "Equal Weight": -0.0067,
+          "Revenue": -0.0033,
+          "Quality": -0.0076,
+          "Low Volatility": 0.0125,
+          "Fundamentals": -0.0063,
+          "Dividend Yield": 0.0006,
+          "Size (small)": -0.0363,
+          "Shareholder Yield": -0.0451,
+          "Buyback": -0.0266,
+          "Momentum": 0.0374,
+          "Growth": 0.0061,
+          "Value": -0.0098,
+          "Multifactor": 0.0042,
+          "High Beta": 0.0264
+        },
+        "eval_date": "2027-01-01"
+      }
     },
     {
       "month": "2026-11",
@@ -309685,8 +310014,31 @@
         ]
       },
       "degenerate": false,
-      "evaluated": false,
-      "realized": {}
+      "evaluated": true,
+      "realized": {
+        "model_ret": -0.0239,
+        "long_ret": -0.0087,
+        "short_ret": 0.0152,
+        "hit": false,
+        "per_factor": {
+          "Dividend Growth": -0.0185,
+          "Equal Weight": -0.0067,
+          "Revenue": -0.0033,
+          "Quality": -0.0076,
+          "Low Volatility": 0.0125,
+          "Fundamentals": -0.0063,
+          "Dividend Yield": 0.0006,
+          "Size (small)": -0.0363,
+          "Shareholder Yield": -0.0451,
+          "Buyback": -0.0266,
+          "Momentum": 0.0374,
+          "Growth": 0.0061,
+          "Value": -0.0098,
+          "High Beta": 0.0264,
+          "Multifactor": 0.0042
+        },
+        "eval_date": "2027-01-01"
+      }
     },
     {
       "month": "2026-11",
@@ -309759,8 +310111,31 @@
         ]
       },
       "degenerate": false,
-      "evaluated": false,
-      "realized": {}
+      "evaluated": true,
+      "realized": {
+        "model_ret": -0.012,
+        "long_ret": -0.0044,
+        "short_ret": 0.0076,
+        "hit": false,
+        "per_factor": {
+          "Dividend Growth": -0.0185,
+          "Equal Weight": -0.0067,
+          "Revenue": -0.0033,
+          "Quality": -0.0076,
+          "Low Volatility": 0.0125,
+          "Fundamentals": -0.0063,
+          "Dividend Yield": 0.0006,
+          "Size (small)": -0.0363,
+          "Shareholder Yield": -0.0451,
+          "Buyback": -0.0266,
+          "Momentum": 0.0374,
+          "Growth": 0.0061,
+          "Value": -0.0098,
+          "High Beta": 0.0264,
+          "Multifactor": 0.0042
+        },
+        "eval_date": "2027-01-01"
+      }
     },
     {
       "month": "2026-11",
@@ -309825,8 +310200,29 @@
         ]
       },
       "degenerate": false,
-      "evaluated": false,
-      "realized": {}
+      "evaluated": true,
+      "realized": {
+        "model_ret": -0.0196,
+        "long_ret": -0.0126,
+        "short_ret": 0.0069,
+        "hit": false,
+        "per_factor": {
+          "Low Volatility": -0.0202,
+          "Value": -0.0136,
+          "Dividend": -0.0133,
+          "Size": -0.0024,
+          "Quality": -0.0029,
+          "Proprietary": -0.0066,
+          "Buyback": -0.0269,
+          "Principle-based": -0.0177,
+          "Yield": -0.0135,
+          "Growth": 0.0057,
+          "Momentum": 0.0205,
+          "Multifactor": -0.0034,
+          "Revenue/Fundamentals": -0.0101
+        },
+        "eval_date": "2027-01-01"
+      }
     },
     {
       "month": "2026-11",
@@ -309891,8 +310287,29 @@
         ]
       },
       "degenerate": false,
-      "evaluated": false,
-      "realized": {}
+      "evaluated": true,
+      "realized": {
+        "model_ret": -0.02,
+        "long_ret": -0.0119,
+        "short_ret": 0.0081,
+        "hit": false,
+        "per_factor": {
+          "Low Volatility": -0.0202,
+          "Quality": -0.0029,
+          "Size": -0.0024,
+          "Proprietary": -0.0066,
+          "Value": -0.0136,
+          "Dividend": -0.0133,
+          "Principle-based": -0.0177,
+          "Buyback": -0.0269,
+          "Revenue/Fundamentals": -0.0101,
+          "Yield": -0.0135,
+          "Growth": 0.0057,
+          "Momentum": 0.0205,
+          "Multifactor": -0.0034
+        },
+        "eval_date": "2027-01-01"
+      }
     },
     {
       "month": "2026-11",
@@ -309957,10 +310374,451 @@
         ]
       },
       "degenerate": false,
+      "evaluated": true,
+      "realized": {
+        "model_ret": -0.01,
+        "long_ret": -0.0059,
+        "short_ret": 0.0041,
+        "hit": false,
+        "per_factor": {
+          "Low Volatility": -0.0202,
+          "Quality": -0.0029,
+          "Size": -0.0024,
+          "Proprietary": -0.0066,
+          "Value": -0.0136,
+          "Dividend": -0.0133,
+          "Principle-based": -0.0177,
+          "Buyback": -0.0269,
+          "Revenue/Fundamentals": -0.0101,
+          "Yield": -0.0135,
+          "Growth": 0.0057,
+          "Momentum": 0.0205,
+          "Multifactor": -0.0034
+        },
+        "eval_date": "2027-01-01"
+      }
+    },
+    {
+      "month": "2026-12",
+      "model": "etf_csfm",
+      "backfilled": false,
+      "picks": {
+        "long": [
+          {
+            "factor": "Multifactor",
+            "w": 0.3313
+          },
+          {
+            "factor": "Momentum",
+            "w": 0.2106
+          },
+          {
+            "factor": "High Beta",
+            "w": 0.1685
+          },
+          {
+            "factor": "Low Volatility",
+            "w": 0.1209
+          },
+          {
+            "factor": "Growth",
+            "w": 0.1088
+          },
+          {
+            "factor": "Dividend Yield",
+            "w": 0.0447
+          },
+          {
+            "factor": "Revenue",
+            "w": 0.0153
+          }
+        ],
+        "short": [
+          {
+            "factor": "Shareholder Yield",
+            "w": -0.2908
+          },
+          {
+            "factor": "Size (small)",
+            "w": -0.2635
+          },
+          {
+            "factor": "Buyback",
+            "w": -0.1977
+          },
+          {
+            "factor": "Dividend Growth",
+            "w": -0.0984
+          },
+          {
+            "factor": "Quality",
+            "w": -0.0686
+          },
+          {
+            "factor": "Value",
+            "w": -0.0394
+          },
+          {
+            "factor": "Fundamentals",
+            "w": -0.021
+          },
+          {
+            "factor": "Equal Weight",
+            "w": -0.0205
+          }
+        ]
+      },
+      "degenerate": false,
+      "evaluated": false,
+      "realized": {}
+    },
+    {
+      "month": "2026-12",
+      "model": "etf_tsfm",
+      "backfilled": false,
+      "picks": {
+        "long": [
+          {
+            "factor": "Momentum",
+            "w": 0.2939
+          },
+          {
+            "factor": "Multifactor",
+            "w": 0.2417
+          },
+          {
+            "factor": "High Beta",
+            "w": 0.2244
+          },
+          {
+            "factor": "Low Volatility",
+            "w": 0.1373
+          },
+          {
+            "factor": "Growth",
+            "w": 0.0951
+          },
+          {
+            "factor": "Dividend Yield",
+            "w": 0.0076
+          }
+        ],
+        "short": [
+          {
+            "factor": "Shareholder Yield",
+            "w": -0.2193
+          },
+          {
+            "factor": "Size (small)",
+            "w": -0.2047
+          },
+          {
+            "factor": "Buyback",
+            "w": -0.1628
+          },
+          {
+            "factor": "Quality",
+            "w": -0.1282
+          },
+          {
+            "factor": "Dividend Growth",
+            "w": -0.0898
+          },
+          {
+            "factor": "Fundamentals",
+            "w": -0.0621
+          },
+          {
+            "factor": "Value",
+            "w": -0.0526
+          },
+          {
+            "factor": "Equal Weight",
+            "w": -0.0512
+          },
+          {
+            "factor": "Revenue",
+            "w": -0.0292
+          }
+        ]
+      },
+      "degenerate": false,
+      "evaluated": false,
+      "realized": {}
+    },
+    {
+      "month": "2026-12",
+      "model": "etf_tsfm_vs",
+      "backfilled": false,
+      "picks": {
+        "long": [
+          {
+            "factor": "Momentum",
+            "w": 0.1469
+          },
+          {
+            "factor": "Multifactor",
+            "w": 0.1208
+          },
+          {
+            "factor": "High Beta",
+            "w": 0.1122
+          },
+          {
+            "factor": "Low Volatility",
+            "w": 0.0687
+          },
+          {
+            "factor": "Growth",
+            "w": 0.0476
+          },
+          {
+            "factor": "Dividend Yield",
+            "w": 0.0038
+          }
+        ],
+        "short": [
+          {
+            "factor": "Shareholder Yield",
+            "w": -0.1096
+          },
+          {
+            "factor": "Size (small)",
+            "w": -0.1023
+          },
+          {
+            "factor": "Buyback",
+            "w": -0.0814
+          },
+          {
+            "factor": "Quality",
+            "w": -0.0641
+          },
+          {
+            "factor": "Dividend Growth",
+            "w": -0.0449
+          },
+          {
+            "factor": "Fundamentals",
+            "w": -0.0311
+          },
+          {
+            "factor": "Value",
+            "w": -0.0263
+          },
+          {
+            "factor": "Equal Weight",
+            "w": -0.0256
+          },
+          {
+            "factor": "Revenue",
+            "w": -0.0146
+          }
+        ]
+      },
+      "degenerate": false,
+      "evaluated": false,
+      "realized": {}
+    },
+    {
+      "month": "2026-12",
+      "model": "man_csfm",
+      "backfilled": false,
+      "picks": {
+        "long": [
+          {
+            "factor": "Momentum",
+            "w": 0.3463
+          },
+          {
+            "factor": "Growth",
+            "w": 0.3
+          },
+          {
+            "factor": "Size",
+            "w": 0.1193
+          },
+          {
+            "factor": "Quality",
+            "w": 0.1159
+          },
+          {
+            "factor": "Multifactor",
+            "w": 0.0809
+          },
+          {
+            "factor": "Proprietary",
+            "w": 0.0376
+          }
+        ],
+        "short": [
+          {
+            "factor": "Buyback",
+            "w": -0.265
+          },
+          {
+            "factor": "Low Volatility",
+            "w": -0.2316
+          },
+          {
+            "factor": "Principle-based",
+            "w": -0.1926
+          },
+          {
+            "factor": "Value",
+            "w": -0.1007
+          },
+          {
+            "factor": "Dividend",
+            "w": -0.0846
+          },
+          {
+            "factor": "Yield",
+            "w": -0.078
+          },
+          {
+            "factor": "Revenue/Fundamentals",
+            "w": -0.0475
+          }
+        ]
+      },
+      "degenerate": false,
+      "evaluated": false,
+      "realized": {}
+    },
+    {
+      "month": "2026-12",
+      "model": "man_tsfm",
+      "backfilled": false,
+      "picks": {
+        "long": [
+          {
+            "factor": "Momentum",
+            "w": 0.6666
+          },
+          {
+            "factor": "Growth",
+            "w": 0.3334
+          }
+        ],
+        "short": [
+          {
+            "factor": "Low Volatility",
+            "w": -0.1576
+          },
+          {
+            "factor": "Buyback",
+            "w": -0.1549
+          },
+          {
+            "factor": "Principle-based",
+            "w": -0.1446
+          },
+          {
+            "factor": "Value",
+            "w": -0.1013
+          },
+          {
+            "factor": "Revenue/Fundamentals",
+            "w": -0.0964
+          },
+          {
+            "factor": "Proprietary",
+            "w": -0.0899
+          },
+          {
+            "factor": "Dividend",
+            "w": -0.0874
+          },
+          {
+            "factor": "Yield",
+            "w": -0.0788
+          },
+          {
+            "factor": "Quality",
+            "w": -0.0333
+          },
+          {
+            "factor": "Multifactor",
+            "w": -0.0301
+          },
+          {
+            "factor": "Size",
+            "w": -0.0258
+          }
+        ]
+      },
+      "degenerate": false,
+      "evaluated": false,
+      "realized": {}
+    },
+    {
+      "month": "2026-12",
+      "model": "man_tsfm_vs",
+      "backfilled": false,
+      "picks": {
+        "long": [
+          {
+            "factor": "Momentum",
+            "w": 0.3335
+          },
+          {
+            "factor": "Growth",
+            "w": 0.1668
+          }
+        ],
+        "short": [
+          {
+            "factor": "Low Volatility",
+            "w": -0.0789
+          },
+          {
+            "factor": "Buyback",
+            "w": -0.0775
+          },
+          {
+            "factor": "Principle-based",
+            "w": -0.0723
+          },
+          {
+            "factor": "Value",
+            "w": -0.0507
+          },
+          {
+            "factor": "Revenue/Fundamentals",
+            "w": -0.0482
+          },
+          {
+            "factor": "Proprietary",
+            "w": -0.045
+          },
+          {
+            "factor": "Dividend",
+            "w": -0.0437
+          },
+          {
+            "factor": "Yield",
+            "w": -0.0394
+          },
+          {
+            "factor": "Quality",
+            "w": -0.0167
+          },
+          {
+            "factor": "Multifactor",
+            "w": -0.0151
+          },
+          {
+            "factor": "Size",
+            "w": -0.0129
+          }
+        ]
+      },
+      "degenerate": false,
       "evaluated": false,
       "realized": {}
     }
   ],
-  "as_of": "2026-12-04",
+  "as_of": "2027-01-01",
   "disclaimer": "FMOM is auto-generated from free/best-effort data (yfinance ETF prices, Ken French Data Library, AQR datasets). Based on Gupta & Kelly (2019), 'Factor Momentum Everywhere'. Long-short model returns ignore trading costs, borrow and slippage; ETF backtests start at fund inception. Decision-support, not investment advice."
 }
