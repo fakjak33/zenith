@@ -1,18 +1,14 @@
 {
-  "date": "2027-01-01",
-  "ran_at": "2027-01-01T09:05:38Z",
+  "date": "2027-01-02",
+  "ran_at": "2027-01-02T08:42:43Z",
   "action": "auto",
   "fund": "dbmf",
-  "state": "updated",
-  "as_of": "2026-12-31",
+  "state": "unavailable",
+  "as_of": "2027-01-04",
   "n_snapshots": 118,
   "n_positions": 11,
-  "gaps": [
-    "2026-12-07",
-    "2026-12-10",
-    "2026-12-14"
-  ],
-  "error": "",
+  "gaps": [],
+  "error": "value_date 2027-01-04 is in the future",
   "segments": [
     {
       "segment": "fetch(dbmf)",
@@ -23,15 +19,8 @@
     },
     {
       "segment": "validate(dbmf)",
-      "ok": true,
-      "n": 11,
-      "warnings": []
-    },
-    {
-      "segment": "publish(dbmf)",
-      "ok": true,
-      "as_of": "2026-12-31",
-      "n": 11
+      "ok": false,
+      "error": "value_date 2027-01-04 is in the future"
     }
   ]
 }
